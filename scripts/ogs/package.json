@@ -1,0 +1,9 @@
+{
+  "name": "glp-ogs-validate",
+  "private": true,
+  "type": "module",
+  "description": "Validates the generated Neo4j Ontology Graph Spec model with the official library (no Python library exists).",
+  "dependencies": {
+    "@neo4j/ontology-graph-spec": "0.13.0"
+  }
+}

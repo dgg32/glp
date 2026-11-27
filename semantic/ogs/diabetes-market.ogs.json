@@ -1,0 +1,6057 @@
+{
+ "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+ "version": "0.6.0",
+ "id": "diabetes-market",
+ "name": "Diabetes Drug Market Ontology",
+ "description": "A small OWL ontology for the type 2 diabetes drug market in two claims datasets: US Medicare Part D prescribing (who prescribes which product) and Japan's NDB Open Data (how much of each product is dispensed, by prefecture, month and sex-age band). Product and substance classes are aligned to IDMP-O 1.4.0; NDB tables are modelled with the W3C RDF Data Cube vocabulary; commercial concepts (prescriber, prescription aggregate) are not covered by IDMP-O and are defined here.",
+ "nodes": {
+  "HealthcareProfessional": {
+   "label": "HealthcareProfessional",
+   "labels": {
+    "implied": [
+     "Person"
+    ],
+    "optional": [
+     "SGLT2Prescriber",
+     "GLP1Prescriber"
+    ]
+   },
+   "properties": {
+    "pseudonymousId": {
+     "name": "pseudonymousId",
+     "type": "STRING",
+     "description": "First 16 hex characters of HMAC-SHA256(secret key, NPI). Stable across runs with the same key; not reversible without it.",
+     "aliases": [
+      "pseudonymous ID",
+      "仮名ID",
+      "假名化ID"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#pseudonymousId",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#pseudonymousId"
+       }
+      }
+     },
+     "key": true,
+     "must_exist": true,
+     "pattern": "^[0-9a-f]{16}$"
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "city": {
+     "name": "city",
+     "type": "STRING",
+     "description": "city",
+     "aliases": [
+      "city",
+      "市区町村",
+      "城市"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#city",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#city",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string"
+       }
+      }
+     }
+    },
+    "cmsPrescriberType": {
+     "name": "cmsPrescriberType",
+     "type": "STRING",
+     "description": "Specialty as reported by CMS (Prscrbr_Type), a free-text label that differs from the NUCC code.",
+     "aliases": [
+      "CMS prescriber type",
+      "CMS処方医区分",
+      "CMS处方者类别"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#cmsPrescriberType",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#cmsPrescriberType",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string"
+       }
+      }
+     },
+     "must_exist": true
+    },
+    "state": {
+     "name": "state",
+     "type": "STRING",
+     "description": "state",
+     "aliases": [
+      "state",
+      "州"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#state",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#state",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string"
+       }
+      }
+     }
+    }
+   },
+   "description": "An individual (NPI type 1) who prescribes drugs reimbursed under Medicare Part D.",
+   "aliases": [
+    "healthcare professional",
+    "医療従事者",
+    "医疗专业人员"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#HealthcareProfessional",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#HealthcareProfessional",
+      "subClassOf": [
+       "http://www.w3.org/ns/prov#Person"
+      ],
+      "seeAlso": [
+       "http://hl7.org/fhir/Practitioner"
+      ],
+      "comment": "Not covered by IDMP-O, which models regulatory product identity rather than commercial data. HL7 FHIR Practitioner is the closest standard concept (seeAlso, not a logical alignment).",
+      "definedClasses": {
+       "SGLT2Prescriber": {
+        "iri": "https://dgg32.github.io/glp/ontology#SGLT2Prescriber",
+        "definition": "A healthcare professional who wrote at least one prescription for a product containing a substance in the SGLT2 inhibitor class.",
+        "labels": [
+         "SGLT2 inhibitor prescriber",
+         "SGLT2阻害薬処方医",
+         "SGLT2抑制剂处方者"
+        ],
+        "materialize": "MATCH (n:HealthcareProfessional) WHERE EXISTS { (n)<-[:PRESCRIBED_BY]-(:Prescription)-[:FOR_PRODUCT]->(:MedicinalProduct)-[:HAS_ACTIVE_SUBSTANCE]->(:Substance)-[:IN_THERAPEUTIC_CLASS]->(:TherapeuticClass)-[:BROADER*0..]->(:TherapeuticClass {id: 'SGLT2Inhibitor'}) } SET n:SGLT2Prescriber"
+       },
+       "GLP1Prescriber": {
+        "iri": "https://dgg32.github.io/glp/ontology#GLP1Prescriber",
+        "definition": "A healthcare professional who wrote at least one prescription for a product containing a substance in the GLP-1 receptor agonist class (including narrower classes such as dual GIP/GLP-1 agonists).",
+        "labels": [
+         "GLP-1 receptor agonist prescriber",
+         "GLP-1受容体作動薬処方医",
+         "GLP-1受体激动剂处方者"
+        ],
+        "materialize": "MATCH (n:HealthcareProfessional) WHERE EXISTS { (n)<-[:PRESCRIBED_BY]-(:Prescription)-[:FOR_PRODUCT]->(:MedicinalProduct)-[:HAS_ACTIVE_SUBSTANCE]->(:Substance)-[:IN_THERAPEUTIC_CLASS]->(:TherapeuticClass)-[:BROADER*0..]->(:TherapeuticClass {id: 'GLP1ReceptorAgonist'}) } SET n:GLP1Prescriber"
+       }
+      }
+     }
+    }
+   }
+  },
+  "Prescription": {
+   "label": "Prescription",
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "CMS data year, prescriber and product, e.g. 2024/<pseudonym>/jardiance.",
+     "key": true
+    },
+    "beneficiaryCountSuppressed": {
+     "name": "beneficiaryCountSuppressed",
+     "type": "BOOLEAN",
+     "description": "Derived: CMS blanks Tot_Benes for 1-10 beneficiaries but publishes no flag for it.",
+     "aliases": [
+      "beneficiary count suppressed",
+      "受給者数秘匿",
+      "受益人数已隐去"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#beneficiaryCountSuppressed",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#beneficiaryCountSuppressed",
+        "xsd": "http://www.w3.org/2001/XMLSchema#boolean"
+       }
+      }
+     }
+    },
+    "dataYear": {
+     "name": "dataYear",
+     "type": "INTEGER",
+     "description": "data year",
+     "aliases": [
+      "data year",
+      "データ年",
+      "数据年份"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#dataYear",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#dataYear",
+        "xsd": "http://www.w3.org/2001/XMLSchema#gYear"
+       }
+      }
+     },
+     "must_exist": true
+    },
+    "total30DayFills": {
+     "name": "total30DayFills",
+     "type": "FLOAT",
+     "description": "Claims standardized to 30-day fills; a 90-day fill counts as 3.0 (CMS Tot_30day_Fills).",
+     "aliases": [
+      "total 30-day fills",
+      "30日換算処方数",
+      "30天折算处方数"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#total30DayFills",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#total30DayFills",
+        "xsd": "http://www.w3.org/2001/XMLSchema#decimal",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+          "path": "dm:total30DayFills",
+          "constraint": "sh:minInclusive",
+          "value": "0",
+          "message": "30-day fills cannot be negative."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "totalBeneficiaries": {
+     "name": "totalBeneficiaries",
+     "type": "INTEGER",
+     "description": "Number of distinct Medicare beneficiaries (CMS Tot_Benes). Absent when 1-10, to protect privacy.",
+     "aliases": [
+      "total beneficiaries",
+      "受給者数",
+      "受益人数"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#totalBeneficiaries",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#totalBeneficiaries",
+        "xsd": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+          "path": "dm:totalBeneficiaries",
+          "constraint": "sh:lessThanOrEquals",
+          "value": "https://dgg32.github.io/glp/ontology#totalClaims",
+          "message": "More beneficiaries than claims (each beneficiary has at least one claim)."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "totalClaims": {
+     "name": "totalClaims",
+     "type": "INTEGER",
+     "description": "Number of Part D claims, including refills (CMS Tot_Clms).",
+     "aliases": [
+      "total claims",
+      "処方件数",
+      "处方次数"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#totalClaims",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#totalClaims",
+        "xsd": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+          "path": "dm:totalClaims",
+          "constraint": "sh:minInclusive",
+          "value": "11",
+          "message": "CMS publishes a prescriber/drug row only with 11 or more claims."
+         },
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+          "path": "dm:totalClaims",
+          "constraint": "sh:lessThanOrEquals",
+          "value": "https://dgg32.github.io/glp/ontology#totalDaySupply",
+          "message": "Claims exceed days of supply (every claim covers at least one day)."
+         }
+        ]
+       }
+      }
+     },
+     "must_exist": true
+    },
+    "totalDaySupply": {
+     "name": "totalDaySupply",
+     "type": "INTEGER",
+     "description": "total day supply",
+     "aliases": [
+      "total day supply",
+      "総処方日数",
+      "总供药天数"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#totalDaySupply",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#totalDaySupply",
+        "xsd": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+       }
+      }
+     },
+     "must_exist": true
+    },
+    "totalDrugCost": {
+     "name": "totalDrugCost",
+     "type": "FLOAT",
+     "description": "Aggregate gross drug cost paid by Part D plan, beneficiary and other payers, in US dollars (CMS Tot_Drug_Cst).",
+     "aliases": [
+      "total drug cost (USD)",
+      "薬剤費総額（米ドル）",
+      "药品总费用（美元）"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#totalDrugCost",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#totalDrugCost",
+        "xsd": "http://www.w3.org/2001/XMLSchema#decimal",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+          "path": "dm:totalDrugCost",
+          "constraint": "sh:minInclusive",
+          "value": "0",
+          "message": "Drug cost cannot be negative."
+         },
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+          "path": "dm:totalDrugCost",
+          "constraint": "sh:minExclusive",
+          "value": "0",
+          "message": "Zero total drug cost.",
+          "severity": "Warning"
+         }
+        ]
+       }
+      }
+     },
+     "must_exist": true
+    }
+   },
+   "description": "The total Part D claims, fills, days of supply, cost and beneficiaries of one healthcare professional for one medicinal product in one data year. One row of the CMS 'Prescribers by Provider and Drug' dataset.",
+   "aliases": [
+    "prescription aggregate",
+    "処方集計",
+    "处方汇总"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#Prescription",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#Prescription",
+      "comment": "Modelled as a node (not as an edge with properties, as in a property graph) because RDF statements cannot carry attributes without reification.",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
+        "constraint": "sh:xone",
+        "message": "Either the beneficiary count is present or it is flagged as suppressed (exactly one of the two)."
+       }
+      ]
+     }
+    }
+   },
+   "constraints": {
+    "prescription-datayear-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "dataYear"
+     ],
+     "name": "prescription-datayear-type"
+    },
+    "prescription-total30dayfills-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "total30DayFills"
+     ],
+     "name": "prescription-total30dayfills-type"
+    },
+    "prescription-totalbeneficiaries-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "totalBeneficiaries"
+     ],
+     "name": "prescription-totalbeneficiaries-type"
+    },
+    "prescription-totalclaims-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "totalClaims"
+     ],
+     "name": "prescription-totalclaims-type"
+    },
+    "prescription-totaldaysupply-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "totalDaySupply"
+     ],
+     "name": "prescription-totaldaysupply-type"
+    },
+    "prescription-totaldrugcost-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "totalDrugCost"
+     ],
+     "name": "prescription-totaldrugcost-type"
+    }
+   }
+  },
+  "MedicinalProduct": {
+   "label": "MedicinalProduct",
+   "labels": {
+    "optional": [
+     "SGLT2Product",
+     "GLP1Product"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "US: brand slug (jardiance); Japan: the 9-digit receipt code.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "name": {
+     "name": "name",
+     "type": "STRING",
+     "description": "English product name (rdfs:label@en): the CMS brand name. Japanese products have none.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2000/01/rdf-schema#label",
+        "lang": "en",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#ProductShape",
+          "path": "rdfs:label",
+          "constraint": "sh:minCount",
+          "value": "1",
+          "message": "A product needs one name per language."
+         }
+        ]
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    "name_ja": {
+     "name": "name_ja",
+     "type": "STRING",
+     "description": "Japanese product name (rdfs:label@ja) as in the NHI price list, full-width (Japan only).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2000/01/rdf-schema#label",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    "hiddenLabels": {
+     "name": "hiddenLabels",
+     "type": "LIST<STRING>",
+     "description": "Other spellings for term normalization (skos:hiddenLabel), e.g. the half-width NDB name.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#hiddenLabel"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#hiddenLabel"
+    },
+    "receiptCode": {
+     "name": "receiptCode",
+     "type": "STRING",
+     "description": "The 9-digit drug code of the claims (receipt) processing system (医薬品コード), the key of NDB Open Data.",
+     "aliases": [
+      "receipt code",
+      "レセプト電算処理システム用コード"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#receiptCode",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#receiptCode",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+          "path": "dm:receiptCode",
+          "constraint": "sh:minCount",
+          "value": "1",
+          "message": "A Japanese product needs exactly one receipt code of 9 digits."
+         }
+        ]
+       }
+      }
+     },
+     "pattern": "^[0-9]{9}$"
+    },
+    "cmsGenericName": {
+     "name": "cmsGenericName",
+     "type": "STRING",
+     "description": "Generic name exactly as spelled in the CMS data (Gnrc_Name), e.g. 'Dapaglifloz Propaned/Metformin'.",
+     "aliases": [
+      "CMS generic name",
+      "CMS一般名",
+      "CMS通用名"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#cmsGenericName",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#cmsGenericName",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string"
+       }
+      }
+     }
+    },
+    "dispensingUnit": {
+     "name": "dispensingUnit",
+     "type": "STRING",
+     "description": "The unit in which quantities are counted (錠 tablet, キット kit, 筒 cartridge ...). Quantities in different units cannot be added.",
+     "aliases": [
+      "dispensing unit",
+      "単位"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#dispensingUnit",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#dispensingUnit",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+          "path": "dm:dispensingUnit",
+          "constraint": "sh:minCount",
+          "value": "1",
+          "message": "A Japanese product needs exactly one dispensing unit."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "isCombinationProduct": {
+     "name": "isCombinationProduct",
+     "type": "BOOLEAN",
+     "description": "is combination product",
+     "aliases": [
+      "is combination product",
+      "配合剤",
+      "复方制剂"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#isCombinationProduct",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#isCombinationProduct",
+        "xsd": "http://www.w3.org/2001/XMLSchema#boolean"
+       }
+      }
+     }
+    },
+    "isGeneric": {
+     "name": "isGeneric",
+     "type": "BOOLEAN",
+     "description": "Generic (後発医薬品) according to NDB Open Data's 後発品区分; biosimilars count as generics.",
+     "aliases": [
+      "is generic",
+      "後発品"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#isGeneric",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#isGeneric",
+        "xsd": "http://www.w3.org/2001/XMLSchema#boolean",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+          "path": "dm:isGeneric",
+          "constraint": "sh:minCount",
+          "value": "1",
+          "message": "A Japanese product needs exactly one generic flag."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "isOriginator": {
+     "name": "isOriginator",
+     "type": "BOOLEAN",
+     "description": "Flagged 先発品 (originator) in the NHI price list. Neither generic nor originator: older products that predate the distinction and unified-name listings.",
+     "aliases": [
+      "is originator",
+      "先発品"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#isOriginator",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#isOriginator",
+        "xsd": "http://www.w3.org/2001/XMLSchema#boolean"
+       }
+      }
+     }
+    },
+    "nhiPrice": {
+     "name": "nhiPrice",
+     "type": "FLOAT",
+     "description": "Reimbursement price in yen per dispensing unit (tablet, pen, ...), as printed in NDB Open Data.",
+     "aliases": [
+      "NHI price (JPY per unit)",
+      "薬価"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#nhiPrice",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#nhiPrice",
+        "xsd": "http://www.w3.org/2001/XMLSchema#decimal",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+          "path": "dm:nhiPrice",
+          "constraint": "sh:minCount",
+          "value": "1",
+          "message": "A Japanese product needs exactly one positive NHI price."
+         },
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+          "path": "dm:nhiPrice",
+          "constraint": "sh:minExclusive",
+          "value": "0",
+          "message": "A Japanese product needs exactly one positive NHI price."
+         }
+        ]
+       }
+      }
+     }
+    },
+    "routeOfAdministration": {
+     "name": "routeOfAdministration",
+     "type": "STRING",
+     "description": "\"oral\" or \"injection\": the NDB table family (内服 / 注射) the product is reported in. Masking thresholds differ: 1,000 for oral, 400 for injection tables.",
+     "aliases": [
+      "route of administration",
+      "投与経路"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#routeOfAdministration",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#routeOfAdministration",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+          "path": "dm:routeOfAdministration",
+          "constraint": "sh:minCount",
+          "value": "1",
+          "message": "The route of administration is 'oral' or 'injection' (the NDB table family)."
+         }
+        ]
+       }
+      }
+     },
+     "one_of": [
+      "oral",
+      "injection"
+     ]
+    },
+    "yjCode": {
+     "name": "yjCode",
+     "type": "STRING",
+     "description": "The 12-character NHI price list code (薬価基準収載医薬品コード). Characters 1-4 are the therapeutic category, 1-7 the ingredient, 8 the dosage form.",
+     "aliases": [
+      "YJ code",
+      "薬価基準収載医薬品コード"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#yjCode",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#yjCode",
+        "xsd": "http://www.w3.org/2001/XMLSchema#string"
+       }
+      }
+     },
+     "pattern": "^[0-9]{7}[A-Z][0-9A-Z]{4}$"
+    }
+   },
+   "description": "A drug product as named in claims data: in Part D (CMS Brnd_Name, e.g. Jardiance; unbranded generics appear under their generic name), or in NDB Open Data, where each strength is its own product with a receipt code and a YJ code (e.g. ジャディアンス錠10mg).",
+   "aliases": [
+    "medicinal product",
+    "医薬品",
+    "药品"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#MedicinalProduct",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#MedicinalProduct",
+      "subClassOf": [
+       "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/MedicinalProduct"
+      ],
+      "comment": "US products are brand-level (all strengths together), Japanese products strength-level, because that is how each source counts. Compare them through their substances and classes, not one to one.",
+      "definedClasses": {
+       "SGLT2Product": {
+        "iri": "https://dgg32.github.io/glp/ontology#SGLT2Product",
+        "definition": "A medicinal product containing a substance in the SGLT2 inhibitor class, alone or in combination.",
+        "labels": [
+         "SGLT2 inhibitor product",
+         "SGLT2阻害薬製剤",
+         "SGLT2抑制剂产品"
+        ],
+        "materialize": "MATCH (n:MedicinalProduct) WHERE EXISTS { (n)-[:HAS_ACTIVE_SUBSTANCE]->(:Substance)-[:IN_THERAPEUTIC_CLASS]->(:TherapeuticClass)-[:BROADER*0..]->(:TherapeuticClass {id: 'SGLT2Inhibitor'}) } SET n:SGLT2Product"
+       },
+       "GLP1Product": {
+        "iri": "https://dgg32.github.io/glp/ontology#GLP1Product",
+        "definition": "A medicinal product containing a substance in the GLP-1 receptor agonist class (including dual GIP/GLP-1 agonists), alone or in combination, whatever its Japanese therapeutic category (249 or 396).",
+        "labels": [
+         "GLP-1 receptor agonist product",
+         "GLP-1受容体作動薬製剤",
+         "GLP-1受体激动剂产品"
+        ],
+        "materialize": "MATCH (n:MedicinalProduct) WHERE EXISTS { (n)-[:HAS_ACTIVE_SUBSTANCE]->(:Substance)-[:IN_THERAPEUTIC_CLASS]->(:TherapeuticClass)-[:BROADER*0..]->(:TherapeuticClass {id: 'GLP1ReceptorAgonist'}) } SET n:GLP1Product"
+       }
+      },
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "constraint": "sh:sparql",
+        "message": "Product flagged both generic (NDB) and originator (price list).",
+        "select": "SELECT $this WHERE { $this dm:isGeneric true ; dm:isOriginator true }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "constraint": "sh:sparql",
+        "message": "The first three digits of the YJ code must be the product's therapeutic category.",
+        "select": "SELECT $this ?value WHERE { $this dm:yjCode ?value ; dm:inJapaneseDrugClass/skos:notation ?code . FILTER (SUBSTR(?value, 1, 3) != STR(?code)) }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#ProductShape",
+        "constraint": "sh:sparql",
+        "message": "The combination flag does not match the number of active substances.",
+        "select": "SELECT $this ?value WHERE { $this dm:isCombinationProduct ?value . { SELECT $this (COUNT(?s) AS ?n) WHERE { $this dm:hasActiveSubstance ?s } GROUP BY $this } FILTER ((?value && ?n < 2) || (!?value && ?n > 1)) }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#ProductSourceShape",
+        "constraint": "sh:xone",
+        "message": "A product needs either a CMS generic name (US) or a YJ code (Japan), not both."
+       }
+      ]
+     }
+    }
+   },
+   "constraints": {
+    "medicinalproduct-isgeneric-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "isGeneric"
+     ],
+     "name": "medicinalproduct-isgeneric-type"
+    },
+    "medicinalproduct-nhiprice-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "nhiPrice"
+     ],
+     "name": "medicinalproduct-nhiprice-type"
+    }
+   }
+  },
+  "Substance": {
+   "label": "Substance",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Substance slug, e.g. empagliflozin.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "hiddenLabels": {
+     "name": "hiddenLabels",
+     "type": "LIST<STRING>",
+     "description": "Spellings found in the source data (skos:hiddenLabel, all languages), e.g. CMS and NDB names.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#hiddenLabel"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#hiddenLabel"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    },
+    "atcCodes": {
+     "name": "atcCodes",
+     "type": "LIST<STRING>",
+     "description": "WHO ATC codes (skos:exactMatch to ATC); insulins have one per formulation.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#exactMatch"
+    },
+    "rxcui": {
+     "name": "rxcui",
+     "type": "STRING",
+     "description": "RxNorm concept id (skos:exactMatch to RxNorm).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#exactMatch"
+    },
+    "meshId": {
+     "name": "meshId",
+     "type": "STRING",
+     "description": "MeSH id (skos:exactMatch to MeSH).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#exactMatch"
+    }
+   },
+   "description": "An active substance of a medicinal product, e.g. empagliflozin. A combination product has more than one.",
+   "aliases": [
+    "substance",
+    "有効成分",
+    "活性成分"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#Substance",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#Substance",
+      "subClassOf": [
+       "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/Substance"
+      ],
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#SubstanceShape",
+        "constraint": "sh:sparql",
+        "message": "A substance is in exactly one most specific therapeutic class.",
+        "select": "SELECT $this WHERE { { SELECT $this (COUNT(DISTINCT ?c) AS ?n) WHERE { $this dm:inTherapeuticClass ?c . FILTER NOT EXISTS { $this dm:inTherapeuticClass ?narrower . ?narrower skos:broader+ ?c } } GROUP BY $this } FILTER (?n > 1) }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#SubstanceShape",
+        "constraint": "sh:sparql",
+        "message": "A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it.",
+        "select": "SELECT $this WHERE { FILTER NOT EXISTS { $this skos:exactMatch ?m . FILTER (STRSTARTS(STR(?m), \"http://purl.bioontology.org/ontology/RXNORM/\") || STRSTARTS(STR(?m), \"https://identifiers.org/umls:\")) } }"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "TherapeuticClass": {
+   "label": "TherapeuticClass",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Class key, e.g. SGLT2Inhibitor.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "definition": {
+     "name": "definition",
+     "type": "STRING",
+     "description": "Definition in English (skos:definition@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#definition",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#definition"
+    },
+    "notation": {
+     "name": "notation",
+     "type": "STRING",
+     "description": "Code of the concept in its classification (skos:notation).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#notation"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#notation"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    }
+   },
+   "description": "A concept in the therapeutic class scheme (e.g. SGLT2 inhibitors). The hierarchy itself is maintained as a SKOS concept scheme, not as OWL subclasses.",
+   "aliases": [
+    "therapeutic class",
+    "薬効群",
+    "ATC分類",
+    "治疗类别"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#TherapeuticClass",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#TherapeuticClass",
+      "subClassOf": [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     }
+    }
+   }
+  },
+  "Specialty": {
+   "label": "Specialty",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "NUCC taxonomy code, e.g. 207RE0101X, or a grouping slug.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "definition": {
+     "name": "definition",
+     "type": "STRING",
+     "description": "Definition in English (skos:definition@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#definition",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#definition"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    }
+   },
+   "description": "A concept from the NUCC Health Care Provider Taxonomy, published as a SKOS concept scheme.",
+   "aliases": [
+    "specialty",
+    "専門分野",
+    "专科"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#Specialty",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#Specialty",
+      "subClassOf": [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     }
+    }
+   }
+  },
+  "Indication": {
+   "label": "Indication",
+   "labels": {
+    "implied": [
+     "TherapeuticIndication",
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Indication key, e.g. T2DM.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    },
+    "meshId": {
+     "name": "meshId",
+     "type": "STRING",
+     "description": "MeSH descriptor id (skos:exactMatch to MeSH).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#exactMatch"
+    }
+   },
+   "description": "A disease or condition a medicinal product is authorized to treat, as stated in its FDA label, e.g. type 2 diabetes mellitus or obesity.",
+   "aliases": [
+    "indication",
+    "適応症",
+    "适应症"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#Indication",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#Indication",
+      "subClassOf": [
+       "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/TherapeuticIndication"
+      ],
+      "comment": "Indication concepts are MeSH descriptors (skos:exactMatch to MeSH) in the SKOS indication scheme."
+     }
+    }
+   }
+  },
+  "Organization": {
+   "label": "Organization",
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "US: the LEI of the GLEIF ultimate parent; Japan: a slug of the marketing authorization holder.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "name": {
+     "name": "name",
+     "type": "STRING",
+     "description": "Company name in English.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2000/01/rdf-schema#label",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    "name_ja": {
+     "name": "name_ja",
+     "type": "STRING",
+     "description": "Company name in Japanese.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2000/01/rdf-schema#label",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    "name_zh": {
+     "name": "name_zh",
+     "type": "STRING",
+     "description": "Company name in Chinese.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2000/01/rdf-schema#label",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    "lei": {
+     "name": "lei",
+     "type": "STRING",
+     "description": "Legal Entity Identifier of the corporate group (GLEIF), US companies only.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://purl.org/dc/terms/identifier"
+       }
+      }
+     },
+     "reference": "http://purl.org/dc/terms/identifier"
+    },
+    "altNames": {
+     "name": "altNames",
+     "type": "LIST<STRING>",
+     "description": "Other names, e.g. the Drugs@FDA application holders of the group.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    }
+   },
+   "description": "A company that holds the marketing authorization for a medicinal product: in the US the corporate group of the Drugs@FDA application holder (e.g. Boehringer Ingelheim), in Japan the holder named in the NHI price list (e.g. 日本ベーリンガーインゲルハイム).",
+   "aliases": [
+    "organization",
+    "組織",
+    "组织"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#Organization",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#Organization",
+      "subClassOf": [
+       "https://www.omg.org/spec/Commons/Organizations/Organization"
+      ],
+      "comment": "Drugs@FDA application holders are grouped by their GLEIF ultimate parent; the LEI of that parent is the dcterms:identifier and the last segment of the IRI. A Japanese subsidiary of such a group links to it with dm:partOfCorporateGroup."
+     }
+    }
+   }
+  },
+  "QuantitySlice": {
+   "label": "QuantitySlice",
+   "labels": {
+    "implied": [
+     "Slice"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Product, care setting and breakdown, e.g. 622224301/outpatient-external/prefecture.",
+     "key": true
+    },
+    "breakdown": {
+     "name": "breakdown",
+     "type": "STRING",
+     "description": "The dimension the slice is broken down by (qb:sliceStructure): prefecture, month or sex-age.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://purl.org/linked-data/cube#sliceStructure"
+       }
+      }
+     },
+     "reference": "http://purl.org/linked-data/cube#sliceStructure",
+     "must_exist": true,
+     "one_of": [
+      "prefecture",
+      "month",
+      "sex-age"
+     ]
+    },
+    "masked": {
+     "name": "masked",
+     "type": "BOOLEAN",
+     "description": "True when NDB masked the national total (sdmx-attribute:confStatus sdmx-code:confStatus-C).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://purl.org/linked-data/sdmx/2009/attribute#confStatus"
+       }
+      }
+     },
+     "reference": "http://purl.org/linked-data/sdmx/2009/attribute#confStatus"
+    },
+    "totalQuantity": {
+     "name": "totalQuantity",
+     "type": "FLOAT",
+     "description": "The national total of the row (総計). Unmasked unless the whole product is below the masking threshold in that care setting; then the slice carries sdmx-attribute:confStatus instead.",
+     "aliases": [
+      "total quantity",
+      "総計（処方数量）"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#totalQuantity",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#totalQuantity",
+        "xsd": "http://www.w3.org/2001/XMLSchema#decimal",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
+          "path": "dm:totalQuantity",
+          "constraint": "sh:minInclusive",
+          "value": "0",
+          "message": "The national total is one non-negative decimal."
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "description": "The quantity of one medicinal product dispensed in one care setting in one NDB Open Data release, broken down by one dimension (prefecture, month or sex-age band). One row of one NDB table; its cells are the qb:observation values.",
+   "aliases": [
+    "quantity slice",
+    "数量スライス",
+    "数量切片"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#QuantitySlice",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#QuantitySlice",
+      "subClassOf": [
+       "http://purl.org/linked-data/cube#Slice"
+      ],
+      "comment": "An RDF Data Cube slice fixes product, care setting and dimension once, so each cell needs only three triples: the link from the slice, the dimension value, and the quantity or the confidentiality flag.",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
+        "constraint": "sh:sparql",
+        "message": "A slice needs one observation per prefecture (47), month (12) or sex-age band (42).",
+        "select": "SELECT $this (?n AS ?value) WHERE { { SELECT $this ?key (COUNT(?o) AS ?n) WHERE { $this qb:sliceStructure ?key . OPTIONAL { $this qb:observation ?o } } GROUP BY $this ?key } # Stardog does not allow VALUES in SPARQL constraints, hence IF BIND (IF(?key = <https://dgg32.github.io/glp/data/ndb/key/prefecture>, 47, IF(?key = <https://dgg32.github.io/glp/data/ndb/key/month>, 12, 42)) AS ?expected) FILTER (?n != ?expected) }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
+        "constraint": "sh:sparql",
+        "message": "An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables).",
+        "select": "SELECT $this ?value WHERE { $this dm:aboutProduct/dm:routeOfAdministration ?route ; qb:observation/dm:quantity ?value . FILTER (?value > 0 && ?value < IF(?route = \"oral\", 1000, 400)) }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
+        "constraint": "sh:sparql",
+        "message": "The cells add up to more than the national total, or, with no cell masked, not to the total.",
+        "select": "SELECT $this (?sum AS ?value) WHERE { { SELECT $this (SUM(?q) AS ?sum) (COUNT(?m) AS ?masked) WHERE { $this qb:observation ?o . OPTIONAL { ?o dm:quantity ?q } OPTIONAL { ?o sdmx-attribute:confStatus ?m } } GROUP BY $this } $this dm:totalQuantity ?total . FILTER (?sum > ?total + 0.01 || (?masked = 0 && ABS(?sum - ?total) > 0.01)) }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#SliceTotalShape",
+        "constraint": "sh:xone",
+        "message": "Either the national total is present or it is flagged as masked (exactly one of the two)."
+       }
+      ]
+     }
+    }
+   },
+   "constraints": {
+    "quantityslice-totalquantity-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "totalQuantity"
+     ],
+     "name": "quantityslice-totalquantity-type"
+    }
+   }
+  },
+  "Observation": {
+   "label": "Observation",
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Slice id and cell, e.g. 622224301/outpatient-external/prefecture/13.",
+     "key": true
+    },
+    "masked": {
+     "name": "masked",
+     "type": "BOOLEAN",
+     "description": "True when NDB masked the cell (sdmx-attribute:confStatus sdmx-code:confStatus-C); quantity is then absent.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://purl.org/linked-data/sdmx/2009/attribute#confStatus"
+       }
+      }
+     },
+     "reference": "http://purl.org/linked-data/sdmx/2009/attribute#confStatus"
+    },
+    "month": {
+     "name": "month",
+     "type": "DATE",
+     "description": "month of care",
+     "aliases": [
+      "month of care",
+      "診療月"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#month",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#month",
+        "xsd": "http://www.w3.org/2001/XMLSchema#gYearMonth"
+       }
+      }
+     }
+    },
+    "quantity": {
+     "name": "quantity",
+     "type": "FLOAT",
+     "description": "Dispensed quantity in the product's dispensing unit. Absent when NDB masked the cell; the observation then carries sdmx-attribute:confStatus sdmx-code:confStatus-C.",
+     "aliases": [
+      "quantity",
+      "処方数量"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#quantity",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#quantity",
+        "xsd": "http://www.w3.org/2001/XMLSchema#decimal",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#ObservationShape",
+          "path": "dm:quantity",
+          "constraint": "sh:minInclusive",
+          "value": "0",
+          "message": "A quantity is one non-negative decimal."
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "description": "observation",
+   "aliases": [
+    "observation"
+   ],
+   "reference": "http://purl.org/linked-data/cube#Observation",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "http://purl.org/linked-data/cube#Observation",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#ObservationDimensionShape",
+        "constraint": "sh:xone",
+        "message": "A cell has exactly one dimension value: a prefecture, a month or a sex-age band."
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#ObservationShape",
+        "constraint": "sh:xone",
+        "message": "Either the quantity is present or the cell is flagged as masked (exactly one of the two)."
+       }
+      ]
+     }
+    }
+   },
+   "constraints": {
+    "observation-quantity-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "quantity"
+     ],
+     "name": "observation-quantity-type"
+    }
+   }
+  },
+  "Prefecture": {
+   "label": "Prefecture",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "JIS X 0401 code, 01-47.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "notation": {
+     "name": "notation",
+     "type": "STRING",
+     "description": "Code of the concept in its classification (skos:notation).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#notation"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#notation"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    },
+    "isoCode": {
+     "name": "isoCode",
+     "type": "STRING",
+     "description": "ISO 3166-2 code, e.g. JP-13.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#exactMatch"
+    },
+    "wikidataId": {
+     "name": "wikidataId",
+     "type": "STRING",
+     "description": "Wikidata item, e.g. Q1490.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#exactMatch"
+    }
+   },
+   "description": "One of Japan's 47 prefectures, identified by its JIS X 0401 code (01-47).",
+   "aliases": [
+    "prefecture",
+    "都道府県",
+    "都道府县"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#Prefecture",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#Prefecture",
+      "subClassOf": [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     }
+    }
+   }
+  },
+  "SexAgeGroup": {
+   "label": "SexAgeGroup",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Sex and band, e.g. M65; F and M are the top concepts.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    },
+    "minAge": {
+     "name": "minAge",
+     "type": "INTEGER",
+     "description": "Lower bound of the age band in years (65 for 65-69).",
+     "aliases": [
+      "minimum age"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#minAge",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#minAge",
+        "xsd": "http://www.w3.org/2001/XMLSchema#integer"
+       }
+      }
+     }
+    }
+   },
+   "description": "A sex combined with a five-year age band (0-4 ... 95-99, 100+), as NDB Open Data reports them.",
+   "aliases": [
+    "sex and age band",
+    "性・年齢階級",
+    "性别年龄组"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#SexAgeGroup",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#SexAgeGroup",
+      "subClassOf": [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     }
+    }
+   }
+  },
+  "CareSetting": {
+   "label": "CareSetting",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Care setting key, e.g. outpatient-external.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "definition": {
+     "name": "definition",
+     "type": "STRING",
+     "description": "Definition in English (skos:definition@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#definition",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#definition"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    }
+   },
+   "description": "Where a drug was prescribed and dispensed: outpatient with a prescription filled at a community pharmacy (院外), outpatient dispensed in the clinic or hospital (院内), or inpatient (入院).",
+   "aliases": [
+    "care setting",
+    "診療区分",
+    "诊疗类别"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#CareSetting",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#CareSetting",
+      "subClassOf": [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     }
+    }
+   }
+  },
+  "JapaneseDrugClass": {
+   "label": "JapaneseDrugClass",
+   "labels": {
+    "implied": [
+     "Concept"
+    ]
+   },
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Three-digit category code, e.g. 396.",
+     "key": true
+    },
+    "iri": {
+     "name": "iri",
+     "type": "STRING",
+     "description": "The IRI of the resource in the RDF graph (the master copy).",
+     "unique": true
+    },
+    "prefLabel": {
+     "name": "prefLabel",
+     "type": "STRING",
+     "description": "Preferred name in English (skos:prefLabel@en).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel",
+     "must_exist": true
+    },
+    "prefLabel_ja": {
+     "name": "prefLabel_ja",
+     "type": "STRING",
+     "description": "Preferred name in Japanese (skos:prefLabel@ja).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "prefLabel_zh": {
+     "name": "prefLabel_zh",
+     "type": "STRING",
+     "description": "Preferred name in Chinese (skos:prefLabel@zh).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#prefLabel"
+    },
+    "altLabels_en": {
+     "name": "altLabels_en",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in English (skos:altLabel@en), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "en"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_ja": {
+     "name": "altLabels_ja",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Japanese (skos:altLabel@ja), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "ja"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "altLabels_zh": {
+     "name": "altLabels_zh",
+     "type": "LIST<STRING>",
+     "description": "Synonyms in Chinese (skos:altLabel@zh), for term normalization.",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "lang": "zh"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#altLabel"
+    },
+    "notation": {
+     "name": "notation",
+     "type": "STRING",
+     "description": "Code of the concept in its classification (skos:notation).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#notation"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#notation"
+    },
+    "inScheme": {
+     "name": "inScheme",
+     "type": "STRING",
+     "description": "IRI of the SKOS concept scheme the concept belongs to (skos:inScheme).",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "http://www.w3.org/2004/02/skos/core#inScheme"
+       }
+      }
+     },
+     "reference": "http://www.w3.org/2004/02/skos/core#inScheme",
+     "must_exist": true
+    }
+   },
+   "description": "A three-digit therapeutic category of the Japan Standard Commodity Classification (薬効分類), as used by the NHI price list and NDB Open Data, e.g. 396 糖尿病用剤.",
+   "aliases": [
+    "Japanese therapeutic category",
+    "薬効分類",
+    "日本药效分类"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#JapaneseDrugClass",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#JapaneseDrugClass",
+      "subClassOf": [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ],
+      "comment": "Not the same tree as ATC: GLP-1 receptor agonists are filed under 249 (other hormone preparations). The SKOS mapping properties in vocab/jp-drug-class.ttl relate the two."
+     }
+    }
+   }
+  }
+ },
+ "relationships": {
+  "about-product": {
+   "type": "ABOUT_PRODUCT",
+   "from": {
+    "node": "QuantitySlice",
+    "label": "QuantitySlice",
+    "max_count": 1,
+    "min_count": 1
+   },
+   "to": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct"
+   },
+   "description": "Not dm:forProduct, whose domain is dm:Prescription: with reasoning, every slice would become a prescription.",
+   "aliases": [
+    "about product"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#aboutProduct",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#aboutProduct"
+     }
+    }
+   }
+  },
+  "care-setting": {
+   "type": "CARE_SETTING",
+   "from": {
+    "node": "QuantitySlice",
+    "label": "QuantitySlice",
+    "max_count": 1,
+    "min_count": 1
+   },
+   "to": {
+    "node": "CareSetting",
+    "label": "CareSetting"
+   },
+   "description": "care setting",
+   "aliases": [
+    "care setting"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#careSetting",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#careSetting"
+     }
+    }
+   }
+  },
+  "for-product": {
+   "type": "FOR_PRODUCT",
+   "from": {
+    "node": "Prescription",
+    "label": "Prescription",
+    "max_count": 1,
+    "min_count": 1
+   },
+   "to": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct"
+   },
+   "description": "for product",
+   "aliases": [
+    "for product"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#forProduct",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#forProduct"
+     }
+    }
+   }
+  },
+  "has-active-substance": {
+   "type": "HAS_ACTIVE_SUBSTANCE",
+   "from": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct",
+    "min_count": 1
+   },
+   "to": {
+    "node": "Substance",
+    "label": "Substance"
+   },
+   "description": "Shortcut for the IDMP-O pattern product -hasActiveIngredient-> ActiveIngredient role -isPlayedBy-> Substance. The property chain makes data modelled the IDMP-O way also answer queries that use this shortcut.",
+   "aliases": [
+    "has active substance"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#hasActiveSubstance",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#hasActiveSubstance",
+      "propertyChainAxiom": [
+       "idmp-mprd:hasActiveIngredient / cmns-rlcmp:isPlayedBy"
+      ]
+     }
+    }
+   }
+  },
+  "has-indication": {
+   "type": "HAS_INDICATION",
+   "from": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct",
+    "min_count": 1
+   },
+   "to": {
+    "node": "Indication",
+    "label": "Indication"
+   },
+   "description": "has indication",
+   "aliases": [
+    "has indication"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#hasIndication",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#hasIndication",
+      "subPropertyOf": "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/hasTherapeuticIndication"
+     }
+    }
+   }
+  },
+  "has-primary-specialty": {
+   "type": "HAS_PRIMARY_SPECIALTY",
+   "from": {
+    "node": "HealthcareProfessional",
+    "label": "HealthcareProfessional",
+    "max_count": 1
+   },
+   "to": {
+    "node": "Specialty",
+    "label": "Specialty"
+   },
+   "description": "The NPI Registry taxonomy flagged primary.",
+   "aliases": [
+    "has primary specialty"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#hasPrimarySpecialty",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#hasPrimarySpecialty",
+      "subPropertyOf": "https://dgg32.github.io/glp/ontology#hasSpecialty",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#PrescriberShape",
+        "path": "dm:hasPrimarySpecialty",
+        "constraint": "sh:not",
+        "value": {
+         "hasValue": "https://dgg32.github.io/glp/vocab/specialty/390200000X"
+        },
+        "message": "Primary specialty is 'Student in an Organized Health Care Education/Training Program'; use the CMS prescriber type for analysis.",
+        "severity": "Info"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "has-specialty": {
+   "type": "HAS_SPECIALTY",
+   "from": {
+    "node": "HealthcareProfessional",
+    "label": "HealthcareProfessional"
+   },
+   "to": {
+    "node": "Specialty",
+    "label": "Specialty"
+   },
+   "description": "has specialty",
+   "aliases": [
+    "has specialty"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#hasSpecialty",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#hasSpecialty",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#PrescriberShape",
+        "path": "dm:hasSpecialty",
+        "constraint": "sh:minCount",
+        "value": "1",
+        "message": "No NUCC specialty (prescriber not found in the NPI Registry).",
+        "severity": "Warning"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#PrescriberShape",
+        "path": "dm:hasSpecialty",
+        "constraint": "sh:class",
+        "value": "https://dgg32.github.io/glp/ontology#Specialty",
+        "message": "No NUCC specialty (prescriber not found in the NPI Registry).",
+        "severity": "Warning"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "in-japanese-drug-class": {
+   "type": "IN_JAPANESE_DRUG_CLASS",
+   "from": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct",
+    "max_count": 1
+   },
+   "to": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "description": "in Japanese therapeutic category",
+   "aliases": [
+    "in Japanese therapeutic category"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#inJapaneseDrugClass",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#inJapaneseDrugClass",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "path": "dm:inJapaneseDrugClass",
+        "constraint": "sh:minCount",
+        "value": "1",
+        "message": "A Japanese product is in exactly one Japanese therapeutic category."
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "path": "dm:inJapaneseDrugClass",
+        "constraint": "sh:maxCount",
+        "value": "1",
+        "message": "A Japanese product is in exactly one Japanese therapeutic category."
+       }
+      ]
+     }
+    }
+   }
+  },
+  "in-therapeutic-class": {
+   "type": "IN_THERAPEUTIC_CLASS",
+   "from": {
+    "node": "Substance",
+    "label": "Substance",
+    "min_count": 1
+   },
+   "to": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "description": "Assert only the most specific class. The property chain rolls membership up the SKOS hierarchy, so empagliflozin in 'SGLT2 inhibitors' is also inferred to be in 'blood glucose lowering drugs'.",
+   "aliases": [
+    "in therapeutic class"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#inTherapeuticClass",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#inTherapeuticClass",
+      "propertyChainAxiom": [
+       "dm:inTherapeuticClass / skos:broaderTransitive"
+      ]
+     }
+    }
+   }
+  },
+  "manufactured-by": {
+   "type": "MANUFACTURED_BY",
+   "from": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct"
+   },
+   "to": {
+    "node": "Organization",
+    "label": "Organization"
+   },
+   "description": "manufactured by",
+   "aliases": [
+    "manufactured by"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#manufacturedBy",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#manufacturedBy",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#ProductShape",
+        "path": "dm:manufacturedBy",
+        "constraint": "sh:maxCount",
+        "value": "1",
+        "message": "Product has more than one manufacturer (application holder) on record.",
+        "severity": "Warning"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "part-of-corporate-group": {
+   "type": "PART_OF_CORPORATE_GROUP",
+   "from": {
+    "node": "Organization",
+    "label": "Organization"
+   },
+   "to": {
+    "node": "Organization",
+    "label": "Organization"
+   },
+   "description": "Links a national company (e.g. the Japanese marketing authorization holder 日本ベーリンガーインゲルハイム) to its corporate group as identified by GLEIF.",
+   "aliases": [
+    "part of corporate group"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#partOfCorporateGroup",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#partOfCorporateGroup"
+     }
+    }
+   }
+  },
+  "prefecture": {
+   "type": "PREFECTURE",
+   "from": {
+    "node": "Observation",
+    "label": "Observation"
+   },
+   "to": {
+    "node": "Prefecture",
+    "label": "Prefecture"
+   },
+   "description": "The prefecture of the medical institution that issued the claim (not where the patient lives).",
+   "aliases": [
+    "prefecture"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#prefecture",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#prefecture"
+     }
+    }
+   }
+  },
+  "prescribed-by": {
+   "type": "PRESCRIBED_BY",
+   "from": {
+    "node": "Prescription",
+    "label": "Prescription",
+    "max_count": 1,
+    "min_count": 1
+   },
+   "to": {
+    "node": "HealthcareProfessional",
+    "label": "HealthcareProfessional",
+    "min_count": 1
+   },
+   "description": "prescribed by",
+   "aliases": [
+    "prescribed by"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#prescribedBy",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#prescribedBy"
+     }
+    }
+   }
+  },
+  "sex-age-group": {
+   "type": "SEX_AGE_GROUP",
+   "from": {
+    "node": "Observation",
+    "label": "Observation"
+   },
+   "to": {
+    "node": "SexAgeGroup",
+    "label": "SexAgeGroup"
+   },
+   "description": "sex and age band",
+   "aliases": [
+    "sex and age band"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#sexAgeGroup",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#sexAgeGroup"
+     }
+    }
+   }
+  },
+  "observation": {
+   "type": "OBSERVATION",
+   "from": {
+    "node": "QuantitySlice",
+    "label": "QuantitySlice"
+   },
+   "to": {
+    "node": "Observation",
+    "label": "Observation"
+   },
+   "description": "Observations are not typed in the data (one triple each saved); the range types them under reasoning.",
+   "aliases": [
+    "observation"
+   ],
+   "reference": "http://purl.org/linked-data/cube#observation",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://purl.org/linked-data/cube#observation"
+     }
+    }
+   }
+  },
+  "broader-therapeuticclass": {
+   "type": "BROADER",
+   "from": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "to": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "description": "The broader concept in the same scheme (skos:broader).",
+   "aliases": [
+    "has broader"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#broader",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#broader"
+     }
+    }
+   }
+  },
+  "broader-specialty": {
+   "type": "BROADER",
+   "from": {
+    "node": "Specialty",
+    "label": "Specialty"
+   },
+   "to": {
+    "node": "Specialty",
+    "label": "Specialty"
+   },
+   "description": "The broader concept in the same scheme (skos:broader).",
+   "aliases": [
+    "has broader"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#broader",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#broader"
+     }
+    }
+   }
+  },
+  "broader-japanesedrugclass": {
+   "type": "BROADER",
+   "from": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "to": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "description": "The broader concept in the same scheme (skos:broader).",
+   "aliases": [
+    "has broader"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#broader",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#broader"
+     }
+    }
+   }
+  },
+  "broader-caresetting": {
+   "type": "BROADER",
+   "from": {
+    "node": "CareSetting",
+    "label": "CareSetting"
+   },
+   "to": {
+    "node": "CareSetting",
+    "label": "CareSetting"
+   },
+   "description": "The broader concept in the same scheme (skos:broader).",
+   "aliases": [
+    "has broader"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#broader",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#broader"
+     }
+    }
+   }
+  },
+  "broader-sexagegroup": {
+   "type": "BROADER",
+   "from": {
+    "node": "SexAgeGroup",
+    "label": "SexAgeGroup"
+   },
+   "to": {
+    "node": "SexAgeGroup",
+    "label": "SexAgeGroup"
+   },
+   "description": "The broader concept in the same scheme (skos:broader).",
+   "aliases": [
+    "has broader"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#broader",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#broader"
+     }
+    }
+   }
+  },
+  "exact-match": {
+   "type": "EXACT_MATCH",
+   "from": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "to": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "description": "Crosswalk from the Japanese category to the ATC-based class tree (exact match), computed from product counts.",
+   "aliases": [
+    "exact match"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#exactMatch",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#exactMatch"
+     }
+    }
+   }
+  },
+  "narrow-match": {
+   "type": "NARROW_MATCH",
+   "from": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "to": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "description": "Crosswalk from the Japanese category to the ATC-based class tree (narrow match), computed from product counts.",
+   "aliases": [
+    "narrow match"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#narrowMatch",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#narrowMatch"
+     }
+    }
+   }
+  },
+  "broad-match": {
+   "type": "BROAD_MATCH",
+   "from": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "to": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "description": "Crosswalk from the Japanese category to the ATC-based class tree (broad match), computed from product counts.",
+   "aliases": [
+    "broad match"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#broadMatch",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#broadMatch"
+     }
+    }
+   }
+  },
+  "related-match": {
+   "type": "RELATED_MATCH",
+   "from": {
+    "node": "JapaneseDrugClass",
+    "label": "JapaneseDrugClass"
+   },
+   "to": {
+    "node": "TherapeuticClass",
+    "label": "TherapeuticClass"
+   },
+   "description": "Crosswalk from the Japanese category to the ATC-based class tree (related match), computed from product counts.",
+   "aliases": [
+    "related match"
+   ],
+   "reference": "http://www.w3.org/2004/02/skos/core#relatedMatch",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "http://www.w3.org/2004/02/skos/core#relatedMatch"
+     }
+    }
+   }
+  }
+ },
+ "extensions": {
+  "custom": {
+   "glp": {
+    "ontology": "https://dgg32.github.io/glp/ontology",
+    "versionIRI": "https://dgg32.github.io/glp/ontology/0.6.0",
+    "titles": {
+     "en": "Diabetes Drug Market Ontology",
+     "ja": "糖尿病治療薬市場オントロジー",
+     "zh": "糖尿病药物市场本体"
+    },
+    "disjointLabels": [
+     "HealthcareProfessional",
+     "Prescription",
+     "MedicinalProduct",
+     "Substance",
+     "Indication",
+     "Organization",
+     "QuantitySlice",
+     "TherapeuticClass",
+     "Specialty",
+     "Prefecture",
+     "SexAgeGroup",
+     "CareSetting",
+     "JapaneseDrugClass"
+    ],
+    "changeNotes": [
+     "0.2.0 (2026-10-14): removed the age 65+ datatype properties to stay well inside the Stardog Cloud Free 1M-edge limit; dm:writes is now inferred only; IDMP-O definitions moved to imports/idmp-o-1.4.0-extract.ttl.",
+     "0.3.0 (2026-10-14): added dm:pseudonymousId (prescribers are identified by a keyed hash, never by NPI or name, in loaded data) and dm:cmsGenericName.",
+     "0.4.0 (2026-10-15): definitions only, no axiom changes. dm:Indication: indications are MeSH descriptors stated in FDA labels (example 'obesity' replaces 'chronic weight management'). dm:Organization: a company is the corporate group of a Drugs@FDA application holder, identified by the LEI of its GLEIF ultimate parent.",
+     "0.5.0 (2026-10-25): Japan (NDB Open Data). Added dm:QuantitySlice (an RDF Data Cube slice) with dm:aboutProduct, dm:careSetting and dm:totalQuantity, the observation dimensions dm:prefecture, dm:month and dm:sexAgeGroup, the measure dm:quantity and the SDMX confidentiality attribute for masked cells; Japanese product attributes (dm:yjCode, dm:receiptCode, dm:nhiPrice, dm:dispensingUnit, dm:isGeneric, dm:isOriginator, dm:routeOfAdministration, dm:inJapaneseDrugClass); dm:partOfCorporateGroup; concept classes dm:Prefecture, dm:SexAgeGroup, dm:CareSetting, dm:JapaneseDrugClass; defined classes dm:SGLT2Product and dm:GLP1Product. dm:MedicinalProduct and dm:Organization now cover Japanese products and marketing authorization holders. No change to existing axioms.",
+     "0.5.1 (2026-10-31): labels only, no axiom changes. Japanese and Chinese labels for the US data properties (dm:totalClaims 処方件数, dm:totalDrugCost, dm:city, ...), so the Snowflake semantic view generated from the ontology has synonyms in all three languages. Curated, pending native-speaker review.",
+     "0.5.2 (2026-10-31): labels only, no axiom changes. dm:TherapeuticClass is now 薬効群@ja (altLabel ATC分類@ja), because 薬効分類 is the name of the Japanese classification and stays with dm:JapaneseDrugClass alone. Both classes had 薬効分類, so a synonym generated from the labels could point at only one of them.",
+     "0.6.0 (2026-11-04): one new axiom, owl:AllDisjointClasses over the 13 asserted classes. Nothing can be, say, both a substance and an indication; before, a typo such as a product whose indication is a substance was absorbed by the range of dm:hasIndication (the substance was inferred to be an indication). Now it makes the data inconsistent, and scripts/check_local.py fails on it. No asserted individual had two of these types, so query results are unchanged."
+    ],
+    "generatedBy": "scripts/build_ogs.py"
+   }
+  },
+  "data_source_tables": {
+   "node-healthcareprofessional": {
+    "source": "data/neo4j/nodes/HealthcareProfessional.csv",
+    "columns": [
+     {
+      "name": "pseudonymousId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "city",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "cmsPrescriberType",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "state",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "pseudonymousId"
+    ]
+   },
+   "node-prescription": {
+    "source": "data/neo4j/nodes/Prescription.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "beneficiaryCountSuppressed",
+      "type": "STRING",
+      "suggested": "BOOLEAN",
+      "supported": [
+       "BOOLEAN"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "dataYear",
+      "type": "STRING",
+      "suggested": "INTEGER",
+      "supported": [
+       "INTEGER"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "total30DayFills",
+      "type": "STRING",
+      "suggested": "FLOAT",
+      "supported": [
+       "FLOAT"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "totalBeneficiaries",
+      "type": "STRING",
+      "suggested": "INTEGER",
+      "supported": [
+       "INTEGER"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "totalClaims",
+      "type": "STRING",
+      "suggested": "INTEGER",
+      "supported": [
+       "INTEGER"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "totalDaySupply",
+      "type": "STRING",
+      "suggested": "INTEGER",
+      "supported": [
+       "INTEGER"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "totalDrugCost",
+      "type": "STRING",
+      "suggested": "FLOAT",
+      "supported": [
+       "FLOAT"
+      ],
+      "nullable": false
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-medicinalproduct": {
+    "source": "data/neo4j/nodes/MedicinalProduct.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "name",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "name_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "hiddenLabels",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "receiptCode",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "cmsGenericName",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "dispensingUnit",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "isCombinationProduct",
+      "type": "STRING",
+      "suggested": "BOOLEAN",
+      "supported": [
+       "BOOLEAN"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "isGeneric",
+      "type": "STRING",
+      "suggested": "BOOLEAN",
+      "supported": [
+       "BOOLEAN"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "isOriginator",
+      "type": "STRING",
+      "suggested": "BOOLEAN",
+      "supported": [
+       "BOOLEAN"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "nhiPrice",
+      "type": "STRING",
+      "suggested": "FLOAT",
+      "supported": [
+       "FLOAT"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "routeOfAdministration",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "yjCode",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-substance": {
+    "source": "data/neo4j/nodes/Substance.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "hiddenLabels",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "atcCodes",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "rxcui",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "meshId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-therapeuticclass": {
+    "source": "data/neo4j/nodes/TherapeuticClass.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "definition",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "notation",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-specialty": {
+    "source": "data/neo4j/nodes/Specialty.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "definition",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-indication": {
+    "source": "data/neo4j/nodes/Indication.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "meshId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-organization": {
+    "source": "data/neo4j/nodes/Organization.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "name",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "name_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "name_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "lei",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altNames",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-quantityslice": {
+    "source": "data/neo4j/nodes/QuantitySlice.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "breakdown",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "masked",
+      "type": "STRING",
+      "suggested": "BOOLEAN",
+      "supported": [
+       "BOOLEAN"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "totalQuantity",
+      "type": "STRING",
+      "suggested": "FLOAT",
+      "supported": [
+       "FLOAT"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-observation": {
+    "source": "data/neo4j/nodes/Observation.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "masked",
+      "type": "STRING",
+      "suggested": "BOOLEAN",
+      "supported": [
+       "BOOLEAN"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "month",
+      "type": "STRING",
+      "suggested": "DATE",
+      "supported": [
+       "DATE"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "quantity",
+      "type": "STRING",
+      "suggested": "FLOAT",
+      "supported": [
+       "FLOAT"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-prefecture": {
+    "source": "data/neo4j/nodes/Prefecture.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "notation",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "isoCode",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "wikidataId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-sexagegroup": {
+    "source": "data/neo4j/nodes/SexAgeGroup.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "minAge",
+      "type": "STRING",
+      "suggested": "INTEGER",
+      "supported": [
+       "INTEGER"
+      ],
+      "nullable": true
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-caresetting": {
+    "source": "data/neo4j/nodes/CareSetting.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "definition",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "node-japanesedrugclass": {
+    "source": "data/neo4j/nodes/JapaneseDrugClass.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "iri",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "prefLabel_ja",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "prefLabel_zh",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_en",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_ja",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "altLabels_zh",
+      "type": "STRING",
+      "suggested": "LIST<STRING>",
+      "supported": [
+       "LIST<STRING>"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "notation",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": true
+     },
+     {
+      "name": "inScheme",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
+   "rel-about-product": {
+    "source": "data/neo4j/relationships/about-product.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-care-setting": {
+    "source": "data/neo4j/relationships/care-setting.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-for-product": {
+    "source": "data/neo4j/relationships/for-product.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-has-active-substance": {
+    "source": "data/neo4j/relationships/has-active-substance.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-has-indication": {
+    "source": "data/neo4j/relationships/has-indication.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-has-primary-specialty": {
+    "source": "data/neo4j/relationships/has-primary-specialty.csv",
+    "columns": [
+     {
+      "name": "from_pseudonymousId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-has-specialty": {
+    "source": "data/neo4j/relationships/has-specialty.csv",
+    "columns": [
+     {
+      "name": "from_pseudonymousId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-in-japanese-drug-class": {
+    "source": "data/neo4j/relationships/in-japanese-drug-class.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-in-therapeutic-class": {
+    "source": "data/neo4j/relationships/in-therapeutic-class.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-manufactured-by": {
+    "source": "data/neo4j/relationships/manufactured-by.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-part-of-corporate-group": {
+    "source": "data/neo4j/relationships/part-of-corporate-group.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-prefecture": {
+    "source": "data/neo4j/relationships/prefecture.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-prescribed-by": {
+    "source": "data/neo4j/relationships/prescribed-by.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_pseudonymousId",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-sex-age-group": {
+    "source": "data/neo4j/relationships/sex-age-group.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-observation": {
+    "source": "data/neo4j/relationships/observation.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-broader-therapeuticclass": {
+    "source": "data/neo4j/relationships/broader-therapeuticclass.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-broader-specialty": {
+    "source": "data/neo4j/relationships/broader-specialty.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-broader-japanesedrugclass": {
+    "source": "data/neo4j/relationships/broader-japanesedrugclass.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-broader-caresetting": {
+    "source": "data/neo4j/relationships/broader-caresetting.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-broader-sexagegroup": {
+    "source": "data/neo4j/relationships/broader-sexagegroup.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-exact-match": {
+    "source": "data/neo4j/relationships/exact-match.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-narrow-match": {
+    "source": "data/neo4j/relationships/narrow-match.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-broad-match": {
+    "source": "data/neo4j/relationships/broad-match.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-related-match": {
+    "source": "data/neo4j/relationships/related-match.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   }
+  },
+  "data_source_mappings": {
+   "neo4j-import": [
+    {
+     "type": "NODE",
+     "id": "map-node-healthcareprofessional",
+     "node": "HealthcareProfessional",
+     "table": "node-healthcareprofessional",
+     "mode": "MERGE",
+     "key": [
+      "pseudonymousId"
+     ],
+     "properties": {
+      "pseudonymousId": {
+       "column": "pseudonymousId"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "city": {
+       "column": "city"
+      },
+      "cmsPrescriberType": {
+       "column": "cmsPrescriberType"
+      },
+      "state": {
+       "column": "state"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-prescription",
+     "node": "Prescription",
+     "table": "node-prescription",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "beneficiaryCountSuppressed": {
+       "column": "beneficiaryCountSuppressed"
+      },
+      "dataYear": {
+       "column": "dataYear"
+      },
+      "total30DayFills": {
+       "column": "total30DayFills"
+      },
+      "totalBeneficiaries": {
+       "column": "totalBeneficiaries"
+      },
+      "totalClaims": {
+       "column": "totalClaims"
+      },
+      "totalDaySupply": {
+       "column": "totalDaySupply"
+      },
+      "totalDrugCost": {
+       "column": "totalDrugCost"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-medicinalproduct",
+     "node": "MedicinalProduct",
+     "table": "node-medicinalproduct",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "name": {
+       "column": "name"
+      },
+      "name_ja": {
+       "column": "name_ja"
+      },
+      "hiddenLabels": {
+       "column": "hiddenLabels"
+      },
+      "receiptCode": {
+       "column": "receiptCode"
+      },
+      "cmsGenericName": {
+       "column": "cmsGenericName"
+      },
+      "dispensingUnit": {
+       "column": "dispensingUnit"
+      },
+      "isCombinationProduct": {
+       "column": "isCombinationProduct"
+      },
+      "isGeneric": {
+       "column": "isGeneric"
+      },
+      "isOriginator": {
+       "column": "isOriginator"
+      },
+      "nhiPrice": {
+       "column": "nhiPrice"
+      },
+      "routeOfAdministration": {
+       "column": "routeOfAdministration"
+      },
+      "yjCode": {
+       "column": "yjCode"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-substance",
+     "node": "Substance",
+     "table": "node-substance",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "hiddenLabels": {
+       "column": "hiddenLabels"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      },
+      "atcCodes": {
+       "column": "atcCodes"
+      },
+      "rxcui": {
+       "column": "rxcui"
+      },
+      "meshId": {
+       "column": "meshId"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-therapeuticclass",
+     "node": "TherapeuticClass",
+     "table": "node-therapeuticclass",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "definition": {
+       "column": "definition"
+      },
+      "notation": {
+       "column": "notation"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-specialty",
+     "node": "Specialty",
+     "table": "node-specialty",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "definition": {
+       "column": "definition"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-indication",
+     "node": "Indication",
+     "table": "node-indication",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      },
+      "meshId": {
+       "column": "meshId"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-organization",
+     "node": "Organization",
+     "table": "node-organization",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "name": {
+       "column": "name"
+      },
+      "name_ja": {
+       "column": "name_ja"
+      },
+      "name_zh": {
+       "column": "name_zh"
+      },
+      "lei": {
+       "column": "lei"
+      },
+      "altNames": {
+       "column": "altNames"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-quantityslice",
+     "node": "QuantitySlice",
+     "table": "node-quantityslice",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "breakdown": {
+       "column": "breakdown"
+      },
+      "masked": {
+       "column": "masked"
+      },
+      "totalQuantity": {
+       "column": "totalQuantity"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-observation",
+     "node": "Observation",
+     "table": "node-observation",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "masked": {
+       "column": "masked"
+      },
+      "month": {
+       "column": "month"
+      },
+      "quantity": {
+       "column": "quantity"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-prefecture",
+     "node": "Prefecture",
+     "table": "node-prefecture",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "notation": {
+       "column": "notation"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      },
+      "isoCode": {
+       "column": "isoCode"
+      },
+      "wikidataId": {
+       "column": "wikidataId"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-sexagegroup",
+     "node": "SexAgeGroup",
+     "table": "node-sexagegroup",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      },
+      "minAge": {
+       "column": "minAge"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-caresetting",
+     "node": "CareSetting",
+     "table": "node-caresetting",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "definition": {
+       "column": "definition"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      }
+     }
+    },
+    {
+     "type": "NODE",
+     "id": "map-node-japanesedrugclass",
+     "node": "JapaneseDrugClass",
+     "table": "node-japanesedrugclass",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "iri": {
+       "column": "iri"
+      },
+      "prefLabel": {
+       "column": "prefLabel"
+      },
+      "prefLabel_ja": {
+       "column": "prefLabel_ja"
+      },
+      "prefLabel_zh": {
+       "column": "prefLabel_zh"
+      },
+      "altLabels_en": {
+       "column": "altLabels_en"
+      },
+      "altLabels_ja": {
+       "column": "altLabels_ja"
+      },
+      "altLabels_zh": {
+       "column": "altLabels_zh"
+      },
+      "notation": {
+       "column": "notation"
+      },
+      "inScheme": {
+       "column": "inScheme"
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-about-product",
+     "relationship": "about-product",
+     "table": "rel-about-product",
+     "mode": "MERGE",
+     "depends_on": "map-node-medicinalproduct",
+     "from_node": {
+      "label": "QuantitySlice",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-care-setting",
+     "relationship": "care-setting",
+     "table": "rel-care-setting",
+     "mode": "MERGE",
+     "depends_on": "map-node-caresetting",
+     "from_node": {
+      "label": "QuantitySlice",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "CareSetting",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-for-product",
+     "relationship": "for-product",
+     "table": "rel-for-product",
+     "mode": "MERGE",
+     "depends_on": "map-node-medicinalproduct",
+     "from_node": {
+      "label": "Prescription",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-has-active-substance",
+     "relationship": "has-active-substance",
+     "table": "rel-has-active-substance",
+     "mode": "MERGE",
+     "depends_on": "map-node-substance",
+     "from_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Substance",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-has-indication",
+     "relationship": "has-indication",
+     "table": "rel-has-indication",
+     "mode": "MERGE",
+     "depends_on": "map-node-indication",
+     "from_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Indication",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-has-primary-specialty",
+     "relationship": "has-primary-specialty",
+     "table": "rel-has-primary-specialty",
+     "mode": "MERGE",
+     "depends_on": "map-node-specialty",
+     "from_node": {
+      "label": "HealthcareProfessional",
+      "properties": {
+       "pseudonymousId": {
+        "column": "from_pseudonymousId"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Specialty",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-has-specialty",
+     "relationship": "has-specialty",
+     "table": "rel-has-specialty",
+     "mode": "MERGE",
+     "depends_on": "map-node-specialty",
+     "from_node": {
+      "label": "HealthcareProfessional",
+      "properties": {
+       "pseudonymousId": {
+        "column": "from_pseudonymousId"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Specialty",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-in-japanese-drug-class",
+     "relationship": "in-japanese-drug-class",
+     "table": "rel-in-japanese-drug-class",
+     "mode": "MERGE",
+     "depends_on": "map-node-japanesedrugclass",
+     "from_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-in-therapeutic-class",
+     "relationship": "in-therapeutic-class",
+     "table": "rel-in-therapeutic-class",
+     "mode": "MERGE",
+     "depends_on": "map-node-therapeuticclass",
+     "from_node": {
+      "label": "Substance",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-manufactured-by",
+     "relationship": "manufactured-by",
+     "table": "rel-manufactured-by",
+     "mode": "MERGE",
+     "depends_on": "map-node-organization",
+     "from_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Organization",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-part-of-corporate-group",
+     "relationship": "part-of-corporate-group",
+     "table": "rel-part-of-corporate-group",
+     "mode": "MERGE",
+     "depends_on": "map-node-organization",
+     "from_node": {
+      "label": "Organization",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Organization",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-prefecture",
+     "relationship": "prefecture",
+     "table": "rel-prefecture",
+     "mode": "MERGE",
+     "depends_on": "map-node-prefecture",
+     "from_node": {
+      "label": "Observation",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Prefecture",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-prescribed-by",
+     "relationship": "prescribed-by",
+     "table": "rel-prescribed-by",
+     "mode": "MERGE",
+     "depends_on": "map-node-healthcareprofessional",
+     "from_node": {
+      "label": "Prescription",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "HealthcareProfessional",
+      "properties": {
+       "pseudonymousId": {
+        "column": "to_pseudonymousId"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-sex-age-group",
+     "relationship": "sex-age-group",
+     "table": "rel-sex-age-group",
+     "mode": "MERGE",
+     "depends_on": "map-node-sexagegroup",
+     "from_node": {
+      "label": "Observation",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "SexAgeGroup",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-observation",
+     "relationship": "observation",
+     "table": "rel-observation",
+     "mode": "MERGE",
+     "depends_on": "map-node-observation",
+     "from_node": {
+      "label": "QuantitySlice",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Observation",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-broader-therapeuticclass",
+     "relationship": "broader-therapeuticclass",
+     "table": "rel-broader-therapeuticclass",
+     "mode": "MERGE",
+     "depends_on": "map-node-therapeuticclass",
+     "from_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-broader-specialty",
+     "relationship": "broader-specialty",
+     "table": "rel-broader-specialty",
+     "mode": "MERGE",
+     "depends_on": "map-node-specialty",
+     "from_node": {
+      "label": "Specialty",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "Specialty",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-broader-japanesedrugclass",
+     "relationship": "broader-japanesedrugclass",
+     "table": "rel-broader-japanesedrugclass",
+     "mode": "MERGE",
+     "depends_on": "map-node-japanesedrugclass",
+     "from_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-broader-caresetting",
+     "relationship": "broader-caresetting",
+     "table": "rel-broader-caresetting",
+     "mode": "MERGE",
+     "depends_on": "map-node-caresetting",
+     "from_node": {
+      "label": "CareSetting",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "CareSetting",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-broader-sexagegroup",
+     "relationship": "broader-sexagegroup",
+     "table": "rel-broader-sexagegroup",
+     "mode": "MERGE",
+     "depends_on": "map-node-sexagegroup",
+     "from_node": {
+      "label": "SexAgeGroup",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "SexAgeGroup",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-exact-match",
+     "relationship": "exact-match",
+     "table": "rel-exact-match",
+     "mode": "MERGE",
+     "depends_on": "map-node-therapeuticclass",
+     "from_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-narrow-match",
+     "relationship": "narrow-match",
+     "table": "rel-narrow-match",
+     "mode": "MERGE",
+     "depends_on": "map-node-therapeuticclass",
+     "from_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-broad-match",
+     "relationship": "broad-match",
+     "table": "rel-broad-match",
+     "mode": "MERGE",
+     "depends_on": "map-node-therapeuticclass",
+     "from_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-related-match",
+     "relationship": "related-match",
+     "table": "rel-related-match",
+     "mode": "MERGE",
+     "depends_on": "map-node-therapeuticclass",
+     "from_node": {
+      "label": "JapaneseDrugClass",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "TherapeuticClass",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

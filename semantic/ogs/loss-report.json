@@ -1,0 +1,2255 @@
+[
+ {
+  "source": "OWL",
+  "item": "dm:HealthcareProfessional rdfs:subClassOf prov:Person",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.labels.implied",
+  "note": "Flattened into the implied label Person; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:HealthcareProfessional rdfs:seeAlso",
+  "verdict": "carried",
+  "where": "nodes.HealthcareProfessional.extensions.custom.glp.seeAlso",
+  "note": "reference holds one URI and carries the class's own IRI."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:HealthcareProfessional a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.HealthcareProfessional.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:HealthcareProfessional rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:HealthcareProfessional skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prescription a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prescription rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prescription skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:MedicinalProduct rdfs:subClassOf idmp-mprd:MedicinalProduct",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.extensions.custom.glp.subClassOf",
+  "note": "Same local name as the identifier label, so a label adds nothing: the alignment to idmp-mprd:MedicinalProduct is custom data only (and the two classes collapse into one label)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:MedicinalProduct a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.MedicinalProduct.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:MedicinalProduct rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:MedicinalProduct skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Substance rdfs:subClassOf idmp-sub:Substance",
+  "verdict": "carried",
+  "where": "nodes.Substance.extensions.custom.glp.subClassOf",
+  "note": "Same local name as the identifier label, so a label adds nothing: the alignment to idmp-sub:Substance is custom data only (and the two classes collapse into one label)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Substance a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.Substance.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Substance rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.Substance.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Substance skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.Substance.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:TherapeuticClass rdfs:subClassOf skos:Concept",
+  "verdict": "descriptive",
+  "where": "nodes.TherapeuticClass.labels.implied",
+  "note": "Flattened into the implied label Concept; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:TherapeuticClass a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.TherapeuticClass.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:TherapeuticClass rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.TherapeuticClass.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:TherapeuticClass skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.TherapeuticClass.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Specialty rdfs:subClassOf skos:Concept",
+  "verdict": "descriptive",
+  "where": "nodes.Specialty.labels.implied",
+  "note": "Flattened into the implied label Concept; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Specialty a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.Specialty.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Specialty rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.Specialty.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Specialty skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.Specialty.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Indication rdfs:subClassOf idmp-mprd:TherapeuticIndication",
+  "verdict": "descriptive",
+  "where": "nodes.Indication.labels.implied",
+  "note": "Flattened into the implied label TherapeuticIndication; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Indication a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.Indication.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Indication rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.Indication.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Indication skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.Indication.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Organization rdfs:subClassOf cmns-org:Organization",
+  "verdict": "carried",
+  "where": "nodes.Organization.extensions.custom.glp.subClassOf",
+  "note": "Same local name as the identifier label, so a label adds nothing: the alignment to cmns-org:Organization is custom data only (and the two classes collapse into one label)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Organization a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.Organization.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Organization rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.Organization.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Organization skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.Organization.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:QuantitySlice rdfs:subClassOf qb:Slice",
+  "verdict": "descriptive",
+  "where": "nodes.QuantitySlice.labels.implied",
+  "note": "Flattened into the implied label Slice; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:QuantitySlice a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.QuantitySlice.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:QuantitySlice rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.QuantitySlice.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:QuantitySlice skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.QuantitySlice.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prefecture rdfs:subClassOf skos:Concept",
+  "verdict": "descriptive",
+  "where": "nodes.Prefecture.labels.implied",
+  "note": "Flattened into the implied label Concept; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prefecture a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.Prefecture.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prefecture rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.Prefecture.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:Prefecture skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.Prefecture.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:SexAgeGroup rdfs:subClassOf skos:Concept",
+  "verdict": "descriptive",
+  "where": "nodes.SexAgeGroup.labels.implied",
+  "note": "Flattened into the implied label Concept; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:SexAgeGroup a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.SexAgeGroup.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:SexAgeGroup rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.SexAgeGroup.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:SexAgeGroup skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.SexAgeGroup.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:CareSetting rdfs:subClassOf skos:Concept",
+  "verdict": "descriptive",
+  "where": "nodes.CareSetting.labels.implied",
+  "note": "Flattened into the implied label Concept; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:CareSetting a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.CareSetting.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:CareSetting rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.CareSetting.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:CareSetting skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.CareSetting.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:JapaneseDrugClass rdfs:subClassOf skos:Concept",
+  "verdict": "descriptive",
+  "where": "nodes.JapaneseDrugClass.labels.implied",
+  "note": "Flattened into the implied label Concept; the namespace is lost and nothing infers over it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:JapaneseDrugClass a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.JapaneseDrugClass.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:JapaneseDrugClass rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.JapaneseDrugClass.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:JapaneseDrugClass skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.JapaneseDrugClass.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:beneficiaryCountSuppressed rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.beneficiaryCountSuppressed",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:beneficiaryCountSuppressed rdfs:range xsd:boolean",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.beneficiaryCountSuppressed.type",
+  "note": "Type BOOLEAN. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:beneficiaryCountSuppressed a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.beneficiaryCountSuppressed",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:city rdfs:domain dm:HealthcareProfessional",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.city",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:city rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.city.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:cmsGenericName rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.cmsGenericName",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:cmsGenericName rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.cmsGenericName.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:cmsGenericName a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.cmsGenericName",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:cmsPrescriberType rdfs:domain dm:HealthcareProfessional",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.cmsPrescriberType",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:cmsPrescriberType rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.cmsPrescriberType.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:dataYear rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.dataYear",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:dataYear rdfs:range xsd:gYear",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.properties.dataYear.type",
+  "note": "xsd:gYear stored as an INTEGER year."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:dataYear a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.dataYear",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:dispensingUnit rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.dispensingUnit",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:dispensingUnit rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.dispensingUnit.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:dispensingUnit a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.dispensingUnit",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isCombinationProduct rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.isCombinationProduct",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isCombinationProduct rdfs:range xsd:boolean",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.isCombinationProduct.type",
+  "note": "Type BOOLEAN. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isCombinationProduct a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.isCombinationProduct",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isGeneric rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.isGeneric",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isGeneric rdfs:range xsd:boolean",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.isGeneric.type",
+  "note": "Type BOOLEAN. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isGeneric a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.isGeneric",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isOriginator rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.isOriginator",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isOriginator rdfs:range xsd:boolean",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.isOriginator.type",
+  "note": "Type BOOLEAN. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:isOriginator a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.isOriginator",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:minAge rdfs:domain dm:SexAgeGroup",
+  "verdict": "descriptive",
+  "where": "nodes.SexAgeGroup.properties.minAge",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:minAge rdfs:range xsd:integer",
+  "verdict": "descriptive",
+  "where": "nodes.SexAgeGroup.properties.minAge.type",
+  "note": "Type INTEGER. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:minAge a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.SexAgeGroup.properties.minAge",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:month rdfs:domain qb:Observation",
+  "verdict": "descriptive",
+  "where": "nodes.Observation.properties.month",
+  "note": "A property of the node, placed by CONFIG (the ontology leaves the domain open)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:month rdfs:range xsd:gYearMonth",
+  "verdict": "lossy",
+  "where": "nodes.Observation.properties.month.type",
+  "note": "xsd:gYearMonth stored as the DATE of the 1st."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:nhiPrice rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.nhiPrice",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:nhiPrice rdfs:range xsd:decimal",
+  "verdict": "lossy",
+  "where": "nodes.MedicinalProduct.properties.nhiPrice.type",
+  "note": "xsd:decimal stored as FLOAT (binary, not exact decimal)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:nhiPrice a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.nhiPrice",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:npi a owl:DatatypeProperty",
+  "verdict": "excluded",
+  "where": "-",
+  "note": "Privacy by design: real NPIs are never loaded (SHACL dms:PrescriberShape sh:maxCount 0)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:quantity rdfs:domain qb:Observation",
+  "verdict": "descriptive",
+  "where": "nodes.Observation.properties.quantity",
+  "note": "A property of the node, placed by CONFIG (the ontology leaves the domain open)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:quantity rdfs:range xsd:decimal",
+  "verdict": "lossy",
+  "where": "nodes.Observation.properties.quantity.type",
+  "note": "xsd:decimal stored as FLOAT (binary, not exact decimal)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:routeOfAdministration rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.routeOfAdministration",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:routeOfAdministration rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.routeOfAdministration.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:routeOfAdministration a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.routeOfAdministration",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:state rdfs:domain dm:HealthcareProfessional",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.state",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:state rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.state.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:total30DayFills rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.total30DayFills",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:total30DayFills rdfs:range xsd:decimal",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.properties.total30DayFills.type",
+  "note": "xsd:decimal stored as FLOAT (binary, not exact decimal)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:total30DayFills a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.total30DayFills",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalBeneficiaries rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.totalBeneficiaries",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalBeneficiaries rdfs:range xsd:nonNegativeInteger",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.properties.totalBeneficiaries.type",
+  "note": "xsd:nonNegativeInteger stored as INTEGER (sign not typed)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalBeneficiaries a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.totalBeneficiaries",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalClaims rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalClaims rdfs:range xsd:nonNegativeInteger",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.properties.totalClaims.type",
+  "note": "xsd:nonNegativeInteger stored as INTEGER (sign not typed)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalClaims a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalDaySupply rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.totalDaySupply",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalDaySupply rdfs:range xsd:nonNegativeInteger",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.properties.totalDaySupply.type",
+  "note": "xsd:nonNegativeInteger stored as INTEGER (sign not typed)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalDaySupply a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.totalDaySupply",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalDrugCost rdfs:domain dm:Prescription",
+  "verdict": "descriptive",
+  "where": "nodes.Prescription.properties.totalDrugCost",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalDrugCost rdfs:range xsd:decimal",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.properties.totalDrugCost.type",
+  "note": "xsd:decimal stored as FLOAT (binary, not exact decimal)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalDrugCost a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.totalDrugCost",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalQuantity rdfs:domain dm:QuantitySlice",
+  "verdict": "descriptive",
+  "where": "nodes.QuantitySlice.properties.totalQuantity",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalQuantity rdfs:range xsd:decimal",
+  "verdict": "lossy",
+  "where": "nodes.QuantitySlice.properties.totalQuantity.type",
+  "note": "xsd:decimal stored as FLOAT (binary, not exact decimal)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:totalQuantity a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.QuantitySlice.properties.totalQuantity",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:yjCode rdfs:domain dm:MedicinalProduct",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.yjCode",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:yjCode rdfs:range xsd:string",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.yjCode.type",
+  "note": "Type STRING. Enforced only where a SHACL sh:datatype asks for it (PROPERTY_TYPE)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:yjCode a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.yjCode",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:aboutProduct a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.about-product.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:aboutProduct domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.about-product.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:aboutProduct a owl:FunctionalProperty",
+  "verdict": "descriptive",
+  "where": "relationships.about-product.from.max_count",
+  "note": "At most one per start node: a count on the end, not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:careSetting a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.care-setting.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:careSetting domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.care-setting.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:careSetting a owl:FunctionalProperty",
+  "verdict": "descriptive",
+  "where": "relationships.care-setting.from.max_count",
+  "note": "At most one per start node: a count on the end, not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:forProduct a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.for-product.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:forProduct domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.for-product.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:forProduct a owl:FunctionalProperty",
+  "verdict": "descriptive",
+  "where": "relationships.for-product.from.max_count",
+  "note": "At most one per start node: a count on the end, not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasActiveSubstance a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.has-active-substance.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasActiveSubstance domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.has-active-substance.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasActiveSubstance owl:propertyChainAxiom (idmp-mprd:hasActiveIngredient / cmns-rlcmp:isPlayedBy)",
+  "verdict": "carried",
+  "where": "relationships.has-active-substance.extensions.custom.glp",
+  "note": "No inference: every query has to spell the chain out, e.g. -[:IN_THERAPEUTIC_CLASS]->()-[:BROADER*0..]->."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasIndication a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.has-indication.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasIndication domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.has-indication.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasIndication rdfs:subPropertyOf idmp-mprd:hasTherapeuticIndication",
+  "verdict": "carried",
+  "where": "relationships.has-indication.extensions.custom.glp",
+  "note": "Property hierarchies are excluded by the spec; the loader must also write the super-relationship if queries should find it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasPrimarySpecialty a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.has-primary-specialty.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasPrimarySpecialty domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.has-primary-specialty.from/to",
+  "note": "The two ends (inherited from dm:hasSpecialty); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasPrimarySpecialty a owl:FunctionalProperty",
+  "verdict": "descriptive",
+  "where": "relationships.has-primary-specialty.from.max_count",
+  "note": "At most one per start node: a count on the end, not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasPrimarySpecialty rdfs:subPropertyOf dm:hasSpecialty",
+  "verdict": "carried",
+  "where": "relationships.has-primary-specialty.extensions.custom.glp",
+  "note": "Property hierarchies are excluded by the spec; the loader must also write the super-relationship if queries should find it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasSpecialty a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.has-specialty.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasSpecialty domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.has-specialty.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inJapaneseDrugClass a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.in-japanese-drug-class.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inJapaneseDrugClass domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.in-japanese-drug-class.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inJapaneseDrugClass a owl:FunctionalProperty",
+  "verdict": "descriptive",
+  "where": "relationships.in-japanese-drug-class.from.max_count",
+  "note": "At most one per start node: a count on the end, not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inTherapeuticClass a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.in-therapeutic-class.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inTherapeuticClass domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.in-therapeutic-class.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inTherapeuticClass owl:propertyChainAxiom (dm:inTherapeuticClass / skos:broaderTransitive)",
+  "verdict": "carried",
+  "where": "relationships.in-therapeutic-class.extensions.custom.glp",
+  "note": "No inference: every query has to spell the chain out, e.g. -[:IN_THERAPEUTIC_CLASS]->()-[:BROADER*0..]->."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:manufacturedBy a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.manufactured-by.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:manufacturedBy domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.manufactured-by.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:partOfCorporateGroup a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.part-of-corporate-group.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:partOfCorporateGroup domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.part-of-corporate-group.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:prefecture a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.prefecture.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:prefecture domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.prefecture.from/to",
+  "note": "The two ends (rdfs:range; domain from CONFIG (a qb dimension has none)); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:prescribedBy a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.prescribed-by.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:prescribedBy domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.prescribed-by.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:prescribedBy a owl:FunctionalProperty",
+  "verdict": "descriptive",
+  "where": "relationships.prescribed-by.from.max_count",
+  "note": "At most one per start node: a count on the end, not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:sexAgeGroup a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.sex-age-group.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:sexAgeGroup domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.sex-age-group.from/to",
+  "note": "The two ends (rdfs:range; domain from CONFIG (a qb dimension has none)); not enforced."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:writes owl:inverseOf dm:prescribedBy",
+  "verdict": "mechanism",
+  "where": "relationship PRESCRIBED_BY",
+  "note": "No relationship of its own: dm:writes is PRESCRIBED_BY read backwards. Relationships are traversable in both directions."
+ },
+ {
+  "source": "OWL",
+  "item": "qb:observation",
+  "verdict": "enforced",
+  "where": "relationships.observation.type",
+  "note": "Domain qb:Slice narrowed to dm:QuantitySlice, the only slice class."
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:broader between dm:TherapeuticClass and dm:TherapeuticClass",
+  "verdict": "enforced",
+  "where": "relationships.broader-therapeuticclass.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:broader between dm:Specialty and dm:Specialty",
+  "verdict": "enforced",
+  "where": "relationships.broader-specialty.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:broader between dm:JapaneseDrugClass and dm:JapaneseDrugClass",
+  "verdict": "enforced",
+  "where": "relationships.broader-japanesedrugclass.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:broader between dm:CareSetting and dm:CareSetting",
+  "verdict": "enforced",
+  "where": "relationships.broader-caresetting.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:broader between dm:SexAgeGroup and dm:SexAgeGroup",
+  "verdict": "enforced",
+  "where": "relationships.broader-sexagegroup.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:exactMatch between dm:JapaneseDrugClass and dm:TherapeuticClass",
+  "verdict": "enforced",
+  "where": "relationships.exact-match.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:narrowMatch between dm:JapaneseDrugClass and dm:TherapeuticClass",
+  "verdict": "enforced",
+  "where": "relationships.narrow-match.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:broadMatch between dm:JapaneseDrugClass and dm:TherapeuticClass",
+  "verdict": "enforced",
+  "where": "relationships.broad-match.type",
+  "note": ""
+ },
+ {
+  "source": "SKOS",
+  "item": "skos:relatedMatch between dm:JapaneseDrugClass and dm:TherapeuticClass",
+  "verdict": "enforced",
+  "where": "relationships.related-match.type",
+  "note": ""
+ },
+ {
+  "source": "OWL",
+  "item": "dm:inTherapeuticClass owl:propertyChainAxiom ... skos:broaderTransitive (transitivity)",
+  "verdict": "carried",
+  "where": "relationships IN_THERAPEUTIC_CLASS/BROADER",
+  "note": "skos:broaderTransitive is not materialized; Cypher -[:BROADER*]-> replaces it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:SGLT2Prescriber owl:equivalentClass (intersectionOf ...)",
+  "verdict": "carried",
+  "where": "nodes.HealthcareProfessional.labels.optional + extensions.custom.glp.definedClasses",
+  "note": "An optional label; nothing infers membership. The restriction is compiled to a Cypher pattern that a loader can run (SET n:SGLT2Prescriber)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:GLP1Prescriber owl:equivalentClass (intersectionOf ...)",
+  "verdict": "carried",
+  "where": "nodes.HealthcareProfessional.labels.optional + extensions.custom.glp.definedClasses",
+  "note": "An optional label; nothing infers membership. The restriction is compiled to a Cypher pattern that a loader can run (SET n:GLP1Prescriber)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:SGLT2Product owl:equivalentClass (intersectionOf ...)",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.labels.optional + extensions.custom.glp.definedClasses",
+  "note": "An optional label; nothing infers membership. The restriction is compiled to a Cypher pattern that a loader can run (SET n:SGLT2Product)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:GLP1Product owl:equivalentClass (intersectionOf ...)",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.labels.optional + extensions.custom.glp.definedClasses",
+  "note": "An optional label; nothing infers membership. The restriction is compiled to a Cypher pattern that a loader can run (SET n:GLP1Product)."
+ },
+ {
+  "source": "OWL",
+  "item": "owl:AllDisjointClasses (13 classes)",
+  "verdict": "carried",
+  "where": "extensions.custom.glp.disjointLabels",
+  "note": "A node can carry any two identifier labels; nothing rejects it."
+ },
+ {
+  "source": "OWL",
+  "item": "owl:versionInfo / owl:versionIRI",
+  "verdict": "descriptive",
+  "where": "version",
+  "note": "The model's version is the ontology version."
+ },
+ {
+  "source": "OWL",
+  "item": "skos:changeNote (version history)",
+  "verdict": "carried",
+  "where": "extensions.custom.glp.changeNotes",
+  "note": ""
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @Substance",
+  "verdict": "enforced",
+  "where": "nodes.Substance.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @TherapeuticClass",
+  "verdict": "enforced",
+  "where": "nodes.TherapeuticClass.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @Specialty",
+  "verdict": "enforced",
+  "where": "nodes.Specialty.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @Indication",
+  "verdict": "enforced",
+  "where": "nodes.Indication.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @Prefecture",
+  "verdict": "enforced",
+  "where": "nodes.Prefecture.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @SexAgeGroup",
+  "verdict": "enforced",
+  "where": "nodes.SexAgeGroup.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @CareSetting",
+  "verdict": "enforced",
+  "where": "nodes.CareSetting.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:inScheme sh:minCount @JapaneseDrugClass",
+  "verdict": "enforced",
+  "where": "nodes.JapaneseDrugClass.properties.inScheme.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:ConceptShape property 0 (skos:inScheme)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @Substance",
+  "verdict": "mechanism",
+  "where": "nodes.Substance.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @TherapeuticClass",
+  "verdict": "mechanism",
+  "where": "nodes.TherapeuticClass.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @Specialty",
+  "verdict": "mechanism",
+  "where": "nodes.Specialty.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @Indication",
+  "verdict": "mechanism",
+  "where": "nodes.Indication.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @Prefecture",
+  "verdict": "mechanism",
+  "where": "nodes.Prefecture.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @SexAgeGroup",
+  "verdict": "mechanism",
+  "where": "nodes.SexAgeGroup.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @CareSetting",
+  "verdict": "mechanism",
+  "where": "nodes.CareSetting.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:uniqueLang @JapaneseDrugClass",
+  "verdict": "mechanism",
+  "where": "nodes.JapaneseDrugClass.properties.prefLabel",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ConceptShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @Substance",
+  "verdict": "enforced",
+  "where": "nodes.Substance.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @Substance",
+  "verdict": "mechanism",
+  "where": "nodes.Substance.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass",
+  "verdict": "enforced",
+  "where": "nodes.TherapeuticClass.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @TherapeuticClass",
+  "verdict": "mechanism",
+  "where": "nodes.TherapeuticClass.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @Specialty",
+  "verdict": "enforced",
+  "where": "nodes.Specialty.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @Specialty",
+  "verdict": "mechanism",
+  "where": "nodes.Specialty.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @Indication",
+  "verdict": "enforced",
+  "where": "nodes.Indication.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @Indication",
+  "verdict": "mechanism",
+  "where": "nodes.Indication.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @Prefecture",
+  "verdict": "enforced",
+  "where": "nodes.Prefecture.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @Prefecture",
+  "verdict": "mechanism",
+  "where": "nodes.Prefecture.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @SexAgeGroup",
+  "verdict": "enforced",
+  "where": "nodes.SexAgeGroup.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @SexAgeGroup",
+  "verdict": "mechanism",
+  "where": "nodes.SexAgeGroup.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @CareSetting",
+  "verdict": "enforced",
+  "where": "nodes.CareSetting.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @CareSetting",
+  "verdict": "mechanism",
+  "where": "nodes.CareSetting.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @JapaneseDrugClass",
+  "verdict": "enforced",
+  "where": "nodes.JapaneseDrugClass.properties.prefLabel.must_exist",
+  "note": "One property per language turns 'needs a en label' into an EXISTS constraint.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ConceptShape skos:prefLabel sh:qualifiedMaxCount @JapaneseDrugClass",
+  "verdict": "mechanism",
+  "where": "nodes.JapaneseDrugClass.properties.prefLabel",
+  "note": "A STRING property holds one value: at most one label in that language.",
+  "unit": "dms:ConceptShape property 2 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:IntermediateShape sh:sparql: A generated intermediate needs the inputs it was derived from and the script run that generated it.",
+  "verdict": "excluded",
+  "where": "-",
+  "note": "No node in the model is a target: the provenance graph is not loaded into Neo4j.",
+  "unit": "dms:IntermediateShape sparql 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape sh:sparql: Product flagged both generic (NDB) and originator (price list).",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:JapaneseProductShape sparql 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape sh:sparql: The first three digits of the YJ code must be the product's therapeutic category.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:JapaneseProductShape sparql 1"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:dispensingUnit sh:minCount",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.properties.dispensingUnit",
+  "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 0 (dm:dispensingUnit)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:dispensingUnit sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.dispensingUnit",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:JapaneseProductShape property 0 (dm:dispensingUnit)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:inJapaneseDrugClass sh:minCount",
+  "verdict": "carried",
+  "where": "relationships.in-japanese-drug-class",
+  "note": "Conditional target (only nodes that have dm:yjCode): a count on the end would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 1 (dm:inJapaneseDrugClass)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:inJapaneseDrugClass sh:maxCount",
+  "verdict": "carried",
+  "where": "relationships.in-japanese-drug-class",
+  "note": "Conditional target (only nodes that have dm:yjCode): a count on the end would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 1 (dm:inJapaneseDrugClass)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:inJapaneseDrugClass sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.in-japanese-drug-class.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:JapaneseProductShape property 1 (dm:inJapaneseDrugClass)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:isGeneric sh:minCount",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.properties.isGeneric",
+  "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 2 (dm:isGeneric)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:isGeneric sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.isGeneric",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:JapaneseProductShape property 2 (dm:isGeneric)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:isGeneric sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.MedicinalProduct.constraints.medicinalproduct-isgeneric-type",
+  "note": "PROPERTY_TYPE BOOLEAN.",
+  "unit": "dms:JapaneseProductShape property 2 (dm:isGeneric)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:nhiPrice sh:minCount",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.properties.nhiPrice",
+  "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:nhiPrice sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.nhiPrice",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:nhiPrice sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.MedicinalProduct.constraints.medicinalproduct-nhiprice-type",
+  "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:nhiPrice sh:minExclusive",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.properties.nhiPrice",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:receiptCode sh:minCount",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.properties.receiptCode",
+  "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 4 (dm:receiptCode)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:receiptCode sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.receiptCode",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:JapaneseProductShape property 4 (dm:receiptCode)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:receiptCode sh:pattern",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.receiptCode.pattern",
+  "note": "Recorded, not enforced.",
+  "unit": "dms:JapaneseProductShape property 4 (dm:receiptCode)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:routeOfAdministration sh:minCount",
+  "verdict": "carried",
+  "where": "nodes.MedicinalProduct.properties.routeOfAdministration",
+  "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 5 (dm:routeOfAdministration)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:routeOfAdministration sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.routeOfAdministration",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:JapaneseProductShape property 5 (dm:routeOfAdministration)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:yjCode sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.yjCode",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:JapaneseProductShape property 6 (dm:yjCode)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:yjCode sh:pattern",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.yjCode.pattern",
+  "note": "Recorded, not enforced.",
+  "unit": "dms:JapaneseProductShape property 6 (dm:yjCode)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:LineageHashShape sh:sparql: A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash.",
+  "verdict": "excluded",
+  "where": "-",
+  "note": "No node in the model is a target: the provenance graph is not loaded into Neo4j.",
+  "unit": "dms:LineageHashShape sparql 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass",
+  "verdict": "enforced",
+  "where": "nodes.TherapeuticClass.properties.prefLabel_zh.must_exist",
+  "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
+  "unit": "dms:MultilingualShape property 0 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance",
+  "verdict": "enforced",
+  "where": "nodes.Substance.properties.prefLabel_zh.must_exist",
+  "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
+  "unit": "dms:MultilingualShape property 0 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass",
+  "verdict": "enforced",
+  "where": "nodes.TherapeuticClass.properties.prefLabel_ja.must_exist",
+  "note": "One property per language turns 'needs a ja label' into an EXISTS constraint.",
+  "unit": "dms:MultilingualShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance",
+  "verdict": "enforced",
+  "where": "nodes.Substance.properties.prefLabel_ja.must_exist",
+  "note": "One property per language turns 'needs a ja label' into an EXISTS constraint.",
+  "unit": "dms:MultilingualShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NpiFormatShape dm:npi",
+  "verdict": "excluded",
+  "where": "-",
+  "note": "No node in the model is a target: dm:npi is not in the model (privacy).",
+  "unit": "dms:NpiFormatShape property 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ObservationDimensionShape sh:xone",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE).",
+  "unit": "dms:ObservationDimensionShape node-level"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ObservationShape sh:xone",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE).",
+  "unit": "dms:ObservationShape node-level"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ObservationShape dm:quantity sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.Observation.properties.quantity",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:ObservationShape property 0 (dm:quantity)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ObservationShape dm:quantity sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Observation.constraints.observation-quantity-type",
+  "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:ObservationShape property 0 (dm:quantity)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ObservationShape dm:quantity sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.Observation.properties.quantity",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:ObservationShape property 0 (dm:quantity)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:cmsPrescriberType sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.HealthcareProfessional.properties.cmsPrescriberType.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:PrescriberShape property 0 (dm:cmsPrescriberType)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:cmsPrescriberType sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.HealthcareProfessional.properties.cmsPrescriberType",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:PrescriberShape property 0 (dm:cmsPrescriberType)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:hasPrimarySpecialty sh:maxCount",
+  "verdict": "descriptive",
+  "where": "relationships.has-primary-specialty.from.max_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:PrescriberShape property 1 (dm:hasPrimarySpecialty)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:hasPrimarySpecialty sh:not",
+  "verdict": "carried",
+  "where": "custom data",
+  "note": "sh:Info rule: a Neo4j constraint would reject data that SHACL only reports.",
+  "unit": "dms:PrescriberShape property 2 (dm:hasPrimarySpecialty)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:hasSpecialty sh:minCount",
+  "verdict": "carried",
+  "where": "custom data",
+  "note": "sh:Warning rule: a Neo4j constraint would reject data that SHACL only reports.",
+  "unit": "dms:PrescriberShape property 3 (dm:hasSpecialty)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:hasSpecialty sh:class",
+  "verdict": "carried",
+  "where": "custom data",
+  "note": "sh:Warning rule: a Neo4j constraint would reject data that SHACL only reports.",
+  "unit": "dms:PrescriberShape property 3 (dm:hasSpecialty)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:npi sh:maxCount",
+  "verdict": "excluded",
+  "where": "-",
+  "note": "dm:npi is not in the model at all (privacy), which meets sh:maxCount 0.",
+  "unit": "dms:PrescriberShape property 4 (dm:npi)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:pseudonymousId sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.HealthcareProfessional.properties.pseudonymousId.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:PrescriberShape property 5 (dm:pseudonymousId)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:pseudonymousId sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.HealthcareProfessional.properties.pseudonymousId",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:PrescriberShape property 5 (dm:pseudonymousId)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape dm:pseudonymousId sh:pattern",
+  "verdict": "descriptive",
+  "where": "nodes.HealthcareProfessional.properties.pseudonymousId.pattern",
+  "note": "Recorded, not enforced.",
+  "unit": "dms:PrescriberShape property 5 (dm:pseudonymousId)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriberShape ^dm:prescribedBy sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.prescribed-by.to.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:PrescriberShape property 6 (^dm:prescribedBy)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape sh:xone",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE).",
+  "unit": "dms:PrescriptionShape node-level"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:dataYear sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.properties.dataYear.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:PrescriptionShape property 0 (dm:dataYear)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:dataYear sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.dataYear",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:PrescriptionShape property 0 (dm:dataYear)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:dataYear sh:datatype",
+  "verdict": "lossy",
+  "where": "nodes.Prescription.constraints.prescription-datayear-type",
+  "note": "xsd:gYear stored as an INTEGER year; PROPERTY_TYPE checks INTEGER, not a calendar year.",
+  "unit": "dms:PrescriptionShape property 0 (dm:dataYear)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:forProduct sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.for-product.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:PrescriptionShape property 1 (dm:forProduct)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:forProduct sh:maxCount",
+  "verdict": "descriptive",
+  "where": "relationships.for-product.from.max_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:PrescriptionShape property 1 (dm:forProduct)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:forProduct sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.for-product.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:PrescriptionShape property 1 (dm:forProduct)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:prescribedBy sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.prescribed-by.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:PrescriptionShape property 2 (dm:prescribedBy)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:prescribedBy sh:maxCount",
+  "verdict": "descriptive",
+  "where": "relationships.prescribed-by.from.max_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:PrescriptionShape property 2 (dm:prescribedBy)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:prescribedBy sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.prescribed-by.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:PrescriptionShape property 2 (dm:prescribedBy)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:total30DayFills sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.total30DayFills",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:PrescriptionShape property 3 (dm:total30DayFills)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:total30DayFills sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.constraints.prescription-total30dayfills-type",
+  "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:PrescriptionShape property 4 (dm:total30DayFills)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalBeneficiaries sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.constraints.prescription-totalbeneficiaries-type",
+  "note": "PROPERTY_TYPE INTEGER.",
+  "unit": "dms:PrescriptionShape property 5 (dm:totalBeneficiaries)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalBeneficiaries sh:lessThanOrEquals",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalBeneficiaries",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:PrescriptionShape property 6 (dm:totalBeneficiaries)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:PrescriptionShape property 7 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:lessThanOrEquals",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:PrescriptionShape property 8 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.constraints.prescription-totalclaims-type",
+  "note": "PROPERTY_TYPE INTEGER.",
+  "unit": "dms:PrescriptionShape property 9 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.properties.totalClaims.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:PrescriptionShape property 10 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:PrescriptionShape property 10 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDaySupply sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.properties.totalDaySupply.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:PrescriptionShape property 11 (dm:totalDaySupply)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDaySupply sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.constraints.prescription-totaldaysupply-type",
+  "note": "PROPERTY_TYPE INTEGER.",
+  "unit": "dms:PrescriptionShape property 11 (dm:totalDaySupply)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDrugCost sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalDrugCost",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:PrescriptionShape property 12 (dm:totalDrugCost)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDrugCost sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.properties.totalDrugCost.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:PrescriptionShape property 13 (dm:totalDrugCost)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDrugCost sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.constraints.prescription-totaldrugcost-type",
+  "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:PrescriptionShape property 13 (dm:totalDrugCost)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDrugCost sh:minExclusive",
+  "verdict": "carried",
+  "where": "custom data",
+  "note": "sh:Warning rule: a Neo4j constraint would reject data that SHACL only reports.",
+  "unit": "dms:PrescriptionShape property 14 (dm:totalDrugCost)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape sh:sparql: The combination flag does not match the number of active substances.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:ProductShape sparql 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape rdfs:label sh:minCount",
+  "verdict": "lossy",
+  "where": "nodes.MedicinalProduct.properties.name",
+  "note": "'At least one rdfs:label in any language' spans 2 properties (name, name_ja): EXISTS covers one property only, so the rule is not enforced.",
+  "unit": "dms:ProductShape property 0 (rdfs:label)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape rdfs:label sh:uniqueLang",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.name",
+  "note": "One property per language: at most one value per language by construction.",
+  "unit": "dms:ProductShape property 0 (rdfs:label)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape dm:cmsGenericName sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.MedicinalProduct.properties.cmsGenericName",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:ProductShape property 1 (dm:cmsGenericName)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape dm:hasActiveSubstance sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.has-active-substance.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:ProductShape property 2 (dm:hasActiveSubstance)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape dm:hasActiveSubstance sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.has-active-substance.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:ProductShape property 2 (dm:hasActiveSubstance)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape dm:hasIndication sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.has-indication.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:ProductShape property 3 (dm:hasIndication)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape dm:hasIndication sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.has-indication.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:ProductShape property 3 (dm:hasIndication)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductShape dm:manufacturedBy sh:maxCount",
+  "verdict": "carried",
+  "where": "custom data",
+  "note": "sh:Warning rule: a Neo4j constraint would reject data that SHACL only reports.",
+  "unit": "dms:ProductShape property 4 (dm:manufacturedBy)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:ProductSourceShape sh:xone",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE).",
+  "unit": "dms:ProductSourceShape node-level"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape sh:sparql: A slice needs one observation per prefecture (47), month (12) or sex-age band (42).",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:QuantitySliceShape sparql 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape sh:sparql: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables).",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:QuantitySliceShape sparql 1"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape sh:sparql: The cells add up to more than the national total, or, with no cell masked, not to the total.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:QuantitySliceShape sparql 2"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape qb:sliceStructure sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.QuantitySlice.properties.breakdown.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:QuantitySliceShape property 0 (qb:sliceStructure)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape qb:sliceStructure sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.QuantitySlice.properties.breakdown",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:QuantitySliceShape property 0 (qb:sliceStructure)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:aboutProduct sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.about-product.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:QuantitySliceShape property 1 (dm:aboutProduct)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:aboutProduct sh:maxCount",
+  "verdict": "descriptive",
+  "where": "relationships.about-product.from.max_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:QuantitySliceShape property 1 (dm:aboutProduct)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:aboutProduct sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.about-product.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:QuantitySliceShape property 1 (dm:aboutProduct)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:careSetting sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.care-setting.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:QuantitySliceShape property 2 (dm:careSetting)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:careSetting sh:maxCount",
+  "verdict": "descriptive",
+  "where": "relationships.care-setting.from.max_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:QuantitySliceShape property 2 (dm:careSetting)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:careSetting sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.care-setting.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:QuantitySliceShape property 2 (dm:careSetting)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:totalQuantity sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.QuantitySlice.properties.totalQuantity",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:QuantitySliceShape property 3 (dm:totalQuantity)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:totalQuantity sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.QuantitySlice.constraints.quantityslice-totalquantity-type",
+  "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:QuantitySliceShape property 3 (dm:totalQuantity)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:QuantitySliceShape dm:totalQuantity sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.QuantitySlice.properties.totalQuantity",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:QuantitySliceShape property 3 (dm:totalQuantity)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:SliceTotalShape sh:xone",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE).",
+  "unit": "dms:SliceTotalShape node-level"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:SubstanceShape sh:sparql: A substance is in exactly one most specific therapeutic class.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:SubstanceShape sparql 0"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:SubstanceShape sh:sparql: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:SubstanceShape sparql 1"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:SubstanceShape dm:inTherapeuticClass sh:minCount",
+  "verdict": "descriptive",
+  "where": "relationships.in-therapeutic-class.from.min_count",
+  "note": "Relationship counts are not enforced yet.",
+  "unit": "dms:SubstanceShape property 0 (dm:inTherapeuticClass)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:SubstanceShape dm:inTherapeuticClass sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.in-therapeutic-class.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:SubstanceShape property 0 (dm:inTherapeuticClass)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dm:routeOfAdministration sh:in",
+  "verdict": "descriptive",
+  "where": "nodes.MedicinalProduct.properties.routeOfAdministration.one_of",
+  "note": "IRIs of the slice keys become strings; recorded, not enforced.",
+  "unit": "dms:JapaneseProductShape property 5 (dm:routeOfAdministration)"
+ },
+ {
+  "source": "SHACL",
+  "item": "qb:sliceStructure sh:in",
+  "verdict": "descriptive",
+  "where": "nodes.QuantitySlice.properties.breakdown.one_of",
+  "note": "IRIs of the slice keys become strings; recorded, not enforced.",
+  "unit": "dms:QuantitySliceShape property 0 (qb:sliceStructure)"
+ }
+]
