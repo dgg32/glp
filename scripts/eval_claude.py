@@ -5,6 +5,11 @@ of runs. Claude Code runs headless (`claude -p`) with nothing but mcp_server/sno
 no other MCP servers, no settings, and a working directory outside the repo, so it cannot read CLAUDE.md,
 docs/findings.md or the queries. GLP_SF_LAYER picks the views the server describes (native or OSI).
 
+--backend duckdb runs the same server on the local DuckDB file (GLP_SQL_BACKEND=duckdb, .venv-duckdb; built by
+load_duckdb.py) under the name glp-duckdb, so no Snowflake account is needed. The ground truth then comes from the
+saved Snowflake run of the same model (--truth-from, default <model>-native): its SQL is in Snowflake's dialect, and
+the DuckDB tables equal the Snowflake ones row for row (snapshot_snowflake.py, 2026-11-29).
+
 Analyst returns SQL and rows; Claude returns a written answer. So the checks read the answer text (numbers with
 thousands separators, percentages, yen in 億/万/million/billion) and, where a check is about the query (prepared
 metric used), the SQL of Claude's run_sql calls. Checks that cannot be read from prose are restated on the text:
@@ -22,6 +27,7 @@ Writes data/validation/claude-eval-<label>.json (answers, tool calls, cost, turn
 
 Usage: .venv-snowflake/bin/python scripts/eval_claude.py <label> [--model us|jp] [--layer native|osi]
            [--runs N] [--only question-id] [--parallel N] [--claude-model MODEL]
+           [--backend snowflake|duckdb] [--truth-from LABEL]
 """
 import argparse
 import json
@@ -42,9 +48,16 @@ from load_snowflake import connect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SERVER = ROOT / "mcp_server" / "snowflake_server.py"
-TOOLS = ["mcp__glp-snowflake__describe_model", "mcp__glp-snowflake__resolve_term", "mcp__glp-snowflake__run_sql"]
-SYSTEM = ("Answer the user's question about the data with the glp-snowflake tools. The user cannot reply, so do not "
-          "ask clarifying questions; state any assumption you make.")
+PYTHON = {"snowflake": ROOT / ".venv-snowflake" / "bin" / "python", "duckdb": ROOT / ".venv-duckdb" / "bin" / "python"}
+
+
+def tools(backend):
+    return [f"mcp__glp-{backend}__{t}" for t in ("describe_model", "resolve_term", "run_sql")]
+
+
+def system_prompt(backend):
+    return (f"Answer the user's question about the data with the glp-{backend} tools. The user cannot reply, so do "
+            "not ask clarifying questions; state any assumption you make.")
 NUMBER = re.compile(r"(?<![A-Za-z0-9_.])-?\d[\d,]*(?:\.\d+)?")  # ASCII: 約1,846億 and 合計135,954件 count
 SCALES = {"億": 1e8, "万": 1e4, "million": 1e6, "billion": 1e9, "百万": 1e6}
 
@@ -167,10 +180,10 @@ def score(qid, t, x, text, sqls):
     raise KeyError(qid)
 
 
-def ask(claude, workdir, question, model):
+def ask(claude, workdir, question, model, backend="snowflake"):
     cmd = [claude, "-p", question, "--mcp-config", str(workdir / "mcp.json"), "--strict-mcp-config",
-           "--tools", "", "--allowedTools", *TOOLS, "--setting-sources", "", "--no-session-persistence",
-           "--append-system-prompt", SYSTEM, "--output-format", "stream-json", "--verbose"]
+           "--tools", "", "--allowedTools", *tools(backend), "--setting-sources", "", "--no-session-persistence",
+           "--append-system-prompt", system_prompt(backend), "--output-format", "stream-json", "--verbose"]
     if model:
         cmd += ["--model", model]
     proc = subprocess.run(cmd, cwd=workdir, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=900)
@@ -205,17 +218,29 @@ def main():
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--claude-model")
     ap.add_argument("--rescore", action="store_true", help="score the saved answers of <label> again, ask nothing")
+    ap.add_argument("--backend", choices=["snowflake", "duckdb"], default="snowflake")
+    ap.add_argument("--truth-from", help="duckdb: the saved Snowflake run whose ground truth to use "
+                                         "(default <model>-native)")
     args = ap.parse_args()
     out = ROOT / "data" / "validation" / f"claude-eval-{args.label}.json"
     if args.rescore:
         saved = json.loads(out.read_text())
         args.model = saved["model"]
+        args.backend = saved.get("backend", "snowflake")
 
-    con = connect()
-    cur = con.cursor()
-    truth = (ground_truth if args.model == "us" else jp_ground_truth)(cur)
-    extra = extra_truth(cur) if args.model == "us" else {}
-    con.close()
+    if args.backend == "snowflake":
+        con = connect()
+        cur = con.cursor()
+        truth = (ground_truth if args.model == "us" else jp_ground_truth)(cur)
+        extra = extra_truth(cur) if args.model == "us" else {}
+        con.close()
+    else:
+        source = ROOT / "data" / "validation" / f"claude-eval-{args.truth_from or args.model + '-native'}.json"
+        reference = json.loads(source.read_text())
+        if reference["model"] != args.model or reference.get("backend", "snowflake") != "snowflake":
+            sys.exit(f"{source.name} is not a Snowflake run of model {args.model}")
+        truth, extra = reference["truth"], reference.get("extra_truth") or {}
+        print(f"ground truth from {source.name} (Snowflake, {reference['at']})")
     questions = {q: text for q, (text, _) in (QUESTIONS if args.model == "us" else JP_QUESTIONS).items()
                  if not args.only or q == args.only}
 
@@ -231,15 +256,15 @@ def main():
         return
 
     workdir = Path(tempfile.mkdtemp(prefix="glp-claude-eval-"))  # outside the repo: no CLAUDE.md, no project files
-    (workdir / "mcp.json").write_text(json.dumps({"mcpServers": {"glp-snowflake": {
-        "command": str(ROOT / ".venv-snowflake" / "bin" / "python"), "args": [str(SERVER)],
-        "env": {"GLP_SF_LAYER": args.layer}}}}))
+    (workdir / "mcp.json").write_text(json.dumps({"mcpServers": {f"glp-{args.backend}": {
+        "command": str(PYTHON[args.backend]), "args": [str(SERVER)],
+        "env": {"GLP_SF_LAYER": args.layer, "GLP_SQL_BACKEND": args.backend}}}}))
     claude = claude_binary()
     jobs = [(qid, run) for qid in questions for run in range(args.runs)]
 
     def work(job):
         qid, run = job
-        entry = {"question": qid, "run": run, **ask(claude, workdir, questions[qid], args.claude_model)}
+        entry = {"question": qid, "run": run, **ask(claude, workdir, questions[qid], args.claude_model, args.backend)}
         if "error" not in entry:
             sqls = [c["input"].get("sql", "") for c in entry["tool_calls"] if c["tool"] == "run_sql"]
             entry["checks"] = score(qid, truth, extra, entry["answer"], sqls)
@@ -253,7 +278,8 @@ def main():
         results = list(pool.map(work, jobs))
     shutil.rmtree(workdir, ignore_errors=True)
 
-    out.write_text(json.dumps({"label": args.label, "model": args.model, "layer": args.layer, "truth": truth,
+    out.write_text(json.dumps({"label": args.label, "model": args.model, "layer": args.layer,
+                               "backend": args.backend, "truth": truth,
                                "extra_truth": extra, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                "runs": args.runs, "results": results}, indent=1, ensure_ascii=False, default=str))
     summary(questions, results, out)

@@ -220,7 +220,9 @@ The same layer now runs locally in DuckDB 2.0.0 (`.venv-duckdb`, `requirements-d
 
 Engine differences worth reporting: a semantic view keeps prescribers without a primary specialty as a NULL group (407 SGLT2 / 493 GLP-1 claims), which the SPARQL query drops; ossie emits every join as INNER, so the 80 unbranded generic GLP-1 claims without a manufacturer fall out of the denominator (Lilly 39.6 % instead of 39.5 %); the cost-per-class query counts single-ingredient products only, the class metrics count combinations in each class (filter `product.is_combination = FALSE` to compare).
 
-Not replaced by DuckDB: Cortex Analyst; the Snowflake MCP server (`mcp_server/snowflake_server.py` still talks to Snowflake); the Stardog virtual graph `snowflake_glp` (Stardog Cloud cannot reach a local file); roles and service users (DuckDB's guarantee is a `read_only` connection to the file).
+MCP server on DuckDB: `GLP_SQL_BACKEND=duckdb .venv-duckdb/bin/python mcp_server/snowflake_server.py` serves the same three tools from the local file (server name `glp-duckdb`; `describe_model` shows the ported DDL, so the renamed dimensions are what the model sees; all 12 verified queries in the views run unchanged). Read-only by construction: file opened `read_only`, `enable_external_access = false` after loading the extension, `lock_configuration = true`, plus the statement check; `tests/test_snowflake_mcp_server.py` passes on both backends (DuckDB adds local-file probes). `eval_claude.py --backend duckdb` runs the agent eval without an account, scoring against the ground truth saved by the Snowflake runs (`--truth-from`, default `<model>-native`); smoke test `duckdb-smoke`: 3/3.
+
+Not replaced by DuckDB: Cortex Analyst; the Stardog virtual graph `snowflake_glp` (Stardog Cloud cannot reach a local file); roles and service users (DuckDB's guarantee is a `read_only` connection to the file).
 
 ## Next
 - Article 2 figures: Snowsight screenshots listed in `docs/article_2.md` (Figures 1, 5, 6, 7).

@@ -1,11 +1,13 @@
-"""End-to-end test of the Snowflake MCP server through a real MCP stdio client (as Claude would use it).
+"""End-to-end test of the SQL MCP server (Snowflake or DuckDB) through a real MCP stdio client (as Claude would use it).
 
 Starts mcp_server/snowflake_server.py, lists its tools, resolves terms in three languages, reads both views'
 definitions, runs a semantic view query, and checks that writes are refused, by the statement check and, for a
 statement that passes it, by the read-only role. The write probes change nothing even if they ran (WHERE 1 = 0).
-Needs SNOWFLAKE_READER_ROLE in .env (scripts/setup_snowflake_reader.py).
+Needs SNOWFLAKE_READER_ROLE in .env (scripts/setup_snowflake_reader.py). With GLP_SQL_BACKEND=duckdb the same
+checks run on data/duckdb/glp.duckdb, plus probes that the sandbox refuses local files.
 
 Usage: .venv-snowflake/bin/python tests/test_snowflake_mcp_server.py
+       GLP_SQL_BACKEND=duckdb .venv-duckdb/bin/python tests/test_snowflake_mcp_server.py
 """
 import asyncio
 import os
@@ -16,6 +18,8 @@ from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 ROOT = Path(__file__).resolve().parent.parent
+BACKEND = os.environ.get("GLP_SQL_BACKEND", "snowflake").lower()
+ENGINE = {"snowflake": "Snowflake", "duckdb": "DuckDB"}[BACKEND]
 
 
 def text_of(result):
@@ -54,7 +58,7 @@ async def main():
             for model, view in (("us", "DIABETES_MARKET"), ("jp", "JAPAN_MARKET")):
                 out = text_of(await session.call_tool("describe_model", {"model": model}))
                 check(f"describe_model {model} has the view definition",
-                      f"semantic view {view}" in out and "metrics" in out.lower(), out[:200])
+                      f"semantic view {view}".lower() in out.lower() and "metrics" in out.lower(), out[:200])
 
             out = text_of(await session.call_tool("run_sql", {"sql": (
                 "SELECT * FROM SEMANTIC_VIEW(GLP.SEMANTIC.DIABETES_MARKET METRICS class_claims "
@@ -67,9 +71,14 @@ async def main():
             # passes the statement check (starts with WITH), so only the role stops it
             out = text_of(await session.call_tool("run_sql", {"sql": (
                 "WITH x AS (SELECT 1 AS a) DELETE FROM GLP.US.PRODUCT WHERE 1 = 0")}))
-            check("role refuses a write that passes the statement check", "Snowflake error" in out, out)
+            check(f"{ENGINE} refuses a write that passes the statement check", f"{ENGINE} error" in out, out)
+            if BACKEND == "duckdb":  # the sandbox: no local files, and the setting cannot be switched back on
+                for sql in [f"SELECT * FROM read_text('{ROOT / '.env'}')",
+                            "WITH x AS (SELECT 1) SELECT * FROM read_csv('/etc/hosts')"]:
+                    out = text_of(await session.call_tool("run_sql", {"sql": sql}))
+                    check(f"sandbox refuses {sql[:40]!r}", "Permission Error" in out, out)
 
-    print("\nall Snowflake MCP checks passed" if not failures else f"\n{len(failures)} failed: {failures}")
+    print(f"\nall {ENGINE} MCP checks passed" if not failures else f"\n{len(failures)} failed: {failures}")
     sys.exit(1 if failures else 0)
 
 

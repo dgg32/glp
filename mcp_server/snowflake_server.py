@@ -1,18 +1,26 @@
-"""MCP server for the Diabetes Drug Market data in Snowflake (the semantic views generated from the ontology).
+"""MCP server for the Diabetes Drug Market data in Snowflake or DuckDB (the semantic views generated from the ontology).
 
-The Snowflake counterpart of server.py (Stardog). Gives any MCP client three tools:
+The SQL counterpart of server.py (Stardog). Gives any MCP client three tools:
 
   resolve_term    any drug, drug class, specialty, indication, company, prefecture or age band, in any
                   language or spelling -> its id and names, and how to filter on it (SKOS labels in VOCAB.LABEL,
                   product and company names)
   describe_model  the semantic views' definitions (GET_DDL: datasets, dimensions, facts, metrics, descriptions and,
-                  in the native views, synonyms, instructions and verified queries), read live from Snowflake
+                  in the native views, synonyms, instructions and verified queries), read live from the database
   run_sql         one read-only SQL statement, preferably SELECT ... FROM SEMANTIC_VIEW(...)
 
 GLP_SF_LAYER=native (default) or osi chooses which views describe_model shows: GLP.SEMANTIC.DIABETES_MARKET and
 JAPAN_MARKET, or their _OSI twins, imported from OSI YAML without synonyms, instructions and verified queries.
 
-Read-only by design. The guarantee is the login: with SNOWFLAKE_READER_USER set, the server signs in as a service
+GLP_SQL_BACKEND=snowflake (default) or duckdb chooses the database. DuckDB reads data/duckdb/glp.duckdb (or
+GLP_DUCKDB), built by scripts/load_duckdb.py: the same tables, the same GLP.<SCHEMA>.<NAME> names and the semantic
+views ported from Snowflake's GET_DDL through the community extension semantic_views (dimension names that occur
+on several tables carry the table as prefix there; describe_model shows the ported definition). No account needed.
+
+Read-only by design. DuckDB: the file is opened read_only (no CREATE, INSERT, ATTACH), file and network access
+are switched off after the extension is loaded (no read_csv('/any/local/file'), no COPY ... TO) and the
+configuration is locked, so no statement can switch them back on; the statement check below applies as well.
+Snowflake: the guarantee is the login: with SNOWFLAKE_READER_USER set, the server signs in as a service
 user that holds no role but SNOWFLAKE_READER_ROLE (USAGE, SELECT and REFERENCES only;
 scripts/setup_snowflake_reader.py), so no statement in the session can gain more. Without it, the server signs in
 as SNOWFLAKE_USER with the reader role and secondary roles off; that user also holds the admin role, and Snowflake
@@ -21,11 +29,13 @@ the statement check is then the only layer that holds: only SELECT/WITH/SHOW/DES
 per call. The session's role and secondary roles are checked at connect time and again before every statement; the
 server refuses to run otherwise.
 
-Run: .venv-snowflake/bin/python mcp_server/snowflake_server.py   (stdio transport)
+Run: .venv-snowflake/bin/python mcp_server/snowflake_server.py                        (stdio transport)
+     GLP_SQL_BACKEND=duckdb .venv-duckdb/bin/python mcp_server/snowflake_server.py
 """
 import logging
 import os
 import re
+import threading
 import unicodedata
 import warnings
 from functools import lru_cache
@@ -37,6 +47,12 @@ from mcp.types import ToolAnnotations
 
 ROOT = Path(__file__).resolve().parent.parent
 LAYER = os.environ.get("GLP_SF_LAYER", "native").lower()
+BACKEND = os.environ.get("GLP_SQL_BACKEND", "snowflake").lower()
+if BACKEND not in ("snowflake", "duckdb"):
+    raise SystemExit(f"GLP_SQL_BACKEND must be snowflake or duckdb, not {BACKEND!r}")
+ENGINE = {"snowflake": "Snowflake", "duckdb": "DuckDB"}[BACKEND]
+DUCKDB_FILE = Path(os.environ.get("GLP_DUCKDB", ROOT / "data" / "duckdb" / "glp.duckdb"))
+TIMEOUT_S = 120
 MODELS = {"us": "DIABETES_MARKET", "jp": "JAPAN_MARKET"}
 SUFFIX = {"native": "", "osi": "_OSI"}[LAYER]
 VIEWS = {key: f"GLP.SEMANTIC.{name}{SUFFIX}" for key, name in MODELS.items()}
@@ -61,7 +77,7 @@ HOW_TO_USE = {
 }
 
 INSTRUCTIONS = f"""\
-Type 2 diabetes drug market data in Snowflake, as two semantic views generated from an OWL/SKOS ontology. Both share
+Type 2 diabetes drug market data in {ENGINE}, as two semantic views generated from an OWL/SKOS ontology. Both share
 one substance and drug class vocabulary (ATC-based tree; names in English, Japanese and Chinese):
 - {VIEWS['us']}: Medicare Part D prescribing in Connecticut, data year 2024: 3,896 prescribers (pseudonymized),
   22,034 prescriber x product claim aggregates, 51 brand-level products, NUCC specialties, manufacturers.
@@ -102,7 +118,7 @@ ORDER BY class_claims DESC
   (e.g. SUM(x) OVER ()).
 """
 
-server = MCPServer("glp-snowflake", instructions=INSTRUCTIONS)
+server = MCPServer(f"glp-{BACKEND}", instructions=INSTRUCTIONS)
 
 
 # ------------------------------------------------------------------ Snowflake access
@@ -150,9 +166,44 @@ def _cursor():
     return con.cursor()
 
 
+@lru_cache(maxsize=1)
+def _duckdb():
+    """Read-only DuckDB with the semantic_views extension, then sandboxed: no file or network access, and the
+    configuration locked so that no statement can lift that."""
+    import duckdb
+    if not DUCKDB_FILE.exists():
+        raise RuntimeError(f"{DUCKDB_FILE} not found; build it with scripts/load_duckdb.py")
+    con = duckdb.connect(str(DUCKDB_FILE), read_only=True)
+    con.execute("LOAD semantic_views")
+    con.execute("SET enable_external_access = false")
+    con.execute("SET lock_configuration = true")
+    return con
+
+
+def _duck_cursor():
+    cur = _duckdb().cursor()
+    cur.execute("SET search_path = 'glp.SEMANTIC,glp.main'")
+    return cur
+
+
+def _execute(sql, params=None):
+    """A cursor that has run sql on the read-only session of the configured backend (timeout TIMEOUT_S)."""
+    if BACKEND == "snowflake":
+        cur = _cursor()
+        cur.execute(sql, params)
+        return cur
+    cur = _duck_cursor()
+    timer = threading.Timer(TIMEOUT_S, cur.interrupt)
+    timer.start()
+    try:
+        cur.execute(sql.replace("%s", "?") if params else sql, params)
+    finally:
+        timer.cancel()
+    return cur
+
+
 def _rows(sql, params=None):
-    cur = _cursor()
-    cur.execute(sql, params)
+    cur = _execute(sql, params)
     return [d[0] for d in cur.description], cur.fetchall()
 
 
@@ -277,7 +328,7 @@ def describe_model(model: str = "") -> str:
     """Describe the data: which semantic view holds what, how to query it, and the view's full definition.
 
     Call once per model before writing SQL. The definition (GET_DDL) lists the datasets, relationships,
-    dimensions, facts and metrics with their descriptions, read live from Snowflake.
+    dimensions, facts and metrics with their descriptions, read live from the database.
 
     Args:
         model: "us" (Connecticut Medicare Part D, DIABETES_MARKET) or "jp" (Japan NDB, JAPAN_MARKET); empty for an
@@ -296,7 +347,7 @@ def describe_model(model: str = "") -> str:
 
 @server.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=False))
 def run_sql(sql: str, limit: int = 200) -> str:
-    """Run one read-only SQL statement (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN) in Snowflake.
+    """Run one read-only SQL statement (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN) in the database.
 
     Prefer SELECT * FROM SEMANTIC_VIEW(...) over the views named by describe_model; the raw tables in GLP.VOCAB,
     GLP.US and GLP.JP are readable too. Times out after 120 s.
@@ -311,12 +362,11 @@ def run_sql(sql: str, limit: int = 200) -> str:
         return f"Rejected: {exc}"
     limit = max(1, min(int(limit), 1000))
     try:
-        cur = _cursor()
-        cur.execute(sql)
+        cur = _execute(sql)
         columns = [d[0] for d in cur.description]
         rows = cur.fetchmany(limit + 1)
-    except Exception as exc:  # Snowflake's message tells the model what to fix
-        return f"Snowflake error: {str(exc).strip()[:800]}"
+    except Exception as exc:  # the database's message tells the model what to fix
+        return f"{ENGINE} error: {str(exc).strip()[:800]}"
     if not rows:
         return "No rows. Check the ids with resolve_term and the names with describe_model."
     clean = lambda v: "" if v is None else str(v).replace("\t", " ").replace("\n", " ")  # noqa: E731
