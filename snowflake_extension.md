@@ -211,6 +211,17 @@ point):
   context; "$644.6M" read as $645 per claim). Every affected answer was read. Analyst is scored on rows, Claude on
   prose: comparable, not identical.
 
+## Step 6: after the trial, on DuckDB (2026-11-29)
+The trial ends ~2026-11-30. Before that, `scripts/snapshot_snowflake.py` took a read-only snapshot through the MCP server's checked session (`GLP_READER_SVC`, role `GLP_READER`, secondary roles off; only SELECT, SHOW and GET_DDL) into `data/snowflake/live/` (gitignored): all 27 tables, the 27 helper views and the 4 semantic views as `GET_DDL`. Every live table equals the local export `data/snowflake/*.csv` row for row, so the pipeline remains the source of truth; only Cortex Analyst cannot be re-measured (results kept in `data/validation/analyst-eval-*.json`).
+
+The same layer now runs locally in DuckDB 2.0.0 (`.venv-duckdb`, `requirements-duckdb.txt`; 2.0.0 because 2.0.1 has no community builds yet and 1.5.6 only has semantic_views 0.14.2, which rejects these views):
+- `scripts/load_duckdb.py` builds `data/duckdb/glp.duckdb` with the same `GLP.<SCHEMA>.<TABLE>` names, the helper views (shims for `IFF`, `BOOLOR_AGG`, `LISTAGG ... WITHIN GROUP`) and the four semantic views through the community extension **semantic_views 0.19.0**, ported from `GET_DDL` with three rewrites: drop `WITH EXTENSION (...)`; qualify aggregate metrics with their table (GET_DDL writes them unqualified); prefix dimension/fact names that occur on several tables (Snowflake scopes names per table, the extension has one namespace per view).
+- `scripts/check_duckdb.py`: 18/18 match the graph (`tables.json` parity). (1) **rdf** extension (2.9.0): `execute_sparql()` over `mapping/glp.r2rml.ttl` runs 9 business queries; unlike Stardog's virtual graph it translates `skos:broader*`, so 8 run as the graph originals (`sglt2-vs-glp1-by-specialty` needs its virtual twin). No reasoner: the `-reasoning` queries return nothing. (2) **ossie** extension: the OSI 0.1.1 files, upgraded to the Ossie 0.2.0.dev0 shape (no `semantic_model` wrapper; OSI is now Apache Ossie) and split into one model per fact table, because ossie refuses two fact tables sharing a dimension ("more than one join path"). (3) **semantic_views**: all four views.
+
+Engine differences worth reporting: a semantic view keeps prescribers without a primary specialty as a NULL group (407 SGLT2 / 493 GLP-1 claims), which the SPARQL query drops; ossie emits every join as INNER, so the 80 unbranded generic GLP-1 claims without a manufacturer fall out of the denominator (Lilly 39.6 % instead of 39.5 %); the cost-per-class query counts single-ingredient products only, the class metrics count combinations in each class (filter `product.is_combination = FALSE` to compare).
+
+Not replaced by DuckDB: Cortex Analyst; the Snowflake MCP server (`mcp_server/snowflake_server.py` still talks to Snowflake); the Stardog virtual graph `snowflake_glp` (Stardog Cloud cannot reach a local file); roles and service users (DuckDB's guarantee is a `read_only` connection to the file).
+
 ## Next
 - Article 2 figures: Snowsight screenshots listed in `docs/article_2.md` (Figures 1, 5, 6, 7).
 - Native-speaker review of the 12 new ja/zh property labels (ontology 0.5.1) and Japanese labels for the remaining 63 NUCC specialties in use (the Japanese answers fall back to English names for them).

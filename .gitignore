@@ -17,3 +17,6 @@ scripts/ogs/node_modules/
 scripts/ogs/package-lock.json
 # Pseudonymized graph import tables (step 2 of neo4j_extension.md)
 data/neo4j/
+# Local DuckDB mirror of the Snowflake tables (same data as data/snowflake/)
+data/duckdb/
+.venv-duckdb/
