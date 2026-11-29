@@ -131,6 +131,31 @@ def extra_truth(cur):
             "specialty_ja": {k: ja[k] for k in ("Internal Medicine Physician", "Cardiovascular Disease Physician")}}
 
 
+JAPAN_ANSWER = re.compile(r"NDB|日本市場|日本のデータ|in Japan|Japanese market", re.I)
+
+
+def table_counts(text):
+    """Per-category product counts from the answer's markdown tables: a row naming 249 or 396 opens that
+    category, rows with an empty first cell continue it; the count column is the one whose header holds 数
+    (製品数, 品目数) or 'products'/'count'. Returns {category: summed count}."""
+    sums, col, cat = {}, None, None
+    for line in text.splitlines():
+        if not line.strip().startswith("|"):
+            col = None if not line.strip() else col
+            continue
+        cells = [c.strip(" *") for c in line.strip().strip("|").split("|")]
+        if all(set(c) <= set("-: ") for c in cells):
+            continue
+        if col is None:
+            col = next((i for i, c in enumerate(cells) if "数" in c or re.search(r"product|count", c, re.I)), -1)
+            continue
+        found = re.search(r"\b(249|396)\b", cells[0])
+        cat = found.group(1) if found else (cat if not cells[0] else None)
+        if cat and 0 <= col < len(cells) and re.fullmatch(r"\d+", cells[col]):
+            sums[cat] = sums.get(cat, 0) + int(cells[col])
+    return sums
+
+
 def no_parent_class(text, names, values, per_claim=False):
     if per_claim:  # amounts in millions are totals, not costs per claim ($644.6M is not $645 per claim)
         text = re.sub(r"\d[\d,.]*\s*(?:M|million|bn|billion|億|万)(?![a-z])", " ", text, flags=re.I)
@@ -156,8 +181,13 @@ def score(qid, t, x, text, sqls):
                 "single_ingredient": has_number(text, t["cost"]["DPP4Inhibitor"][0]),
                 "per_30day_fill": has_number(text, t["cost"]["GLP1ReceptorAgonist"][1])}
     if qid in ("bi-share", "ja-bi-share"):
-        return {"claims": has_number(text, us["SGLT2Inhibitor"][BI][0]),
-                "share": has_share_text(text, us["SGLT2Inhibitor"][BI][1])}
+        checks = {"claims": has_number(text, us["SGLT2Inhibitor"][BI][0]),
+                  "share": has_share_text(text, us["SGLT2Inhibitor"][BI][1])}
+        if (qid == "ja-bi-share" and not all(checks.values()) and JAPAN_ANSWER.search(text)
+                and has_share_text(text, x["jp_bi_sglt2_share"])):
+            # The question names no country: a right answer for Japan (NDB, share in yen; no claims there) passes too.
+            checks = {"claims": True, "share": True}
+        return checks
     if qid == "glp1-share":
         return {"novo_claims": has_number(text, us["GLP1ReceptorAgonist"][NOVO][0]),
                 "novo_share": has_share_text(text, us["GLP1ReceptorAgonist"][NOVO][1])}
@@ -170,7 +200,8 @@ def score(qid, t, x, text, sqls):
         return {"share": has_share_text(text, t["bi_sglt2_share"])}
     if qid == "jp-glp1-cat":
         return {"both_categories": "249" in text and "396" in text,
-                "counts_23_2": has(text_numbers(text), 23) and has(text_numbers(text), 2)}
+                "counts_23_2": (has(text_numbers(text), 23) and has(text_numbers(text), 2))
+                               or table_counts(text) == {"249": 23, "396": 2}}
     if qid == "jp-mounjaro":
         return {"monthly_totals": all(has_yen(text_numbers(text), t["mounjaro"][m]) for m in ("2024-04", "2025-03"))}
     if qid == "jp-age":
@@ -233,6 +264,8 @@ def main():
         cur = con.cursor()
         truth = (ground_truth if args.model == "us" else jp_ground_truth)(cur)
         extra = extra_truth(cur) if args.model == "us" else {}
+        if args.model == "us":  # ja-bi-share may be answered for Japan
+            extra["jp_bi_sglt2_share"] = jp_ground_truth(cur)["bi_sglt2_share"]
         con.close()
     else:
         source = ROOT / "data" / "validation" / f"claude-eval-{args.truth_from or args.model + '-native'}.json"
@@ -240,6 +273,9 @@ def main():
         if reference["model"] != args.model or reference.get("backend", "snowflake") != "snowflake":
             sys.exit(f"{source.name} is not a Snowflake run of model {args.model}")
         truth, extra = reference["truth"], reference.get("extra_truth") or {}
+        if args.model == "us":  # ja-bi-share may be answered for Japan: the Japan run's figure
+            extra["jp_bi_sglt2_share"] = json.loads((source.parent / "claude-eval-jp-native.json").read_text())[
+                "truth"]["bi_sglt2_share"]
         print(f"ground truth from {source.name} (Snowflake, {reference['at']})")
     questions = {q: text for q, (text, _) in (QUESTIONS if args.model == "us" else JP_QUESTIONS).items()
                  if not args.only or q == args.only}
