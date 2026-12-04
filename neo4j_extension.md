@@ -309,7 +309,9 @@ Run with `eval_claude_neo4j.py <label> [--with-model] --runs 3`. Both arms use t
 - `describe_model` lists the carried `sh:Info` message of `dms:PrescriberShape`: "Primary specialty is 'Student in
   an Organized Health Care Education/Training Program'; use the CMS prescriber type for analysis."
 - In SHACL that advice applies only to the 130 prescribers matched by `sh:not [sh:hasValue dmsp:390200000X]`. The
-  spec has no field for the condition, so only the message survived as custom data.
+  spec has no standard field for the condition, so `build_ogs.py` kept the whole rule (constraint, value, message)
+  as custom data. `describe_model` (`mcp_server/neo4j_server.py`), however, prints only the message, so the agent
+  never saw the condition.
 - The agent read it as general advice ("the data model recommends cmsPrescriberType for analysis") and grouped by
   CMS's free-text type instead of the NUCC primary specialty: 6 answers used `cmsPrescriberType`, against 0 in the
   stock arm.
