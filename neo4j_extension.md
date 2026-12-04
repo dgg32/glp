@@ -369,4 +369,4 @@ vocabulary. The semantic layer (caveats, measures, verified queries) supplies ho
 ## Next
 
 - Optional: render carried SHACL rules with their condition in `describe_model`, and rerun the model-only arm.
-- The article (draft outline from the steps above).
+- ~~The article~~: published 2026-12-04, https://dgg32.medium.com/from-a-diabetes-drug-owl-ontology-to-neo4j-898eb15b07ed

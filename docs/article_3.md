@@ -1,7 +1,7 @@
 ---
 title: "From a Diabetes Drug OWL Ontology to Neo4j"
 subtitle: "The new Ontology Graph Specification keeps every number, but an AI agent needs a semantic layer for accuracy"
-status: first draft
+status: published 2026-12-04 (Medium; final text lives in the author's Obsidian archive, may differ from this draft)
 ---
 <!-- First draft of article 3, 2026-11-28. Outline: docs/article_3_outline.md. Sources: neo4j_extension.md,
 semantic/ogs/loss-report.md, data/validation/cypher-parity.json, data/validation/claude-eval-neo4j-{stock,model,guide}-r3.json,
