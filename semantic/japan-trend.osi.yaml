@@ -3,7 +3,7 @@
 version: 0.1.1
 semantic_model:
 - name: JAPAN_TREND_OSI
-  description: "Monthly diabetes drug use in Japan, generated from the diabetes-market ontology 0.6.1. NDB Open\
+  description: "Monthly diabetes drug use in Japan, generated from the diabetes-market ontology 0.7.0. NDB Open\
     \ Data by month of care: FY2024 (April 2024 - March 2025) from the 11th release, FY2025 from the monthly 12th\
     \ release (April 2025 on, as MHLW publishes it). Values are quantity times the NHI price of the month's fiscal\
     \ year, in yen, so a step from March to April can be a price revision; for volume, compare quantities within\

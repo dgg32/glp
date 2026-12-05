@@ -16,6 +16,9 @@ default     loads data/rdf/manifest.csv into an in-memory pyoxigraph store (one 
             The two provenance queries describe the build itself (content hashes, build times; data/rdf/provenance.ttl
             is new with every build), so only their columns and row counts are compared.
 
+Known changes of the graph since the snapshot (tests/stardog-reference-changes.json) are applied to the Stardog rows
+first, each with its reason; a change that no longer matches its row fails, like any other difference.
+
 Writes data/validation/oxigraph-parity.json; exits 1 if any query differs.
 Usage: .venv/bin/python scripts/check_oxigraph_parity.py [--snapshot] [name-filter]
 """
@@ -32,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = ROOT / "tests" / "stardog-reference.json"
+CHANGES = ROOT / "tests" / "stardog-reference-changes.json"  # known graph changes since the snapshot
 OBSERVATIONS = "data/rdf/ndb-2024.ttl"
 INFERRED = "urn:glp:inferred"
 BUILD_SPECIFIC = {"provenance-of-a-graph", "lineage-of-a-table"}
@@ -161,6 +165,15 @@ def main():
     reference = json.loads(REFERENCE.read_text(encoding="utf-8"))
     print(f"reference: Stardog database {reference['database']}, {reference['at']}, "
           f"ontology {reference['ontology_version']}")
+    changes = json.loads(CHANGES.read_text(encoding="utf-8"))["changes"] if CHANGES.exists() else []
+    for c in changes:
+        rows = [b for b in reference["results"][c["query"]]["bindings"]
+                if all(b.get(k, {}).get("value") == v for k, v in c["where"].items())]
+        if len(rows) != 1 or any(rows[0][k]["value"] != v for k, v in c["was"].items()):
+            sys.exit(f"known change for {c['query']} does not match the snapshot: {c['where']}")
+        for k, v in c["set"].items():
+            rows[0][k]["value"] = v
+        print(f"known change: {c['query']} {c['where']} {c['was']} -> {c['set']} ({c['since']})")
     st, graphs = store()
     results, failed = [], []
     for name, text, modes in queries(name_filter):

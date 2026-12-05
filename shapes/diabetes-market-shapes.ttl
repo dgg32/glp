@@ -19,9 +19,10 @@
 
 <https://dgg32.github.io/glp/shapes> a owl:Ontology ;
     dcterms:title "SHACL shapes for the Diabetes Drug Market knowledge graph"@en ;
-    owl:versionIRI <https://dgg32.github.io/glp/shapes/0.5.0> ;
-    owl:versionInfo "0.5.0" ;
-    owl:priorVersion <https://dgg32.github.io/glp/shapes/0.4.0> ;
+    owl:versionIRI <https://dgg32.github.io/glp/shapes/0.6.0> ;
+    owl:versionInfo "0.6.0" ;
+    owl:priorVersion <https://dgg32.github.io/glp/shapes/0.5.0> ;
+    skos:changeNote "0.6.0 (2026-12-05): prices per fiscal year (ontology 0.7.0). JP3 now allows a product without dm:nhiPrice (the FY2024 price), because products first listed in FY2025 have none; JP11 still requires it for every product with FY2024 quantities. New: JP10 a Japanese product has a price listing, JP12 dm:nhiPrice equals the FY2024 listing, JP13 one listing per fiscal year, JP14 and JP15 a listing has exactly one fiscal year and one positive price. 67 rules (was 61)."@en ;
     skos:changeNote "0.5.0 (2026-12-05): messages only, no constraint changes. Every rule's message starts with a rule id by section (V vocabulary, P products, JP Japanese products, Q NDB slices and cells, H prescribers, C claims, L lineage), so a report groups by rule, and comes in English (@en) and Japanese (@ja; curated, pending native-speaker review). Messages were untagged before. Scripts that count results by message read the English one."@en ;
     skos:changeNote "0.4.0 (2026-11-05): lineage. Every input of a derivation in the project's own namespaces (source snapshot, curated or generated file, named graph) carries a sha256 content hash, and every generated intermediate records what it was derived from and the script run that generated it. Inputs outside the project (web pages a concept scheme cites) are not checked."@en ;
     skos:changeNote "0.3.0 (2026-10-25): Japan (NDB Open Data). A substance needs RxNorm or, where RxNorm does not have it, UMLS. A product needs exactly one of a CMS generic name (US) and a YJ code (Japan). New shapes for Japanese products, quantity slices and their observations: masked XOR value for cells and totals, the masking threshold, completeness (47 prefectures, 12 months, 42 sex-age bands per slice) and the sum of the cells against the national total."@en ;
@@ -169,10 +170,44 @@ dms:JapaneseProductShape a sh:NodeShape ;
         sh:message "JP2: A Japanese product needs exactly one receipt code of 9 digits."@en , "JP2: 日本の製品には、レセプト電算処理システムの医薬品コード（9桁）がちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:nhiPrice ;
-        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:maxCount 1 ;
         sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
-        sh:message "JP3: A Japanese product needs exactly one positive NHI price."@en , "JP3: 日本の製品には正の薬価がちょうど1つ必要です。"@ja ] ;
+        sh:message "JP3: A Japanese product has at most one FY2024 NHI price, and it is positive."@en , "JP3: 日本の製品の2024年度薬価は1つまでで、正の値です。"@ja ] ;
+    sh:property [
+        sh:path dm:hasNhiPriceListing ;
+        sh:minCount 1 ;
+        sh:class dm:NhiPriceListing ;
+        sh:message "JP10: A Japanese product needs at least one price listing (its NHI price in a fiscal year)."@en , "JP10: 日本の製品には年度別薬価が少なくとも1つ必要です。"@ja ] ;
+    sh:sparql [
+        sh:message "JP11: A product with FY2024 quantities needs its FY2024 NHI price (dm:nhiPrice)."@en , "JP11: 2024年度の数量がある製品には、2024年度の薬価（dm:nhiPrice）が必要です。"@ja ;
+        sh:prefixes <https://dgg32.github.io/glp/shapes> ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+              ?slice dm:aboutProduct $this .
+              FILTER NOT EXISTS { $this dm:nhiPrice ?price }
+            }""" ] ;
+    sh:sparql [
+        sh:message "JP12: dm:nhiPrice must equal the product's FY2024 price listing."@en , "JP12: dm:nhiPriceは、製品の2024年度の年度別薬価と一致しなければなりません。"@ja ;
+        sh:prefixes <https://dgg32.github.io/glp/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this dm:nhiPrice ?value .
+              FILTER NOT EXISTS {
+                $this dm:hasNhiPriceListing ?listing .
+                ?listing dm:fiscalYear ?fy ; dm:listedPrice ?listed .
+                FILTER (STR(?fy) = "2024" && ?listed = ?value)
+              }
+            }""" ] ;
+    sh:sparql [
+        sh:message "JP13: A product has at most one price listing per fiscal year."@en , "JP13: 製品の年度別薬価は、各年度に1つまでです。"@ja ;
+        sh:prefixes <https://dgg32.github.io/glp/shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+              $this dm:hasNhiPriceListing ?a , ?b .
+              ?a dm:fiscalYear ?value . ?b dm:fiscalYear ?value .
+              FILTER (?a != ?b)
+            }""" ] ;
     sh:property [
         sh:path dm:dispensingUnit ;
         sh:minCount 1 ; sh:maxCount 1 ;
@@ -267,6 +302,21 @@ dms:QuantitySliceShape a sh:NodeShape ;
               $this dm:aboutProduct/dm:routeOfAdministration ?route ; qb:observation/dm:quantity ?value .
               FILTER (?value > 0 && ?value < IF(?route = "oral", 1000, 400))
             }""" ] .
+
+dms:NhiPriceListingShape a sh:NodeShape ;
+    sh:name "NHI price listing" ;
+    sh:targetClass dm:NhiPriceListing ;
+    sh:property [
+        sh:path dm:fiscalYear ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:gYear ;
+        sh:message "JP14: A price listing has exactly one fiscal year (xsd:gYear)."@en , "JP14: 年度別薬価の年度はちょうど1つです（xsd:gYear）。"@ja ] ;
+    sh:property [
+        sh:path dm:listedPrice ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:message "JP15: A price listing has exactly one positive price."@en , "JP15: 年度別薬価の価格は正の値がちょうど1つです。"@ja ] .
 
 dms:SliceTotalShape a sh:NodeShape ;
     sh:name "quantity slice total" ;

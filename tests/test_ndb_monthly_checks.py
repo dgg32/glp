@@ -29,16 +29,16 @@ def first(pred, change):
 CASES = {
     "1. derived substances": ("ndb_ingredients.csv", first(lambda r: r["yj7"] == "3969019",  # empagliflozin
                                                           lambda r: r.update(substances="linagliptin"))),
-    "2. FY2024 release attributes": ("ndb_products.csv", first(lambda r: True, lambda r: r.update(nhi_price="999"))),
+    "2. first-release attributes": ("ndb_products.csv", first(lambda r: True, lambda r: r.update(nhi_price="999"))),
     "3. FY2024 month cells": ("ndb_cells.csv", first(lambda r: r["slice"].endswith("/month") and r["quantity"] not in ("", "0"),
                                                     lambda r: r.update(quantity="1"))),
     "4a. FY2025 slices": ("ndb12_cells.csv", lambda rows: rows.pop(0)),
     "4b. FY2025 cells": ("ndb12_cells.csv", first(lambda r: r["masked"] == "true", lambda r: r.update(quantity="5"))),
     "4c. FY2025 prefecture and sex-age": ("ndb12_slices.csv", first(lambda r: r["dimension"] == "sex-age" and r["total"],
                                                                      lambda r: r.update(total="1"))),
-    # a product the graph does not hold (Canalia OD, new in FY2025) whose YJ ingredient is unknown
-    "5. every FY2025 product": ("ndb12_products.csv", first(lambda r: r["receipt_code"] == "622989101",
-                                                           lambda r: r.update(yj_code="9999999F0000"))),
+    # a product in both releases: its FY2025 price differs from the graph's FY2025 price listing
+    "9. the graph's prices per fiscal year": ("ndb12_products.csv", first(lambda r: r["receipt_code"] == "610443002",
+                                                                         lambda r: r.update(nhi_price="1.5"))),
     "6. every holder has an organization id": ("jp_manufacturers.csv", first(lambda r: r["id"] == "eli-lilly-japan",
                                                                             lambda r: r.update(manufacturer_ja="x"))),
 }

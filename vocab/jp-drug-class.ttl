@@ -15,8 +15,8 @@ jpc:249 a skos:Concept,
     skos:broader jpc:24 ;
     skos:editorialNote "English and Chinese labels curated, pending native-speaker review."@en,
         "narrowMatch FastActingInsulin: 3 of the 3 products containing a substance of FastActingInsulin are filed under 249."@en,
-        "narrowMatch GIPGLP1Agonist: 6 of the 6 products containing a substance of GIPGLP1Agonist are filed under 249."@en,
-        "relatedMatch GLP1ReceptorAgonist: 23 of the 25 products containing a substance of GLP1ReceptorAgonist are filed under 249."@en,
+        "narrowMatch GIPGLP1Agonist: 10 of the 10 products containing a substance of GIPGLP1Agonist are filed under 249."@en,
+        "relatedMatch GLP1ReceptorAgonist: 28 of the 30 products containing a substance of GLP1ReceptorAgonist are filed under 249."@en,
         "relatedMatch LongActingInsulin: 14 of the 16 products containing a substance of LongActingInsulin are filed under 249."@en ;
     skos:inScheme <https://dgg32.github.io/glp/vocab/jp-drug-class> ;
     skos:narrowMatch dmtc:FastActingInsulin,
@@ -36,16 +36,16 @@ jpc:396 a skos:Concept,
         "糖尿病用药"@zh ;
     skos:broadMatch dmtc:BloodGlucoseLowering ;
     skos:broader jpc:39 ;
-    skos:editorialNote "broadMatch BloodGlucoseLowering: 427 of the 450 products containing a substance of BloodGlucoseLowering are filed under 396; 427 products in 396 in all."@en,
+    skos:editorialNote "broadMatch BloodGlucoseLowering: 431 of the 459 products containing a substance of BloodGlucoseLowering are filed under 396; 431 products in 396 in all."@en,
         "narrowMatch AlphaGlucosidaseInhibitor: 92 of the 92 products containing a substance of AlphaGlucosidaseInhibitor are filed under 396."@en,
         "narrowMatch Biguanide: 36 of the 36 products containing a substance of Biguanide are filed under 396."@en,
-        "narrowMatch DPP4Inhibitor: 47 of the 47 products containing a substance of DPP4Inhibitor are filed under 396."@en,
+        "narrowMatch DPP4Inhibitor: 48 of the 48 products containing a substance of DPP4Inhibitor are filed under 396."@en,
         "narrowMatch Glimin: 1 of the 1 products containing a substance of Glimin are filed under 396."@en,
         "narrowMatch Glinide: 37 of the 37 products containing a substance of Glinide are filed under 396."@en,
-        "narrowMatch SGLT2Inhibitor: 16 of the 16 products containing a substance of SGLT2Inhibitor are filed under 396."@en,
-        "narrowMatch Sulfonylurea: 131 of the 131 products containing a substance of Sulfonylurea are filed under 396."@en,
+        "narrowMatch SGLT2Inhibitor: 17 of the 17 products containing a substance of SGLT2Inhibitor are filed under 396."@en,
+        "narrowMatch Sulfonylurea: 134 of the 134 products containing a substance of Sulfonylurea are filed under 396."@en,
         "narrowMatch Thiazolidinedione: 82 of the 82 products containing a substance of Thiazolidinedione are filed under 396."@en,
-        "relatedMatch GLP1ReceptorAgonist: 2 of the 25 products containing a substance of GLP1ReceptorAgonist are filed under 396."@en,
+        "relatedMatch GLP1ReceptorAgonist: 2 of the 30 products containing a substance of GLP1ReceptorAgonist are filed under 396."@en,
         "relatedMatch LongActingInsulin: 2 of the 16 products containing a substance of LongActingInsulin are filed under 396."@en ;
     skos:inScheme <https://dgg32.github.io/glp/vocab/jp-drug-class> ;
     skos:narrowMatch dmtc:AlphaGlucosidaseInhibitor,

@@ -537,3 +537,20 @@ Noted for a later ontology version: IDMP-O makes `MedicinalProduct` and `Substan
 superclass, and it is a record about many dispensing events rather than an event; `cmns-doc:Record` (already used
 by IDMP-O) is the candidate. Not checked: whether Commons itself aligns to an upper ontology (its modules are
 imported by URL and are not in the local clone).
+
+## 2026-12-05: Prices per fiscal year; the graph holds every product of both NDB releases (ontology 0.7.0, shapes 0.6.0)
+- NHI prices belong to a fiscal year, not to a product: 391 of the 457 products in both the 11th (FY2024) and 12th
+  (FY2025) releases changed price. New class `dm:NhiPriceListing` (`dm:fiscalYear`, `dm:listedPrice`), one per
+  product and year it was listed in (976), linked by `dm:hasNhiPriceListing`; disjoint from the other 13 classes.
+- `dm:nhiPrice` stays on the product as the FY2024 price, the year of the graph's quantities, so every yen query
+  keeps multiplying quantity by price without a year match. Rejected: moving it into the listing only, which would
+  touch all 7 Japan queries, their Cypher twins, the semantic views and the MCP guides for no change in any result.
+  The 9 products first listed in FY2025 have no `dm:nhiPrice`; shapes JP11 (a product with FY2024 quantities has
+  it) and JP12 (it equals the FY2024 listing) keep the two in step.
+- The graph now holds all 519 products (510 + 9 new: Zepbound 2.5/5/7.5/10 mg, Trulicity 1.5 mg Ateos, Canalia OD,
+  three glimepiride 「NC」), with their first release's attributes. The FY2025 quantities stay in DuckDB
+  (JAPAN_TREND): they would add ~2M triples, and only Stardog Cloud Free's 1M-edge limit kept them out before.
+- Consequences: JP.PRODUCT has 519 rows, NHI_PRICE NULL for the 9; new JP.PRODUCT_PRICE. Counts of products change
+  (GLP-1 products under 249: 23 -> 28), recorded as a known change against the frozen Stardog results
+  (`tests/stardog-reference-changes.json`). `load_ndb_monthly.py` check 5 retired (checks 1 and 2 and SHACL P1 now
+  catch everything it caught), check 9 added (graph prices per year = each release's).

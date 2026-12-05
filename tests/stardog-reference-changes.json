@@ -1,0 +1,11 @@
+{
+ "about": "Known changes of the graph since tests/stardog-reference.json was frozen (Stardog, ontology 0.6.0). scripts/check_oxigraph_parity.py applies them to the Stardog rows before comparing: in each row whose cells equal 'where', the cells of 'set' take the new values. Any other difference still fails.",
+ "changes": [
+  {"query": "jp-glp1-by-japanese-category-reasoning reasoning=on",
+   "since": "ontology 0.7.0 (2026-12-05): the graph holds the 9 products first listed in FY2025",
+   "why": "5 of them are GLP-1 products filed under 249: Zepbound 2.5/5/7.5/10 mg and Trulicity 1.5 mg Ateos",
+   "where": {"country": "Japan", "category": "その他のホルモン剤（抗ホルモン剤を含む。）"},
+   "set": {"products": "28"},
+   "was": {"products": "23"}}
+ ]
+}

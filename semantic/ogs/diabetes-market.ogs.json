@@ -1,6 +1,6 @@
 {
  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
- "version": "0.6.1",
+ "version": "0.7.0",
  "id": "diabetes-market",
  "name": "Diabetes Drug Market Ontology",
  "description": "A small OWL ontology for the type 2 diabetes drug market in two claims datasets: US Medicare Part D prescribing (who prescribes which product) and Japan's NDB Open Data (how much of each product is dispensed, by prefecture, month and sex-age band). Product and substance classes are aligned to IDMP-O 1.4.0; NDB tables are modelled with the W3C RDF Data Cube vocabulary; commercial concepts (prescriber, prescription aggregate) are not covered by IDMP-O and are defined here.",
@@ -622,7 +622,7 @@
     "nhiPrice": {
      "name": "nhiPrice",
      "type": "FLOAT",
-     "description": "Reimbursement price in yen per dispensing unit (tablet, pen, ...), as printed in NDB Open Data.",
+     "description": "Reimbursement price in yen per dispensing unit (tablet, pen, ...) in FY2024, the year of the graph's NDB quantities, as printed in the 11th release: quantity x dm:nhiPrice is FY2024 spending at FY2024 list prices. The same value as the product's FY2024 dm:NhiPriceListing; absent for products first listed later.",
      "aliases": [
       "NHI price (JPY per unit)",
       "薬価"
@@ -637,16 +637,9 @@
          {
           "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
           "path": "dm:nhiPrice",
-          "constraint": "sh:minCount",
-          "value": "1",
-          "message": "JP3: A Japanese product needs exactly one positive NHI price."
-         },
-         {
-          "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
-          "path": "dm:nhiPrice",
           "constraint": "sh:minExclusive",
           "value": "0",
-          "message": "JP3: A Japanese product needs exactly one positive NHI price."
+          "message": "JP3: A Japanese product has at most one FY2024 NHI price, and it is positive."
          }
         ]
        }
@@ -742,6 +735,24 @@
        }
       },
       "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "constraint": "sh:sparql",
+        "message": "JP11: A product with FY2024 quantities needs its FY2024 NHI price (dm:nhiPrice).",
+        "select": "SELECT DISTINCT $this WHERE { ?slice dm:aboutProduct $this . FILTER NOT EXISTS { $this dm:nhiPrice ?price } }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "constraint": "sh:sparql",
+        "message": "JP12: dm:nhiPrice must equal the product's FY2024 price listing.",
+        "select": "SELECT $this ?value WHERE { $this dm:nhiPrice ?value . FILTER NOT EXISTS { $this dm:hasNhiPriceListing ?listing . ?listing dm:fiscalYear ?fy ; dm:listedPrice ?listed . FILTER (STR(?fy) = \"2024\" && ?listed = ?value) } }"
+       },
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "constraint": "sh:sparql",
+        "message": "JP13: A product has at most one price listing per fiscal year.",
+        "select": "SELECT DISTINCT $this ?value WHERE { $this dm:hasNhiPriceListing ?a , ?b . ?a dm:fiscalYear ?value . ?b dm:fiscalYear ?value . FILTER (?a != ?b) }"
+       },
        {
         "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
         "constraint": "sh:sparql",
@@ -2432,6 +2443,97 @@
      }
     }
    }
+  },
+  "NhiPriceListing": {
+   "label": "NhiPriceListing",
+   "properties": {
+    "id": {
+     "name": "id",
+     "type": "STRING",
+     "description": "Receipt code and fiscal year, e.g. 610443002/price/2024.",
+     "key": true
+    },
+    "fiscalYear": {
+     "name": "fiscalYear",
+     "type": "INTEGER",
+     "description": "The Japanese fiscal year, named by the calendar year in which it starts: 2024 is April 2024 to March 2025.",
+     "aliases": [
+      "fiscal year",
+      "年度",
+      "财年"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#fiscalYear",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#fiscalYear",
+        "xsd": "http://www.w3.org/2001/XMLSchema#gYear"
+       }
+      }
+     },
+     "must_exist": true
+    },
+    "listedPrice": {
+     "name": "listedPrice",
+     "type": "FLOAT",
+     "description": "The NHI price of the listing, in yen per dispensing unit.",
+     "aliases": [
+      "listed NHI price (JPY per unit)",
+      "薬価（円）",
+      "药价（日元）"
+     ],
+     "reference": "https://dgg32.github.io/glp/ontology#listedPrice",
+     "extensions": {
+      "custom": {
+       "glp": {
+        "rdf": "https://dgg32.github.io/glp/ontology#listedPrice",
+        "xsd": "http://www.w3.org/2001/XMLSchema#decimal",
+        "shacl": [
+         {
+          "shape": "https://dgg32.github.io/glp/shapes#NhiPriceListingShape",
+          "path": "dm:listedPrice",
+          "constraint": "sh:minExclusive",
+          "value": "0",
+          "message": "JP15: A price listing has exactly one positive price."
+         }
+        ]
+       }
+      }
+     },
+     "must_exist": true
+    }
+   },
+   "description": "The NHI price of one Japanese medicinal product in one fiscal year (April to March), in yen per dispensing unit, as printed in the NDB Open Data release for that year.",
+   "aliases": [
+    "NHI price listing",
+    "年度別薬価",
+    "年度药价"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#NhiPriceListing",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "iri": "https://dgg32.github.io/glp/ontology#NhiPriceListing",
+      "comment": "Prices belong to a fiscal year, not to a product: NHI prices are revised every April, and 391 of the 457 products in both the 11th (FY2024) and 12th (FY2025) releases changed price. Quantities of one year are valued at that year's prices."
+     }
+    }
+   },
+   "constraints": {
+    "nhipricelisting-fiscalyear-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "fiscalYear"
+     ],
+     "name": "nhipricelisting-fiscalyear-type"
+    },
+    "nhipricelisting-listedprice-type": {
+     "type": "PROPERTY_TYPE",
+     "properties": [
+      "listedPrice"
+     ],
+     "name": "nhipricelisting-listedprice-type"
+    }
+   }
   }
  },
  "relationships": {
@@ -2558,6 +2660,40 @@
      "glp": {
       "rdf": "https://dgg32.github.io/glp/ontology#hasIndication",
       "subPropertyOf": "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/hasTherapeuticIndication"
+     }
+    }
+   }
+  },
+  "has-nhi-price-listing": {
+   "type": "HAS_NHI_PRICE_LISTING",
+   "from": {
+    "node": "MedicinalProduct",
+    "label": "MedicinalProduct"
+   },
+   "to": {
+    "node": "NhiPriceListing",
+    "label": "NhiPriceListing"
+   },
+   "description": "Links a Japanese product to its NHI price in each fiscal year that an NDB release covers.",
+   "aliases": [
+    "has NHI price listing",
+    "年度別薬価",
+    "年度药价"
+   ],
+   "reference": "https://dgg32.github.io/glp/ontology#hasNhiPriceListing",
+   "extensions": {
+    "custom": {
+     "glp": {
+      "rdf": "https://dgg32.github.io/glp/ontology#hasNhiPriceListing",
+      "shacl": [
+       {
+        "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
+        "path": "dm:hasNhiPriceListing",
+        "constraint": "sh:minCount",
+        "value": "1",
+        "message": "JP10: A Japanese product needs at least one price listing (its NHI price in a fiscal year)."
+       }
+      ]
      }
     }
    }
@@ -3070,7 +3206,7 @@
   "custom": {
    "glp": {
     "ontology": "https://dgg32.github.io/glp/ontology",
-    "versionIRI": "https://dgg32.github.io/glp/ontology/0.6.1",
+    "versionIRI": "https://dgg32.github.io/glp/ontology/0.7.0",
     "titles": {
      "en": "Diabetes Drug Market Ontology",
      "ja": "糖尿病治療薬市場オントロジー",
@@ -3089,7 +3225,8 @@
      "Prefecture",
      "SexAgeGroup",
      "CareSetting",
-     "JapaneseDrugClass"
+     "JapaneseDrugClass",
+     "NhiPriceListing"
     ],
     "changeNotes": [
      "0.2.0 (2026-10-14): removed the age 65+ datatype properties to stay well inside the Stardog Cloud Free 1M-edge limit; dm:writes is now inferred only; IDMP-O definitions moved to imports/idmp-o-1.4.0-extract.ttl.",
@@ -3099,7 +3236,8 @@
      "0.5.1 (2026-10-31): labels only, no axiom changes. Japanese and Chinese labels for the US data properties (dm:totalClaims 処方件数, dm:totalDrugCost, dm:city, ...), so the Snowflake semantic view generated from the ontology has synonyms in all three languages. Curated, pending native-speaker review.",
      "0.5.2 (2026-10-31): labels only, no axiom changes. dm:TherapeuticClass is now 薬効群@ja (altLabel ATC分類@ja), because 薬効分類 is the name of the Japanese classification and stays with dm:JapaneseDrugClass alone. Both classes had 薬効分類, so a synonym generated from the labels could point at only one of them.",
      "0.6.0 (2026-11-04): one new axiom, owl:AllDisjointClasses over the 13 asserted classes. Nothing can be, say, both a substance and an indication; before, a typo such as a product whose indication is a substance was absorbed by the range of dm:hasIndication (the substance was inferred to be an indication). Now it makes the data inconsistent, and scripts/check_local.py fails on it. No asserted individual had two of these types, so query results are unchanged.",
-     "0.6.1 (2026-12-05): comments only, no axiom changes. dm:nhiPrice: the prices in the 11th release are FY2024 prices (they equal the 2025-03-19 price list for 279 of 306 YJ codes), not current prices as 0.5.0-0.6.0 said; MHLW's update of 2026-09-02 set them, it did not make them current. Values computed with them are FY2024 spending; no number changes."
+     "0.6.1 (2026-12-05): comments only, no axiom changes. dm:nhiPrice: the prices in the 11th release are FY2024 prices (they equal the 2025-03-19 price list for 279 of 306 YJ codes), not current prices as 0.5.0-0.6.0 said; MHLW's update of 2026-09-02 set them, it did not make them current. Values computed with them are FY2024 spending; no number changes.",
+     "0.7.0 (2026-12-05): prices per fiscal year. New class dm:NhiPriceListing (one product's NHI price in one fiscal year, as printed in that year's NDB release) with dm:hasNhiPriceListing, dm:fiscalYear and dm:listedPrice; it joins owl:AllDisjointClasses (now 14 classes). dm:nhiPrice is now defined as the FY2024 price, the year of the graph's quantities, and is absent for products first listed later: the graph now holds every product of the 11th and 12th releases (519; 9 first appear in FY2025 and have no FY2024 quantities). Existing queries and their results are unchanged, except counts of products."
     ],
     "generatedBy": "scripts/build_ogs.py"
    }
@@ -4369,6 +4507,41 @@
      "id"
     ]
    },
+   "node-nhipricelisting": {
+    "source": "data/neo4j/nodes/NhiPriceListing.csv",
+    "columns": [
+     {
+      "name": "id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "fiscalYear",
+      "type": "STRING",
+      "suggested": "INTEGER",
+      "supported": [
+       "INTEGER"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "listedPrice",
+      "type": "STRING",
+      "suggested": "FLOAT",
+      "supported": [
+       "FLOAT"
+      ],
+      "nullable": false
+     }
+    ],
+    "primary_keys": [
+     "id"
+    ]
+   },
    "rel-about-product": {
     "source": "data/neo4j/relationships/about-product.csv",
     "columns": [
@@ -4463,6 +4636,29 @@
    },
    "rel-has-indication": {
     "source": "data/neo4j/relationships/has-indication.csv",
+    "columns": [
+     {
+      "name": "from_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     },
+     {
+      "name": "to_id",
+      "type": "STRING",
+      "suggested": "STRING",
+      "supported": [
+       "STRING"
+      ],
+      "nullable": false
+     }
+    ]
+   },
+   "rel-has-nhi-price-listing": {
+    "source": "data/neo4j/relationships/has-nhi-price-listing.csv",
     "columns": [
      {
       "name": "from_id",
@@ -5477,6 +5673,27 @@
      }
     },
     {
+     "type": "NODE",
+     "id": "map-node-nhipricelisting",
+     "node": "NhiPriceListing",
+     "table": "node-nhipricelisting",
+     "mode": "MERGE",
+     "key": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "column": "id"
+      },
+      "fiscalYear": {
+       "column": "fiscalYear"
+      },
+      "listedPrice": {
+       "column": "listedPrice"
+      }
+     }
+    },
+    {
      "type": "RELATIONSHIP",
      "id": "map-rel-about-product",
      "relationship": "about-product",
@@ -5589,6 +5806,30 @@
      },
      "to_node": {
       "label": "Indication",
+      "properties": {
+       "id": {
+        "column": "to_id"
+       }
+      }
+     }
+    },
+    {
+     "type": "RELATIONSHIP",
+     "id": "map-rel-has-nhi-price-listing",
+     "relationship": "has-nhi-price-listing",
+     "table": "rel-has-nhi-price-listing",
+     "mode": "MERGE",
+     "depends_on": "map-node-nhipricelisting",
+     "from_node": {
+      "label": "MedicinalProduct",
+      "properties": {
+       "id": {
+        "column": "from_id"
+       }
+      }
+     },
+     "to_node": {
+      "label": "NhiPriceListing",
       "properties": {
        "id": {
         "column": "to_id"

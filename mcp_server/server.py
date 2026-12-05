@@ -78,8 +78,8 @@ Knowledge graph of the type 2 diabetes drug market in two countries, sharing one
 class vocabulary (ATC-based tree, labels in English, Japanese and Chinese):
 - US: Medicare Part D prescribing in Connecticut, data year 2024: 3,896 prescribers (pseudonymized),
   22,034 prescriber x product claim aggregates, 51 brand-level products, NUCC specialties, manufacturers.
-- Japan: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 510 strength-level products with
-  NHI prices, dispensed quantities by prefecture, month or sex-age band, in three care settings, as an
+- Japan: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 519 strength-level products (9 first listed in
+  FY2025, so without FY2024 quantities) with NHI prices per fiscal year, dispensed quantities by prefecture, month or sex-age band, in three care settings, as an
   RDF Data Cube. No prescribers or specialties exist for Japan.
 
 How to answer a question:

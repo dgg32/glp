@@ -127,6 +127,13 @@ ontology:
     verbalizes:
     - "{MedicinalProduct} has indication {Indication}"
     iri: "dm:hasIndication"
+  - name: has_nhi_price_listing
+    roles:
+    - concept: NhiPriceListing
+    verbalizes:
+    - "{MedicinalProduct} has NHI price listing {NhiPriceListing}"
+    iri: "dm:hasNhiPriceListing"
+    description: Links a Japanese product to its NHI price in each fiscal year that an NDB release covers.
   - name: in_japanese_drug_class
     roles:
     - concept: JapaneseDrugClass
@@ -188,7 +195,9 @@ ontology:
     - "{MedicinalProduct} NHI price (JPY per unit) {Decimal}"
     iri: "dm:nhiPrice"
     multiplicity: ManyToOne
-    description: Reimbursement price in yen per dispensing unit (tablet, pen, ...), as printed in NDB Open Data.
+    description: "Reimbursement price in yen per dispensing unit (tablet, pen, ...) in FY2024, the year of the graph's\
+      \ NDB quantities, as printed in the 11th release: quantity x dm:nhiPrice is FY2024 spending at FY2024 list\
+      \ prices. The same value as the product's FY2024 dm:NhiPriceListing; absent for products first listed later."
   - name: receipt_code
     roles:
     - concept: String
@@ -215,6 +224,29 @@ ontology:
     multiplicity: ManyToOne
     description: The 12-character NHI price list code (薬価基準収載医薬品コード). Characters 1-4 are the therapeutic category,
       1-7 the ingredient, 8 the dosage form.
+- concept: NhiPriceListing
+  type: EntityType
+  iri: "dm:NhiPriceListing"
+  description: The NHI price of one Japanese medicinal product in one fiscal year (April to March), in yen per dispensing
+    unit, as printed in the NDB Open Data release for that year.
+  relationships:
+  - name: fiscal_year
+    roles:
+    - concept: Integer
+    verbalizes:
+    - "{NhiPriceListing} fiscal year {Integer}"
+    iri: "dm:fiscalYear"
+    multiplicity: ManyToOne
+    description: "The Japanese fiscal year, named by the calendar year in which it starts: 2024 is April 2024 to\
+      \ March 2025."
+  - name: listed_price
+    roles:
+    - concept: Decimal
+    verbalizes:
+    - "{NhiPriceListing} listed NHI price (JPY per unit) {Decimal}"
+    iri: "dm:listedPrice"
+    multiplicity: ManyToOne
+    description: The NHI price of the listing, in yen per dispensing unit.
 - concept: Organization
   type: EntityType
   iri: "dm:Organization"

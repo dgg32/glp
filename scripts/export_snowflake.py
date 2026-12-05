@@ -15,7 +15,7 @@ Checks before anything is written to tables.json (scripts/load_snowflake.py load
   1. gate      data/rdf passed scripts/check_local.py (same provenance hash)
   2. keys      primary keys unique, NOT NULL columns filled
   3. refs      every foreign key resolves
-  4. counts    22,034 prescriptions, 3,896 prescribers, 51 products; 510 Japanese products, 150,288 cells
+  4. counts    22,034 prescriptions, 3,896 prescribers, 51 products; 519 Japanese products, 150,288 cells
   5. parity    queries/sglt2-vs-glp1-by-specialty.rq and cost-per-claim-by-class.rq, run on the graph,
                give the same numbers as the same questions computed from the exported tables; the graph
                results go into tables.json as the expectations for scripts/deploy_semantic_view.py, together
@@ -56,7 +56,7 @@ ID_BASES = [BASE + p for p in ("data/product/jp/", "data/organization/jp/", "dat
                                "vocab/specialty/", "vocab/jp-drug-class/", "vocab/prefecture/",
                                "vocab/care-setting/", "vocab/sex-age/")]
 EXPECTED_ROWS = {"US.PRESCRIPTION": 22_034, "US.PRESCRIBER": 3_896, "US.PRODUCT": 51,
-                 "JP.PRODUCT": 510, "JP.QUANTITY": 150_288}
+                 "JP.PRODUCT": 519, "JP.QUANTITY": 150_288}
 
 PREFIXES = """PREFIX dm: <https://dgg32.github.io/glp/ontology#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
@@ -292,24 +292,34 @@ GROUP BY ?o ?en ?ja ?zh ?lei"""),
   {labels("?o", "rdfs:label")}
   OPTIONAL {{ ?o dm:partOfCorporateGroup ?grp }} }}"""),
     dict(name="JP.PRODUCT", graphs=["ndb-products"],
-         comment="NDB Open Data products at strength level, keyed by receipt code. NHI_PRICE is yen per dispensing "
-                 "unit, FY2024 price (as printed in the 11th release). IS_GENERIC follows the reimbursement definition (generics priced "
+         comment="NDB Open Data products at strength level, keyed by receipt code: the 11th release's (FY2024) and "
+                 "those first listed in the 12th (FY2025). NHI_PRICE is yen per dispensing unit, FY2024 price (as "
+                 "printed in the 11th release), NULL for products first listed later; other years in JP.PRODUCT_PRICE. IS_GENERIC follows the reimbursement definition (generics priced "
                  "like their originator, such as most metformin, are not flagged). PRODUCT_NAME is the name with "
                  "half-width characters.",
          columns=["PRODUCT_ID VARCHAR NOT NULL", "IRI VARCHAR NOT NULL", "PRODUCT_NAME_JA VARCHAR NOT NULL",
                   "PRODUCT_NAME VARCHAR NOT NULL", "YJ_CODE VARCHAR NOT NULL", "JP_CLASS_CODE VARCHAR NOT NULL",
-                  "NHI_PRICE NUMBER(12,2) NOT NULL", "DISPENSING_UNIT VARCHAR NOT NULL", "ROUTE VARCHAR NOT NULL",
+                  "NHI_PRICE NUMBER(12,2)", "DISPENSING_UNIT VARCHAR NOT NULL", "ROUTE VARCHAR NOT NULL",
                   "IS_GENERIC BOOLEAN NOT NULL", "IS_ORIGINATOR BOOLEAN NOT NULL", "IS_COMBINATION BOOLEAN NOT NULL",
                   "ORGANIZATION_ID VARCHAR"],
          key=["PRODUCT_ID"], refs={"JP_CLASS_CODE": "VOCAB.JP_DRUG_CLASS", "ORGANIZATION_ID": "JP.ORGANIZATION"},
          query="""SELECT ?p (?p AS ?iri) ?name ?plain ?yj ?jpc ?price ?unit ?route ?generic ?originator ?combo ?mah WHERE {
-  ?p a dm:MedicinalProduct ; rdfs:label ?name ; dm:yjCode ?yj ; dm:inJapaneseDrugClass ?jpc ; dm:nhiPrice ?price ;
+  ?p a dm:MedicinalProduct ; rdfs:label ?name ; dm:yjCode ?yj ; dm:inJapaneseDrugClass ?jpc ;
      dm:dispensingUnit ?unit ; dm:routeOfAdministration ?route ; dm:isGeneric ?generic ;
      dm:isOriginator ?originator ; dm:isCombinationProduct ?combo .
   # build_ndb.py writes the half-width form as skos:hiddenLabel only where it differs from the name
   OPTIONAL { ?p skos:hiddenLabel ?hidden }
   BIND(COALESCE(?hidden, ?name) AS ?plain)
+  OPTIONAL { ?p dm:nhiPrice ?price }  # FY2024; absent for products first listed in FY2025
   OPTIONAL { ?p dm:manufacturedBy ?mah } }"""),
+    dict(name="JP.PRODUCT_PRICE", graphs=["ndb-products"],
+         comment="NHI price per product and fiscal year (dm:NhiPriceListing): yen per dispensing unit as printed in "
+                 "the NDB release for that year (FY2024: 11th release, FY2025: 12th). Value a year's quantities at "
+                 "that year's price.",
+         columns=["PRODUCT_ID VARCHAR NOT NULL", "FISCAL_YEAR NUMBER(4,0) NOT NULL", "NHI_PRICE NUMBER(12,2) NOT NULL"],
+         key=["PRODUCT_ID", "FISCAL_YEAR"], refs={"PRODUCT_ID": "JP.PRODUCT"},
+         query="""SELECT ?p (STR(?fy) AS ?year) ?price WHERE {
+  ?p a dm:MedicinalProduct ; dm:hasNhiPriceListing ?l . ?l dm:fiscalYear ?fy ; dm:listedPrice ?price }"""),
     dict(name="JP.PRODUCT_SUBSTANCE", graphs=["ndb-products"],
          comment="dm:hasActiveSubstance for the Japanese products (many-to-many: combination products have several).",
          columns=["PRODUCT_ID VARCHAR NOT NULL", "SUBSTANCE_ID VARCHAR NOT NULL"],

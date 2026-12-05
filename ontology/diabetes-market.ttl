@@ -25,9 +25,10 @@
     dcterms:creator "Sixing Huang" ;
     dcterms:created "2026-10-14"^^xsd:date ;
     dcterms:license <https://opensource.org/licenses/MIT> ;
-    owl:versionIRI <https://dgg32.github.io/glp/ontology/0.6.1> ;
-    owl:versionInfo "0.6.1" ;
-    owl:priorVersion <https://dgg32.github.io/glp/ontology/0.6.0> ;
+    owl:versionIRI <https://dgg32.github.io/glp/ontology/0.7.0> ;
+    owl:versionInfo "0.7.0" ;
+    owl:priorVersion <https://dgg32.github.io/glp/ontology/0.6.1> ;
+    skos:changeNote "0.7.0 (2026-12-05): prices per fiscal year. New class dm:NhiPriceListing (one product's NHI price in one fiscal year, as printed in that year's NDB release) with dm:hasNhiPriceListing, dm:fiscalYear and dm:listedPrice; it joins owl:AllDisjointClasses (now 14 classes). dm:nhiPrice is now defined as the FY2024 price, the year of the graph's quantities, and is absent for products first listed later: the graph now holds every product of the 11th and 12th releases (519; 9 first appear in FY2025 and have no FY2024 quantities). Existing queries and their results are unchanged, except counts of products."@en ;
     skos:changeNote "0.6.1 (2026-12-05): comments only, no axiom changes. dm:nhiPrice: the prices in the 11th release are FY2024 prices (they equal the 2025-03-19 price list for 279 of 306 YJ codes), not current prices as 0.5.0-0.6.0 said; MHLW's update of 2026-09-02 set them, it did not make them current. Values computed with them are FY2024 spending; no number changes."@en ;
     skos:changeNote "0.6.0 (2026-11-04): one new axiom, owl:AllDisjointClasses over the 13 asserted classes. Nothing can be, say, both a substance and an indication; before, a typo such as a product whose indication is a substance was absorbed by the range of dm:hasIndication (the substance was inferred to be an indication). Now it makes the data inconsistent, and scripts/check_local.py fails on it. No asserted individual had two of these types, so query results are unchanged."@en ;
     skos:changeNote "0.5.2 (2026-10-31): labels only, no axiom changes. dm:TherapeuticClass is now 薬効群@ja (altLabel ATC分類@ja), because 薬効分類 is the name of the Japanese classification and stays with dm:JapaneseDrugClass alone. Both classes had 薬効分類, so a synonym generated from the labels could point at only one of them."@en ;
@@ -94,6 +95,11 @@ dm:QuantitySlice a owl:Class ;
     skos:definition "The quantity of one medicinal product dispensed in one care setting in one NDB Open Data release, broken down by one dimension (prefecture, month or sex-age band). One row of one NDB table; its cells are the qb:observation values."@en ;
     rdfs:comment "An RDF Data Cube slice fixes product, care setting and dimension once, so each cell needs only three triples: the link from the slice, the dimension value, and the quantity or the confidentiality flag."@en .
 
+dm:NhiPriceListing a owl:Class ;
+    rdfs:label "NHI price listing"@en , "年度別薬価"@ja , "年度药价"@zh ;
+    skos:definition "The NHI price of one Japanese medicinal product in one fiscal year (April to March), in yen per dispensing unit, as printed in the NDB Open Data release for that year."@en ;
+    rdfs:comment "Prices belong to a fiscal year, not to a product: NHI prices are revised every April, and 391 of the 457 products in both the 11th (FY2024) and 12th (FY2025) releases changed price. Quantities of one year are valued at that year's prices."@en .
+
 dm:Prefecture a owl:Class ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "prefecture"@en , "都道府県"@ja , "都道府县"@zh ;
@@ -122,11 +128,11 @@ dm:JapaneseDrugClass a owl:Class ;
 # TherapeuticIndication).
 
 [] a owl:AllDisjointClasses ;
-    rdfs:comment "Things in the world that never coincide: a person, a claim aggregate, a product, a substance, a disease, a company, a table row, and the concepts of six separate classifications."@en ;
+    rdfs:comment "Things in the world that never coincide: a person, a claim aggregate, a product, a substance, a disease, a company, a table row, a price listing, and the concepts of six separate classifications."@en ;
     owl:members (
         dm:HealthcareProfessional dm:Prescription dm:MedicinalProduct dm:Substance dm:Indication
         dm:Organization dm:QuantitySlice dm:TherapeuticClass dm:Specialty dm:Prefecture
-        dm:SexAgeGroup dm:CareSetting dm:JapaneseDrugClass
+        dm:SexAgeGroup dm:CareSetting dm:JapaneseDrugClass dm:NhiPriceListing
     ) .
 
 # --- Defined classes: membership is inferred by the reasoner, never asserted ---
@@ -394,8 +400,26 @@ dm:nhiPrice a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "NHI price (JPY per unit)"@en , "薬価"@ja ;
     rdfs:domain dm:MedicinalProduct ;
     rdfs:range xsd:decimal ;
-    skos:definition "Reimbursement price in yen per dispensing unit (tablet, pen, ...), as printed in NDB Open Data."@en ;
-    rdfs:comment "Each NDB release prints the prices of its own fiscal year: the 11th release (FY2024) those of the last FY2024 price list (2025-03-19), so quantity x price is FY2024 spending at FY2024 list prices. The same product can have another price in another fiscal year."@en .
+    skos:definition "Reimbursement price in yen per dispensing unit (tablet, pen, ...) in FY2024, the year of the graph's NDB quantities, as printed in the 11th release: quantity x dm:nhiPrice is FY2024 spending at FY2024 list prices. The same value as the product's FY2024 dm:NhiPriceListing; absent for products first listed later."@en ;
+    rdfs:comment "Each NDB release prints the prices of its own fiscal year: the 11th release (FY2024) those of the last FY2024 price list (2025-03-19). Prices of other years are dm:NhiPriceListing nodes."@en .
+
+dm:hasNhiPriceListing a owl:ObjectProperty ;
+    rdfs:label "has NHI price listing"@en , "年度別薬価"@ja , "年度药价"@zh ;
+    rdfs:domain dm:MedicinalProduct ;
+    rdfs:range dm:NhiPriceListing ;
+    skos:definition "Links a Japanese product to its NHI price in each fiscal year that an NDB release covers."@en .
+
+dm:fiscalYear a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "fiscal year"@en , "年度"@ja , "财年"@zh ;
+    rdfs:domain dm:NhiPriceListing ;
+    rdfs:range xsd:gYear ;
+    skos:definition "The Japanese fiscal year, named by the calendar year in which it starts: 2024 is April 2024 to March 2025."@en .
+
+dm:listedPrice a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "listed NHI price (JPY per unit)"@en , "薬価（円）"@ja , "药价（日元）"@zh ;
+    rdfs:domain dm:NhiPriceListing ;
+    rdfs:range xsd:decimal ;
+    skos:definition "The NHI price of the listing, in yen per dispensing unit."@en .
 
 dm:dispensingUnit a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "dispensing unit"@en , "単位"@ja ;

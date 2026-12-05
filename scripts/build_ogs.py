@@ -90,7 +90,7 @@ ID = lambda desc: P("id", None, desc=desc, key=True)
 IRI = P("iri", None, unique=True, desc="The IRI of the resource in the RDF graph (the master copy).")
 EXACT = lambda pid, desc: P(pid, SKOS.exactMatch, desc=desc)
 
-# Node classes: the 13 asserted classes of the ontology, plus qb:Observation (the Data Cube cells).
+# Node classes: the 14 asserted classes of the ontology, plus qb:Observation (the Data Cube cells).
 # concept=True: the vocabulary types its members skos:Concept, so the node implies the label Concept.
 CONFIG = {
     DM.HealthcareProfessional: dict(props=[P("pseudonymousId", DM.pseudonymousId, key=True), IRI]),
@@ -138,6 +138,7 @@ CONFIG = {
     DM.CareSetting: dict(concept=True, props=[ID("Care setting key, e.g. outpatient-external."), IRI,
                                               *skos_labels(definition=True)]),
     DM.JapaneseDrugClass: dict(concept=True, props=[ID("Three-digit category code, e.g. 396."), IRI, *skos_labels(notation=True)]),
+    DM.NhiPriceListing: dict(props=[ID("Receipt code and fiscal year, e.g. 610443002/price/2024.")]),
 }
 # Datatype properties whose values are IRIs or codes of other resources in RDF but plain strings here.
 BREAKDOWN_VALUES = {"https://dgg32.github.io/glp/data/ndb/key/prefecture": "prefecture",

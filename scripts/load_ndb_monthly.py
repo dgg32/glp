@@ -22,12 +22,15 @@ Views (schema JP):
                      show false steps. Trend by YJ code, substance or class, never by receipt code.
 
 Checks (any failure stops the load and rolls it back):
-  1. the derived substances and classes equal the graph's for all 510 FY2024 products
-  2. FY2024 attributes in PRODUCT_RELEASE equal the graph's JP.PRODUCT (YJ code, price, generic flag)
+  1. the derived substances and classes equal the graph's for every product it holds (519)
+  2. each product's first-release attributes equal the graph's JP.PRODUCT (YJ code, FY2024 price or none,
+     generic flag, category); the graph holds all products of both releases
   3. FY2024 month cells in the graph equal data/clean/ndb_cells.csv
   4. FY2025: 47 prefecture or 42 sex-age cells per slice; a quantity XOR the masked flag; no negative
      quantity; the prefecture and sex-age slices of a product, month and setting carry the same total
-  5. every FY2025 product has a substance and sits under DrugsUsedInDiabetes
+  5. (retired 2026-12-05: every FY2025 product is now in the graph, so checks 1 and 2 and SHACL rule P1 catch
+     what it caught; it could no longer fire first)
+  9. the graph's prices per fiscal year (JP.PRODUCT_PRICE, from dm:NhiPriceListing) equal each release's
 
 Usage: .venv-duckdb/bin/python scripts/load_ndb_monthly.py
 """
@@ -197,17 +200,25 @@ def main():
             SELECT PRODUCT_ID, {col}, TRUE AS FROM_GRAPH FROM {graph}
             UNION ALL SELECT PRODUCT_ID, {col}, FALSE FROM JP.DERIVED_{col}""")
 
-    fail_if(con, "2. FY2024 release attributes equal the graph's JP.PRODUCT", """
-        SELECT p.PRODUCT_ID FROM JP.PRODUCT p FULL JOIN (SELECT * FROM JP.PRODUCT_RELEASE WHERE FISCAL_YEAR = 2024) r
-          USING (PRODUCT_ID)
+    # The graph holds every product of both releases, with the attributes of its first release (FY2024, or FY2025
+    # for the products first listed then) and dm:nhiPrice = the FY2024 price only.
+    first = """(SELECT * FROM JP.PRODUCT_RELEASE
+                QUALIFY row_number() OVER (PARTITION BY PRODUCT_ID ORDER BY FISCAL_YEAR) = 1)"""
+    fail_if(con, "2. first-release attributes equal the graph's JP.PRODUCT", f"""
+        SELECT p.PRODUCT_ID FROM JP.PRODUCT p FULL JOIN {first} r USING (PRODUCT_ID)
         WHERE r.PRODUCT_ID IS NULL OR p.PRODUCT_ID IS NULL OR p.YJ_CODE <> r.YJ_CODE
-           OR p.NHI_PRICE <> r.NHI_PRICE OR p.IS_GENERIC <> r.IS_GENERIC OR p.JP_CLASS_CODE <> r.JP_CLASS_CODE""")
-    fail_if(con, "6. every holder has an organization id, equal to the graph's for FY2024 products", """
+           OR p.NHI_PRICE IS DISTINCT FROM (CASE WHEN r.FISCAL_YEAR = 2024 THEN r.NHI_PRICE END)
+           OR p.IS_GENERIC <> r.IS_GENERIC OR p.JP_CLASS_CODE <> r.JP_CLASS_CODE""")
+    fail_if(con, "6. every holder has an organization id, equal to the graph's", f"""
         SELECT PRODUCT_ID, FISCAL_YEAR, MANUFACTURER_JA FROM JP.PRODUCT_RELEASE
         WHERE MANUFACTURER_JA IS NOT NULL AND ORGANIZATION_ID IS NULL
         UNION ALL
-        SELECT r.PRODUCT_ID, 2024, r.ORGANIZATION_ID FROM JP.PRODUCT_RELEASE r JOIN JP.PRODUCT p USING (PRODUCT_ID)
-        WHERE r.FISCAL_YEAR = 2024 AND r.ORGANIZATION_ID IS DISTINCT FROM p.ORGANIZATION_ID""")
+        SELECT r.PRODUCT_ID, r.FISCAL_YEAR, r.ORGANIZATION_ID FROM {first} r JOIN JP.PRODUCT p USING (PRODUCT_ID)
+        WHERE r.ORGANIZATION_ID IS DISTINCT FROM p.ORGANIZATION_ID""")
+    fail_if(con, "9. the graph's prices per fiscal year equal each release's", """
+        SELECT PRODUCT_ID, FISCAL_YEAR FROM JP.PRODUCT_PRICE g FULL JOIN JP.PRODUCT_RELEASE r
+          USING (PRODUCT_ID, FISCAL_YEAR)
+        WHERE g.NHI_PRICE IS DISTINCT FROM r.NHI_PRICE""")
     fail_if(con, "3. FY2024 month cells in the graph equal data/clean/ndb_cells.csv", f"""
         WITH raw AS (
             SELECT split_part(slice, '/', 1) AS PRODUCT_ID, split_part(slice, '/', 3) AS CARE_SETTING_ID,
@@ -233,10 +244,6 @@ def main():
           AND (p.total_masked <> a.total_masked OR p.total IS DISTINCT FROM a.total)
         UNION ALL
         SELECT receipt_code, month, setting, NULL, NULL FROM {slices} GROUP BY ALL HAVING COUNT(*) <> 2""")
-    fail_if(con, "5. every FY2025 product has a substance and sits under DrugsUsedInDiabetes", """
-        SELECT PRODUCT_ID FROM JP.PRODUCT_RELEASE WHERE FISCAL_YEAR = 2025 AND (
-            PRODUCT_ID NOT IN (SELECT PRODUCT_ID FROM JP.PRODUCT_SUBSTANCE_ALL)
-            OR PRODUCT_ID NOT IN (SELECT PRODUCT_ID FROM JP.PRODUCT_CLASS_ALL WHERE CLASS_ID = 'DrugsUsedInDiabetes'))""")
 
     con.execute("""CREATE VIEW JP.NATIONAL_MONTH AS
         WITH series AS (

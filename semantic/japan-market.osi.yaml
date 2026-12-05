@@ -3,7 +3,7 @@
 version: 0.1.1
 semantic_model:
 - name: JAPAN_MARKET_OSI
-  description: "Diabetes drugs dispensed in Japan, generated from the diabetes-market ontology 0.6.1. NDB Open Data,\
+  description: "Diabetes drugs dispensed in Japan, generated from the diabetes-market ontology 0.7.0. NDB Open Data,\
     \ 11th release: FY2024 (April 2024 - March 2025), all of Japan, all ages. Quantities are dispensed tablets,\
     \ pens or kits, not patients or prescriptions, and cannot be added across products; values are quantity times\
     \ the NHI price of FY2024, in yen. Cells below 1,000 (oral) or 400 (injection) are masked. The prefecture is\
@@ -368,7 +368,10 @@ semantic_model:
         dialects:
         - dialect: ANSI_SQL
           expression: NHI_PRICE
-      description: Reimbursement price in yen per dispensing unit (tablet, pen, ...), as printed in NDB Open Data.
+      description: "Reimbursement price in yen per dispensing unit (tablet, pen, ...) in FY2024, the year of the\
+        \ graph's NDB quantities, as printed in the 11th release: quantity x dm:nhiPrice is FY2024 spending at FY2024\
+        \ list prices. The same value as the product's FY2024 dm:NhiPriceListing; absent for products first listed\
+        \ later."
       ai_context: "Synonyms: NHI price (JPY per unit), 薬価"
       custom_extensions:
       - vendor_name: SNOWFLAKE

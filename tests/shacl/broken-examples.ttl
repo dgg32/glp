@@ -83,7 +83,9 @@ t:jpClass a skos:Concept , dm:JapaneseDrugClass ; skos:inScheme t:scheme ;
 t:okJpProduct a dm:MedicinalProduct ; rdfs:label "テスト錠"@ja ;
     dm:hasIndication t:indication ; dm:hasActiveSubstance t:okSubstance ; dm:isCombinationProduct false ;
     dm:yjCode "3969023F1023" ; dm:receiptCode "622431601" ; dm:nhiPrice 166.0 ; dm:dispensingUnit "錠" ;
-    dm:isGeneric false ; dm:isOriginator true ; dm:routeOfAdministration "oral" ; dm:inJapaneseDrugClass t:jpClass .
+    dm:isGeneric false ; dm:isOriginator true ; dm:routeOfAdministration "oral" ; dm:inJapaneseDrugClass t:jpClass ;
+    dm:hasNhiPriceListing t:okListing .
+t:okListing a dm:NhiPriceListing ; dm:fiscalYear "2024"^^xsd:gYear ; dm:listedPrice 166.0 .
 t:badJpProduct a dm:MedicinalProduct ; rdfs:label "壊れた錠"@ja ; dm:cmsGenericName "z" ;   # both US and Japan keys
     dm:hasIndication t:indication ; dm:hasActiveSubstance t:okSubstance ; dm:isCombinationProduct false ;
     dm:yjCode "2499418-G1" ;                                         # malformed, and 249 != category 396
@@ -96,6 +98,25 @@ t:classlessJpProduct a dm:MedicinalProduct ; rdfs:label "分類なし錠"@ja ;
     dm:hasIndication t:indication ; dm:hasActiveSubstance t:okSubstance ; dm:isCombinationProduct false ;
     dm:yjCode "3969023F2020" ; dm:receiptCode "622431701" ; dm:nhiPrice 283.4 ; dm:dispensingUnit "錠" ;
     dm:routeOfAdministration "oral" .                                # no Japanese category, no generic flag
+
+# price listings (ontology 0.7.0). t:badJpProduct above has none (JP10).
+t:priceJpProduct a dm:MedicinalProduct ; rdfs:label "価格違い錠"@ja ;
+    dm:hasIndication t:indication ; dm:hasActiveSubstance t:okSubstance ; dm:isCombinationProduct false ;
+    dm:yjCode "3969023F3027" ; dm:receiptCode "622431801" ; dm:dispensingUnit "錠" ;
+    dm:isGeneric false ; dm:isOriginator true ; dm:routeOfAdministration "oral" ; dm:inJapaneseDrugClass t:jpClass ;
+    dm:nhiPrice 166.0 ;                                              # but the FY2024 listing says 150.0
+    dm:hasNhiPriceListing t:listing2024 , t:listing2025a , t:listing2025b .   # two listings for FY2025
+t:listing2024 a dm:NhiPriceListing ; dm:fiscalYear "2024"^^xsd:gYear ; dm:listedPrice 150.0 .
+t:listing2025a a dm:NhiPriceListing ; dm:fiscalYear "2025"^^xsd:gYear ; dm:listedPrice 140.0 .
+t:listing2025b a dm:NhiPriceListing ; dm:fiscalYear "2025"^^xsd:gYear ; dm:listedPrice 141.0 .
+t:badListing a dm:NhiPriceListing ; dm:listedPrice -5.0 .           # no fiscal year, negative price
+t:newJpProduct a dm:MedicinalProduct ; rdfs:label "新規錠"@ja ;       # first listed in FY2025: no dm:nhiPrice ...
+    dm:hasIndication t:indication ; dm:hasActiveSubstance t:okSubstance ; dm:isCombinationProduct false ;
+    dm:yjCode "3969023F4023" ; dm:receiptCode "622431901" ; dm:dispensingUnit "錠" ;
+    dm:isGeneric false ; dm:isOriginator true ; dm:routeOfAdministration "oral" ; dm:inJapaneseDrugClass t:jpClass ;
+    dm:hasNhiPriceListing t:newListing .
+t:newListing a dm:NhiPriceListing ; dm:fiscalYear "2025"^^xsd:gYear ; dm:listedPrice 120.0 .
+t:newSlice a dm:QuantitySlice ; dm:aboutProduct t:newJpProduct .    # ... yet FY2024 quantities (JP11)
 
 # --- NDB quantity slices and observations ---
 t:setting a dm:CareSetting .

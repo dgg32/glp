@@ -365,6 +365,27 @@
  },
  {
   "source": "OWL",
+  "item": "dm:NhiPriceListing a owl:Class",
+  "verdict": "enforced",
+  "where": "nodes.NhiPriceListing.label",
+  "note": "The identifier label; Neo4j enforces the constraints declared for it."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:NhiPriceListing rdfs:label (en/ja/zh) + skos:altLabel",
+  "verdict": "descriptive",
+  "where": "nodes.NhiPriceListing.aliases",
+  "note": "3 labels become plain-string aliases: the language tag is lost."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:NhiPriceListing skos:definition",
+  "verdict": "descriptive",
+  "where": "nodes.NhiPriceListing.description",
+  "note": ""
+ },
+ {
+  "source": "OWL",
   "item": "dm:beneficiaryCountSuppressed rdfs:domain dm:Prescription",
   "verdict": "descriptive",
   "where": "nodes.Prescription.properties.beneficiaryCountSuppressed",
@@ -477,6 +498,27 @@
  },
  {
   "source": "OWL",
+  "item": "dm:fiscalYear rdfs:domain dm:NhiPriceListing",
+  "verdict": "descriptive",
+  "where": "nodes.NhiPriceListing.properties.fiscalYear",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:fiscalYear rdfs:range xsd:gYear",
+  "verdict": "lossy",
+  "where": "nodes.NhiPriceListing.properties.fiscalYear.type",
+  "note": "xsd:gYear stored as an INTEGER year."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:fiscalYear a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.NhiPriceListing.properties.fiscalYear",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
   "item": "dm:isCombinationProduct rdfs:domain dm:MedicinalProduct",
   "verdict": "descriptive",
   "where": "nodes.MedicinalProduct.properties.isCombinationProduct",
@@ -536,6 +578,27 @@
   "item": "dm:isOriginator a owl:FunctionalProperty",
   "verdict": "mechanism",
   "where": "nodes.MedicinalProduct.properties.isOriginator",
+  "note": "A node property holds one value unless typed as a LIST."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:listedPrice rdfs:domain dm:NhiPriceListing",
+  "verdict": "descriptive",
+  "where": "nodes.NhiPriceListing.properties.listedPrice",
+  "note": "A property of the node, placed by rdfs:domain."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:listedPrice rdfs:range xsd:decimal",
+  "verdict": "lossy",
+  "where": "nodes.NhiPriceListing.properties.listedPrice.type",
+  "note": "xsd:decimal stored as FLOAT (binary, not exact decimal)."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:listedPrice a owl:FunctionalProperty",
+  "verdict": "mechanism",
+  "where": "nodes.NhiPriceListing.properties.listedPrice",
   "note": "A node property holds one value unless typed as a LIST."
  },
  {
@@ -904,6 +967,20 @@
  },
  {
   "source": "OWL",
+  "item": "dm:hasNhiPriceListing a owl:ObjectProperty",
+  "verdict": "enforced",
+  "where": "relationships.has-nhi-price-listing.type",
+  "note": "The relationship type."
+ },
+ {
+  "source": "OWL",
+  "item": "dm:hasNhiPriceListing domain/range",
+  "verdict": "descriptive",
+  "where": "relationships.has-nhi-price-listing.from/to",
+  "note": "The two ends (rdfs:domain/rdfs:range); not enforced."
+ },
+ {
+  "source": "OWL",
   "item": "dm:hasPrimarySpecialty a owl:ObjectProperty",
   "verdict": "enforced",
   "where": "relationships.has-primary-specialty.type",
@@ -1177,7 +1254,7 @@
  },
  {
   "source": "OWL",
-  "item": "owl:AllDisjointClasses (13 classes)",
+  "item": "owl:AllDisjointClasses (14 classes)",
   "verdict": "carried",
   "where": "extensions.custom.glp.disjointLabels",
   "note": "A node can carry any two identifier labels; nothing rejects it."
@@ -1462,7 +1539,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:JapaneseProductShape sh:sparql: JP8: The first three digits of the YJ code must be the product's therapeutic category.",
+  "item": "dms:JapaneseProductShape sh:sparql: JP11: A product with FY2024 quantities needs its FY2024 NHI price (dm:nhiPrice).",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -1470,11 +1547,35 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:JapaneseProductShape sh:sparql: JP9: Product flagged both generic (NDB) and originator (price list).",
+  "item": "dms:JapaneseProductShape sh:sparql: JP12: dm:nhiPrice must equal the product's FY2024 price listing.",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
   "unit": "dms:JapaneseProductShape sparql 1"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape sh:sparql: JP13: A product has at most one price listing per fiscal year.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:JapaneseProductShape sparql 2"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape sh:sparql: JP8: The first three digits of the YJ code must be the product's therapeutic category.",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:JapaneseProductShape sparql 3"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape sh:sparql: JP9: Product flagged both generic (NDB) and originator (price list).",
+  "verdict": "excluded",
+  "where": "custom data (text only)",
+  "note": "No SPARQL machinery; the query rides as text.",
+  "unit": "dms:JapaneseProductShape sparql 4"
  },
  {
   "source": "SHACL",
@@ -1494,11 +1595,27 @@
  },
  {
   "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:hasNhiPriceListing sh:minCount",
+  "verdict": "carried",
+  "where": "relationships.has-nhi-price-listing",
+  "note": "Conditional target (only nodes that have dm:yjCode): a count on the end would apply to every MedicinalProduct.",
+  "unit": "dms:JapaneseProductShape property 1 (dm:hasNhiPriceListing)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:JapaneseProductShape dm:hasNhiPriceListing sh:class",
+  "verdict": "descriptive",
+  "where": "relationships.has-nhi-price-listing.to.node",
+  "note": "The other end's node; not enforced.",
+  "unit": "dms:JapaneseProductShape property 1 (dm:hasNhiPriceListing)"
+ },
+ {
+  "source": "SHACL",
   "item": "dms:JapaneseProductShape dm:inJapaneseDrugClass sh:minCount",
   "verdict": "carried",
   "where": "relationships.in-japanese-drug-class",
   "note": "Conditional target (only nodes that have dm:yjCode): a count on the end would apply to every MedicinalProduct.",
-  "unit": "dms:JapaneseProductShape property 1 (dm:inJapaneseDrugClass)"
+  "unit": "dms:JapaneseProductShape property 2 (dm:inJapaneseDrugClass)"
  },
  {
   "source": "SHACL",
@@ -1506,7 +1623,7 @@
   "verdict": "carried",
   "where": "relationships.in-japanese-drug-class",
   "note": "Conditional target (only nodes that have dm:yjCode): a count on the end would apply to every MedicinalProduct.",
-  "unit": "dms:JapaneseProductShape property 1 (dm:inJapaneseDrugClass)"
+  "unit": "dms:JapaneseProductShape property 2 (dm:inJapaneseDrugClass)"
  },
  {
   "source": "SHACL",
@@ -1514,7 +1631,7 @@
   "verdict": "descriptive",
   "where": "relationships.in-japanese-drug-class.to.node",
   "note": "The other end's node; not enforced.",
-  "unit": "dms:JapaneseProductShape property 1 (dm:inJapaneseDrugClass)"
+  "unit": "dms:JapaneseProductShape property 2 (dm:inJapaneseDrugClass)"
  },
  {
   "source": "SHACL",
@@ -1522,7 +1639,7 @@
   "verdict": "carried",
   "where": "nodes.MedicinalProduct.properties.isGeneric",
   "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
-  "unit": "dms:JapaneseProductShape property 2 (dm:isGeneric)"
+  "unit": "dms:JapaneseProductShape property 3 (dm:isGeneric)"
  },
  {
   "source": "SHACL",
@@ -1530,7 +1647,7 @@
   "verdict": "mechanism",
   "where": "nodes.MedicinalProduct.properties.isGeneric",
   "note": "A property holds one value unless typed as a LIST.",
-  "unit": "dms:JapaneseProductShape property 2 (dm:isGeneric)"
+  "unit": "dms:JapaneseProductShape property 3 (dm:isGeneric)"
  },
  {
   "source": "SHACL",
@@ -1538,15 +1655,7 @@
   "verdict": "enforced",
   "where": "nodes.MedicinalProduct.constraints.medicinalproduct-isgeneric-type",
   "note": "PROPERTY_TYPE BOOLEAN.",
-  "unit": "dms:JapaneseProductShape property 2 (dm:isGeneric)"
- },
- {
-  "source": "SHACL",
-  "item": "dms:JapaneseProductShape dm:nhiPrice sh:minCount",
-  "verdict": "carried",
-  "where": "nodes.MedicinalProduct.properties.nhiPrice",
-  "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
-  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+  "unit": "dms:JapaneseProductShape property 3 (dm:isGeneric)"
  },
  {
   "source": "SHACL",
@@ -1554,7 +1663,7 @@
   "verdict": "mechanism",
   "where": "nodes.MedicinalProduct.properties.nhiPrice",
   "note": "A property holds one value unless typed as a LIST.",
-  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+  "unit": "dms:JapaneseProductShape property 4 (dm:nhiPrice)"
  },
  {
   "source": "SHACL",
@@ -1562,7 +1671,7 @@
   "verdict": "enforced",
   "where": "nodes.MedicinalProduct.constraints.medicinalproduct-nhiprice-type",
   "note": "PROPERTY_TYPE FLOAT.",
-  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+  "unit": "dms:JapaneseProductShape property 4 (dm:nhiPrice)"
  },
  {
   "source": "SHACL",
@@ -1570,7 +1679,7 @@
   "verdict": "carried",
   "where": "nodes.MedicinalProduct.properties.nhiPrice",
   "note": "No native field (value ranges and property comparisons ride in custom data).",
-  "unit": "dms:JapaneseProductShape property 3 (dm:nhiPrice)"
+  "unit": "dms:JapaneseProductShape property 4 (dm:nhiPrice)"
  },
  {
   "source": "SHACL",
@@ -1578,7 +1687,7 @@
   "verdict": "carried",
   "where": "nodes.MedicinalProduct.properties.receiptCode",
   "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
-  "unit": "dms:JapaneseProductShape property 4 (dm:receiptCode)"
+  "unit": "dms:JapaneseProductShape property 5 (dm:receiptCode)"
  },
  {
   "source": "SHACL",
@@ -1586,7 +1695,7 @@
   "verdict": "mechanism",
   "where": "nodes.MedicinalProduct.properties.receiptCode",
   "note": "A property holds one value unless typed as a LIST.",
-  "unit": "dms:JapaneseProductShape property 4 (dm:receiptCode)"
+  "unit": "dms:JapaneseProductShape property 5 (dm:receiptCode)"
  },
  {
   "source": "SHACL",
@@ -1594,7 +1703,7 @@
   "verdict": "descriptive",
   "where": "nodes.MedicinalProduct.properties.receiptCode.pattern",
   "note": "Recorded, not enforced.",
-  "unit": "dms:JapaneseProductShape property 4 (dm:receiptCode)"
+  "unit": "dms:JapaneseProductShape property 5 (dm:receiptCode)"
  },
  {
   "source": "SHACL",
@@ -1602,7 +1711,7 @@
   "verdict": "carried",
   "where": "nodes.MedicinalProduct.properties.routeOfAdministration",
   "note": "Conditional target (only nodes that have dm:yjCode): EXISTS would apply to every MedicinalProduct.",
-  "unit": "dms:JapaneseProductShape property 5 (dm:routeOfAdministration)"
+  "unit": "dms:JapaneseProductShape property 6 (dm:routeOfAdministration)"
  },
  {
   "source": "SHACL",
@@ -1610,7 +1719,7 @@
   "verdict": "mechanism",
   "where": "nodes.MedicinalProduct.properties.routeOfAdministration",
   "note": "A property holds one value unless typed as a LIST.",
-  "unit": "dms:JapaneseProductShape property 5 (dm:routeOfAdministration)"
+  "unit": "dms:JapaneseProductShape property 6 (dm:routeOfAdministration)"
  },
  {
   "source": "SHACL",
@@ -1618,7 +1727,7 @@
   "verdict": "mechanism",
   "where": "nodes.MedicinalProduct.properties.yjCode",
   "note": "A property holds one value unless typed as a LIST.",
-  "unit": "dms:JapaneseProductShape property 6 (dm:yjCode)"
+  "unit": "dms:JapaneseProductShape property 7 (dm:yjCode)"
  },
  {
   "source": "SHACL",
@@ -1626,7 +1735,7 @@
   "verdict": "descriptive",
   "where": "nodes.MedicinalProduct.properties.yjCode.pattern",
   "note": "Recorded, not enforced.",
-  "unit": "dms:JapaneseProductShape property 6 (dm:yjCode)"
+  "unit": "dms:JapaneseProductShape property 7 (dm:yjCode)"
  },
  {
   "source": "SHACL",
@@ -1667,6 +1776,62 @@
   "where": "nodes.Substance.properties.prefLabel_zh.must_exist",
   "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
   "unit": "dms:MultilingualShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:fiscalYear sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.NhiPriceListing.properties.fiscalYear.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:NhiPriceListingShape property 0 (dm:fiscalYear)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:fiscalYear sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.NhiPriceListing.properties.fiscalYear",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:NhiPriceListingShape property 0 (dm:fiscalYear)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:fiscalYear sh:datatype",
+  "verdict": "lossy",
+  "where": "nodes.NhiPriceListing.constraints.nhipricelisting-fiscalyear-type",
+  "note": "xsd:gYear stored as an INTEGER year; PROPERTY_TYPE checks INTEGER, not a calendar year.",
+  "unit": "dms:NhiPriceListingShape property 0 (dm:fiscalYear)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:listedPrice sh:minCount",
+  "verdict": "enforced",
+  "where": "nodes.NhiPriceListing.properties.listedPrice.must_exist",
+  "note": "EXISTS constraint.",
+  "unit": "dms:NhiPriceListingShape property 1 (dm:listedPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:listedPrice sh:maxCount",
+  "verdict": "mechanism",
+  "where": "nodes.NhiPriceListing.properties.listedPrice",
+  "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:NhiPriceListingShape property 1 (dm:listedPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:listedPrice sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.NhiPriceListing.constraints.nhipricelisting-listedprice-type",
+  "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:NhiPriceListingShape property 1 (dm:listedPrice)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:NhiPriceListingShape dm:listedPrice sh:minExclusive",
+  "verdict": "carried",
+  "where": "nodes.NhiPriceListing.properties.listedPrice",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:NhiPriceListingShape property 1 (dm:listedPrice)"
  },
  {
   "source": "SHACL",
@@ -2242,7 +2407,7 @@
   "verdict": "descriptive",
   "where": "nodes.MedicinalProduct.properties.routeOfAdministration.one_of",
   "note": "IRIs of the slice keys become strings; recorded, not enforced.",
-  "unit": "dms:JapaneseProductShape property 5 (dm:routeOfAdministration)"
+  "unit": "dms:JapaneseProductShape property 6 (dm:routeOfAdministration)"
  },
  {
   "source": "SHACL",

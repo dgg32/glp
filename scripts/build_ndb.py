@@ -4,12 +4,16 @@
   vocab/ndb-dimensions.ttl  sex-age bands (sex + 5-year band, broader: sex) and care settings (院外/院内/入院)
   vocab/jp-drug-class.ttl   the Japanese therapeutic categories (薬効分類) of the products, with SKOS mapping
                             links to the ATC-based therapeutic class scheme, computed from the products
-  data/rdf/ndb-products.ttl 510 strength-level products (receipt code, YJ code, NHI price, generic and
-                            originator flags, substances, indications) and their marketing authorization holders
+  data/rdf/ndb-products.ttl 519 strength-level products (receipt code, YJ code, generic and originator flags,
+                            substances, indications) and their marketing authorization holders: the 510 of the
+                            11th release (FY2024) and the 9 that first appear in the 12th (FY2025), with the
+                            12th's attributes. Prices per fiscal year as dm:NhiPriceListing nodes (FY2024 from the
+                            11th release, FY2025 from the 12th); dm:nhiPrice is the FY2024 price, the year of the
+                            quantities, so the 9 new products have none
   data/rdf/ndb-2024.ttl     the dispensed quantities as an RDF Data Cube: one dm:QuantitySlice per product x
                             care setting x dimension, one observation per cell (quantity, or masked)
 
-Inputs: data/clean/ndb_*.csv (clean_ndb.py), scripts/substances.csv and therapeutic_classes.csv (resolve_*.py),
+Inputs: data/clean/ndb_*.csv and ndb12_products.csv (clean_ndb.py), scripts/substances.csv and therapeutic_classes.csv (resolve_*.py),
 curated vocab/src/ndb_ingredients.csv, ndb_product_indications.csv and jp_manufacturers.csv.
 
 Crosswalk rule (jp-drug-class.ttl). For an ATC-based class C and a Japanese category J, over the products
@@ -56,6 +60,7 @@ SDMXA = Namespace("http://purl.org/linked-data/sdmx/2009/attribute#")
 SDMXC = Namespace("http://purl.org/linked-data/sdmx/2009/code#")
 WD = Namespace("http://www.wikidata.org/entity/")
 RELEASE = "11"  # NDB Open Data release (FY2024 claims)
+FY_QUANTITIES = 2024  # the fiscal year of the graph's quantities (ndb-2024.ttl)
 DATASET = D[f"ndb/{RELEASE}"]
 NDB_PAGE = "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00017.html"
 WIKIDATA = "https://query.wikidata.org/sparql"
@@ -275,7 +280,8 @@ def build_jp_classes(products, substances_of, class_of, report):
 
 # ---------------------------------------------------------------- data
 
-def build_products(products, substances_of, indications_of, report):
+def build_products(products, substances_of, indications_of, prices, report):
+    """prices: receipt code -> {fiscal year: price as printed in that year's release}."""
     g = new_graph()
     makers = {m["manufacturer_ja"]: m for m in read(SRC / "jp_manufacturers.csv")}
     used = set()
@@ -288,7 +294,14 @@ def build_products(products, substances_of, indications_of, report):
             g.add((node, SKOS.hiddenLabel, Literal(nfkc, lang="ja")))
         g.add((node, DM.receiptCode, Literal(p["receipt_code"])))
         g.add((node, DM.yjCode, Literal(p["yj_code"])))
-        g.add((node, DM.nhiPrice, Literal(Decimal(p["nhi_price"]), datatype=XSD.decimal)))
+        for fy, price in sorted(prices[p["receipt_code"]].items()):
+            listing = D[f"product/jp/{p['receipt_code']}/price/{fy}"]
+            g.add((node, DM.hasNhiPriceListing, listing))
+            g.add((listing, RDF.type, DM.NhiPriceListing))
+            g.add((listing, DM.fiscalYear, Literal(str(fy), datatype=XSD.gYear)))
+            g.add((listing, DM.listedPrice, Literal(Decimal(price), datatype=XSD.decimal)))
+            if fy == FY_QUANTITIES:  # the year of ndb-2024.ttl: the shortcut every yen query multiplies by
+                g.add((node, DM.nhiPrice, Literal(Decimal(price), datatype=XSD.decimal)))
         g.add((node, DM.dispensingUnit, Literal(p["unit_ja"])))
         g.add((node, DM.isGeneric, Literal(p["ndb_generic"] == "1")))
         g.add((node, DM.isOriginator, Literal(p["originator"] == "true")))
@@ -314,6 +327,8 @@ def build_products(products, substances_of, indications_of, report):
         if m["group_organization"]:
             g.add((org, DM.partOfCorporateGroup, D["organization/" + m["group_organization"]]))
     report["jp_products"] = len(products)
+    report["jp_products_first_in_fy2025"] = sum(FY_QUANTITIES not in prices[p["receipt_code"]] for p in products)
+    report["jp_price_listings"] = sum(len(v) for v in prices.values())
     report["jp_organizations"] = len(used)
     report["jp_products_without_manufacturer"] = sum(not p["manufacturer_ja"] for p in products)
     return g
@@ -368,6 +383,14 @@ def build_quantities(report):
 def build(report):
     """{graph name: (path relative to ROOT, Graph)} in loading order."""
     products = read(CLEAN / "ndb_products.csv")
+    prices = {p["receipt_code"]: {FY_QUANTITIES: p["nhi_price"]} for p in products}
+    later = CLEAN / "ndb12_products.csv"  # 12th release (FY2025); its quantities stay out of the graph (DuckDB)
+    if later.exists():
+        known = set(prices)
+        for p in read(later):
+            prices.setdefault(p["receipt_code"], {})[FY_QUANTITIES + 1] = p["nhi_price"]
+            if p["receipt_code"] not in known:
+                products.append(p)  # first listed in FY2025: the 12th release's attributes
     ingredients = {r["yj7"]: r for r in read(SRC / "ndb_ingredients.csv")}
     overrides = read(SRC / "ndb_product_indications.csv")
     class_of = {s["substance"]: s["therapeutic_class"] for s in read(ROOT / "scripts" / "substances.csv")}
@@ -386,6 +409,7 @@ def build(report):
         "vocab/ndb-dimensions": ("vocab/ndb-dimensions.ttl", build_dimensions(report)),
         "vocab/jp-drug-class": ("vocab/jp-drug-class.ttl",
                                 build_jp_classes(products, substances_of, class_of, report)),
-        "ndb-products": ("data/rdf/ndb-products.ttl", build_products(products, substances_of, indications_of, report)),
+        "ndb-products": ("data/rdf/ndb-products.ttl",
+                         build_products(products, substances_of, indications_of, prices, report)),
         "ndb-2024": ("data/rdf/ndb-2024.ttl", build_quantities(report)),
     }

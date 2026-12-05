@@ -88,8 +88,8 @@ Type 2 diabetes drug market data in {ENGINE}, as two semantic views generated fr
 one substance and drug class vocabulary (ATC-based tree; names in English, Japanese and Chinese):
 - {VIEWS['us']}: Medicare Part D prescribing in Connecticut, data year 2024: 3,896 prescribers (pseudonymized),
   22,034 prescriber x product claim aggregates, 51 brand-level products, NUCC specialties, manufacturers.
-- {VIEWS['jp']}: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 510 strength-level products with
-  NHI prices, dispensed quantities and values in yen by prefecture, month or sex-age band, in three care settings.
+- {VIEWS['jp']}: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 519 strength-level products (9 first listed in
+  FY2025, so without FY2024 quantities) with NHI prices, dispensed quantities and values in yen by prefecture, month or sex-age band, in three care settings.
   No prescribers or specialties exist for Japan.
 """ + (f"""\
 - {VIEWS.get('jp-trend')}: the same Japan data by month of care from April 2024 on (FY2024 from the 11th
