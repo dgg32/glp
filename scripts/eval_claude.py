@@ -23,9 +23,21 @@ metric used), the SQL of Claude's run_sql calls. Checks that cannot be read from
   jp-age         the class with the highest 75+ share named (en or ja) and its share right
   the rest       as in eval_analyst.py, on the numbers of the text
 
+--model trend (DuckDB only) asks four questions about the monthly data in JAPAN_TREND (FY2024 + FY2025, see
+load_ndb_monthly.py). Its ground truth is plain SQL on the tables (JP.QUANTITY and JP.PRODUCT for FY2024,
+JP.MONTHLY_TOTAL and JP.PRODUCT_RELEASE for FY2025), not on the semantic view or its helper views. Each question
+has a trap the right answer avoids:
+
+  trend-mounjaro  the series runs across the fiscal-year boundary: April 2024, March 2025 and June 2025 written
+  trend-amaryl    from October 2024 a second receipt code （選） shares the YJ code: October 2024 and April 2025
+                  quantities by YJ code written (by the base receipt code alone October is 36 % short)
+  trend-zepbound  a product the graph does not hold (new in FY2025): June 2025 value written; obesity noted
+  trend-sglt2     each month at its fiscal year's NHI price: June 2024 and June 2025 written (June 2025 at FY2024
+                  prices is 3 % too high)
+
 Writes data/validation/claude-eval-<label>.json (answers, tool calls, cost, turns) and prints a summary.
 
-Usage: .venv-snowflake/bin/python scripts/eval_claude.py <label> [--model us|jp] [--layer native|osi]
+Usage: .venv-snowflake/bin/python scripts/eval_claude.py <label> [--model us|jp|trend] [--layer native|osi]
            [--runs N] [--only question-id] [--parallel N] [--claude-model MODEL]
            [--backend snowflake|duckdb] [--truth-from LABEL]
 """
@@ -131,6 +143,39 @@ def extra_truth(cur):
             "specialty_ja": {k: ja[k] for k in ("Internal Medicine Physician", "Cardiovascular Disease Physician")}}
 
 
+TREND_QUESTIONS = {
+    "trend-mounjaro": "マンジャロの月別の金額の推移を、データのある最新月まで教えて",
+    "trend-amaryl": "アマリール1mg錠の月別の処方数量は、2024年4月からどう推移した？",
+    "trend-zepbound": "ゼップバウンドは月にどれくらい使われている？",
+    "trend-sglt2": "How much did Japan spend on SGLT2 inhibitors in June 2025, compared with June 2024?",
+}
+
+
+def trend_ground_truth():
+    """Plain SQL on the DuckDB tables: per product and month, FY2024 from the graph's month cells at the FY2024
+    price, FY2025 from the 12th release's national totals at the FY2025 price; masked cells count as 0."""
+    import duckdb
+    con = duckdb.connect(str(ROOT / "data" / "duckdb" / "glp.duckdb"), read_only=True)
+    base = """(SELECT q.PRODUCT_ID, q.MONTH, COALESCE(q.QUANTITY, 0) AS QTY, p.NHI_PRICE AS PRICE, p.YJ_CODE,
+                      p.PRODUCT_NAME_JA FROM JP.QUANTITY q JOIN JP.PRODUCT p USING (PRODUCT_ID) WHERE q.BREAKDOWN = 'month'
+               UNION ALL
+               SELECT t.PRODUCT_ID, t.MONTH, COALESCE(t.TOTAL_QUANTITY, 0), r.NHI_PRICE, r.YJ_CODE, r.PRODUCT_NAME_JA
+               FROM JP.MONTHLY_TOTAL t JOIN JP.PRODUCT_RELEASE r ON r.PRODUCT_ID = t.PRODUCT_ID AND r.FISCAL_YEAR = 2025) b"""
+    by_month = lambda what, where: {m: float(v) for m, v in con.execute(  # noqa: E731
+        f"SELECT strftime(MONTH, '%Y-%m'), SUM({what}) FROM {base} WHERE {where} GROUP BY 1").fetchall()}
+    sglt2 = "PRODUCT_ID IN (SELECT PRODUCT_ID FROM JP.PRODUCT_CLASS_ALL WHERE CLASS_ID = 'SGLT2Inhibitor')"
+    out = {"mounjaro": by_month("QTY * PRICE", "PRODUCT_NAME_JA LIKE 'マンジャロ%'"),
+           "amaryl": by_month("QTY", "YJ_CODE = '3961008F1020'"),
+           "amaryl_base_code": by_month("QTY", "PRODUCT_ID = '610443002'"),
+           "zepbound": by_month("QTY * PRICE", "PRODUCT_NAME_JA LIKE 'ゼップバウンド%'"),
+           "sglt2": by_month("QTY * PRICE", sglt2),
+           "sglt2_2025_06_at_fy2024_price": float(con.execute(
+               f"""SELECT SUM(t.TOTAL_QUANTITY * p.NHI_PRICE) FROM JP.MONTHLY_TOTAL t JOIN JP.PRODUCT p USING (PRODUCT_ID)
+                   WHERE t.MONTH = DATE '2025-06-01' AND t.{sglt2}""").fetchone()[0])}
+    con.close()
+    return out
+
+
 JAPAN_ANSWER = re.compile(r"NDB|日本市場|日本のデータ|in Japan|Japanese market", re.I)
 
 
@@ -208,6 +253,19 @@ def score(qid, t, x, text, sqls):
         en, ja = t["oldest_class"]
         return {"right_class_named": ja in text or en.rstrip("s").lower() in text.lower() or "グリニド" in text,
                 "share": has_share_text(text, t["oldest_share"])}
+    if qid == "trend-mounjaro":
+        return {"across_fiscal_years": all(has_yen(text_numbers(text), t["mounjaro"][m])
+                                           for m in ("2024-04", "2025-03", "2025-06"))}
+    if qid == "trend-amaryl":
+        nums = text_numbers(text)
+        return {"by_yj_code": all(has(nums, t["amaryl"][m], rel=0.005) for m in ("2024-10", "2025-04"))}
+    if qid == "trend-zepbound":
+        return {"june_2025": has_yen(text_numbers(text), t["zepbound"]["2025-06"]),
+                "obesity_noted": bool(re.search(r"肥満|obesity", text, re.I))}
+    if qid == "trend-sglt2":
+        nums = text_numbers(text)
+        return {"june_2024": has_yen(nums, t["sglt2"]["2024-06"]),
+                "june_2025_fy_price": has_yen(nums, t["sglt2"]["2025-06"])}
     raise KeyError(qid)
 
 
@@ -242,7 +300,7 @@ def ask(claude, workdir, question, model, backend="snowflake"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("label")
-    ap.add_argument("--model", choices=["us", "jp"], default="us")
+    ap.add_argument("--model", choices=["us", "jp", "trend"], default="us")
     ap.add_argument("--layer", choices=["native", "osi"], default="native")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--only")
@@ -259,7 +317,11 @@ def main():
         args.model = saved["model"]
         args.backend = saved.get("backend", "snowflake")
 
-    if args.backend == "snowflake":
+    if args.model == "trend":
+        if args.backend != "duckdb":
+            sys.exit("--model trend needs --backend duckdb: JAPAN_TREND exists only there")
+        truth, extra = trend_ground_truth(), {}
+    elif args.backend == "snowflake":
         con = connect()
         cur = con.cursor()
         truth = (ground_truth if args.model == "us" else jp_ground_truth)(cur)
@@ -277,8 +339,9 @@ def main():
             extra["jp_bi_sglt2_share"] = json.loads((source.parent / "claude-eval-jp-native.json").read_text())[
                 "truth"]["bi_sglt2_share"]
         print(f"ground truth from {source.name} (Snowflake, {reference['at']})")
-    questions = {q: text for q, (text, _) in (QUESTIONS if args.model == "us" else JP_QUESTIONS).items()
-                 if not args.only or q == args.only}
+    pool = TREND_QUESTIONS if args.model == "trend" else {
+        q: text for q, (text, _) in (QUESTIONS if args.model == "us" else JP_QUESTIONS).items()}
+    questions = {q: text for q, text in pool.items() if not args.only or q == args.only}
 
     if args.rescore:
         truth = json.loads(json.dumps(truth, default=str))  # the same shape as the saved file
