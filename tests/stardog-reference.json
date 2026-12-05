@@ -1,0 +1,7951 @@
+{
+ "at": "2026-12-05T01:16:33+00:00",
+ "database": "glp",
+ "ontology_version": [
+  "0.6.0"
+ ],
+ "results": {
+  "cost-per-claim-by-class reasoning=off": {
+   "vars": [
+    "class",
+    "claimsTotal",
+    "costTotal",
+    "costPerClaim",
+    "costPer30DayFill"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "237719"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "318386863"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "1339"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "970"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "194304"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "213102233"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "1097"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "559"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "76159"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "69965079"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "919"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "499"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Insulins and analogues for injection, long-acting"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "82368"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "19953188"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "242"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "127"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "20136"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "235907"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "12"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "346597"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "3123420"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "9"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "74120"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "689841"
+     },
+     "costPerClaim": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "9"
+     },
+     "costPer30DayFill": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "4"
+     }
+    }
+   ]
+  },
+  "jp-age-profile-by-class reasoning=off": {
+   "vars": [
+    "class",
+    "yenMillion",
+    "age75plusPct",
+    "femalePct"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8098.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "48.2"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "11861.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "47.7"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "248701.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "45.8"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5106.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "45.1"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "37.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5847.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.6"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "33.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "310793.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "36.2"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "35.3"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glimins"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8291.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "34.2"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "36.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "58992.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "32.7"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "38.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Insulins and analogues"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "56442.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "31.4"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "135989.0"
+     },
+     "age75plusPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "20.2"
+     },
+     "femalePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.3"
+     }
+    }
+   ]
+  },
+  "jp-boehringer-share-by-class reasoning=off": {
+   "vars": [
+    "class",
+    "company",
+    "yenMillion",
+    "sharePct"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "C.H. Boehringer Sohn AG & Co. KG"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "67273.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "27.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "MERCK & CO., INC."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "55281.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "22.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tanabe Pharma Corporation"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40144.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "16.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Novartis Pharma K.K."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "29987.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "12.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Teijin Pharma Limited"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "24615.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "9.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ono Pharmaceutical Co., Ltd."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "21450.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sanwa Kagaku Kenkyusho Co., Ltd."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4460.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1.8"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kyowa Kirin Co., Ltd."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3468.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kissei Pharmaceutical Co., Ltd."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1179.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "C.H. Boehringer Sohn AG & Co. KG"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "116449.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "37.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "ASTRAZENECA PLC"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "100029.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "32.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tanabe Pharma Corporation"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "32763.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "10.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Astellas Pharma Inc."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "19641.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6.3"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kowa Company, Ltd."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "14597.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Taisho Pharmaceutical Co., Ltd."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "14153.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "MERCK & CO., INC."
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "13183.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.2"
+     }
+    }
+   ]
+  },
+  "jp-class-share-yen reasoning=off": {
+   "vars": [
+    "class",
+    "yenMillion",
+    "sharePct"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "245183.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "33.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "149180.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "20.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "128923.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "17.4"
+     }
+    },
+    {
+     "class": {
+      "type": "literal",
+      "value": "(combination products)"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "116401.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "15.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Insulins and analogues"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43710.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "27662.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8598.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glimins"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8291.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5040.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4830.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2420.0"
+     },
+     "sharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.3"
+     }
+    }
+   ]
+  },
+  "jp-generic-share-by-month reasoning=off": {
+   "vars": [
+    "class",
+    "month",
+    "genericPct"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.3"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.8"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.8"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "10.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "11.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "12.8"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "75.3"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "75.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "75.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "76.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "77.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "77.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "81.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "83.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "84.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "85.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "86.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "87.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "86.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "86.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "86.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "87.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "87.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "87.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.8"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.6"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.3"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "90.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "91.8"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "92.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "94.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "95.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "95.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "genericPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "95.1"
+     }
+    }
+   ]
+  },
+  "jp-glp1-by-japanese-category-reasoning reasoning=off": {
+   "vars": [
+    "country",
+    "category",
+    "products",
+    "example"
+   ],
+   "bindings": []
+  },
+  "jp-glp1-by-japanese-category-reasoning reasoning=on": {
+   "vars": [
+    "country",
+    "category",
+    "products",
+    "example"
+   ],
+   "bindings": [
+    {
+     "country": {
+      "type": "literal",
+      "value": "Japan"
+     },
+     "category": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "その他のホルモン剤（抗ホルモン剤を含む。）"
+     },
+     "products": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "23"
+     },
+     "example": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "ウゴービ皮下注０．２５ｍｇ　ＳＤ　０．５ｍＬ"
+     }
+    },
+    {
+     "country": {
+      "type": "literal",
+      "value": "Japan"
+     },
+     "category": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "糖尿病用剤"
+     },
+     "products": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "example": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "ソリクア配合注ソロスター"
+     }
+    },
+    {
+     "country": {
+      "type": "literal",
+      "value": "US (Connecticut)"
+     },
+     "category": {
+      "type": "literal",
+      "value": "-"
+     },
+     "products": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "example": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Bydureon Bcise"
+     }
+    }
+   ]
+  },
+  "jp-glp1-monthly-uptake reasoning=off": {
+   "vars": [
+    "month",
+    "substance",
+    "yenMillion"
+   ],
+   "bindings": [
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6313.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1284.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1103.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "859.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-04"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5996.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1253.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1125.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "776.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-05"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5918.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1439.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1211.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "742.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-06"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6334.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1935.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1307.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "742.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-07"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6107.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2261.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1272.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "693.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-08"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5823.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2439.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1197.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "632.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-09"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6348.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2996.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1303.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "653.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-10"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6099.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3192.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1210.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "591.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-11"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6652.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3768.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1321.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "624.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2024-12"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6036.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3746.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1194.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "553.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-01"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5756.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3791.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1121.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "498.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-02"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "lixisenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "semaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6340.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "tirzepatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4468.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "dulaglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1203.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "liraglutide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "512.0"
+     }
+    },
+    {
+     "month": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#gYearMonth",
+      "type": "literal",
+      "value": "2025-03"
+     },
+     "substance": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "exenatide"
+     },
+     "yenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    }
+   ]
+  },
+  "jp-sglt2-share-by-prefecture reasoning=off": {
+   "vars": [
+    "prefecture",
+    "en",
+    "sglt2YenMillion",
+    "allYenMillion",
+    "sglt2SharePct"
+   ],
+   "bindings": [
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "奈良県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Nara"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3729.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8273.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "45.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "沖縄県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Okinawa"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3059.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6889.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "44.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "山口県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Yamaguchi"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3511.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7954.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "44.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "大分県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ōita"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3410.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7726.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "44.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "福島県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Fukushima"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5517.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "12541.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "44.0"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "鹿児島県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kagoshima"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4434.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "10109.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.9"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "香川県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kagawa"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2917.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6690.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "宮崎県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Miyazaki"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2926.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6715.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "群馬県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gunma"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5238.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "12057.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "静岡県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Shizuoka"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "9212.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "21212.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "栃木県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tochigi"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5623.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "13049.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "三重県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Mie"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4581.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "10629.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "広島県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hiroshima"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7122.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "16541.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "青森県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Aomori"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3970.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "9226.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43.0"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "島根県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Shimane"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1600.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3733.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.9"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "埼玉県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Saitama"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "17462.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40744.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.9"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "鳥取県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tottori"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1239.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2912.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "宮城県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Miyagi"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6423.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "15090.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "茨城県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ibaraki"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7727.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "18136.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "北海道"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hokkaido"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "15424.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "36282.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.5"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "石川県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ishikawa"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2816.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6621.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.5"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "長野県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Nagano"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5103.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "12026.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "岡山県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Okayama"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4934.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "11632.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "高知県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kōchi"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1802.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4248.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "愛知県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Aichi"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "18326.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "43408.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.2"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "山梨県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Yamanashi"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2047.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4849.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.2"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "山形県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Yamagata"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2664.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6322.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "東京都"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tokyo"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "30967.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "73497.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "兵庫県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hyōgo"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "13273.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "31558.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "42.1"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "佐賀県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Saga"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2025.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4833.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.9"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "千葉県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Chiba"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "15484.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "37066.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.8"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "福岡県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Fukuoka"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "12434.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "29823.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.7"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "富山県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Toyama"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2533.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6083.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "神奈川県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kanagawa"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "20575.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "49470.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "福井県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Fukui"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1903.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4603.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.4"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "長崎県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Nagasaki"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3148.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7629.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.3"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "新潟県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Niigata"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4830.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "11729.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.2"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "秋田県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Akita"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2669.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "6514.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "41.0"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "熊本県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kumamoto"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4468.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "10922.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.9"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "岩手県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Iwate"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3405.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8383.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "徳島県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tokushima"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1944.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4802.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.5"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "滋賀県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Shiga"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2984.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7372.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.5"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "岐阜県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gifu"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4619.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "11449.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "40.3"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "愛媛県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ehime"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3276.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "8227.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.8"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "和歌山県"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Wakayama"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "2172.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5472.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.7"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "大阪府"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Osaka"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "19975.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "50459.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.6"
+     }
+    },
+    {
+     "prefecture": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "京都府"
+     },
+     "en": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Kyoto"
+     },
+     "sglt2YenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "5295.0"
+     },
+     "allYenMillion": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "13465.0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.3"
+     }
+    }
+   ]
+  },
+  "jp-vs-connecticut-class-mix reasoning=off": {
+   "vars": [
+    "class",
+    "japanPct",
+    "connecticutPct"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "39.3"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "34.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dipeptidyl peptidase 4 (DPP-4) inhibitors"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "23.9"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "11.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "20.7"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "50.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Insulins and analogues"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "7.0"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "3.2"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Biguanides"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "4.4"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alpha glucosidase inhibitors"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1.4"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glimins"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "1.3"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glinides"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.8"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sulfonylureas"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.8"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Thiazolidinediones"
+     },
+     "japanPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.4"
+     },
+     "connecticutPct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#double",
+      "type": "literal",
+      "value": "0.0"
+     }
+    }
+   ]
+  },
+  "lineage-of-a-table reasoning=off": {
+   "vars": [
+    "layer",
+    "entity",
+    "hash",
+    "generatedBy",
+    "time",
+    "release",
+    "derivedFrom"
+   ],
+   "bindings": [
+    {
+     "layer": {
+      "type": "literal",
+      "value": "silver"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "graph cms-partd-2024"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "b0510530854e"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "pipeline build (resolve_*.py, build_skos.py, build_rdf.py)"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-11-05T12:15"
+     },
+     "derivedFrom": {
+      "type": "literal",
+      "value": "data/clean/partd_claims.csv | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "silver"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "data/clean/partd_claims.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "e522aa3d465f"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "scripts/clean_data.py"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-11-05T12:14"
+     },
+     "derivedFrom": {
+      "type": "literal",
+      "value": "scripts/products.csv | scripts/drugs.csv | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "silver"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "scripts/products.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "e0705f20df19"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "scripts/resolve_products.py"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-11-05T12:14"
+     },
+     "derivedFrom": {
+      "type": "literal",
+      "value": "RxNorm and RxClass (NLM RxNav API) | scripts/drugs.csv | scripts/substances.csv | openFDA drug labels | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024 | scripts/indications.csv"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "silver"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "scripts/substances.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "e6321b290e60"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "scripts/resolve_drugs.py"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-25T10:31"
+     },
+     "derivedFrom": {
+      "type": "literal",
+      "value": "RxNorm and RxClass (NLM RxNav API) | MeSH RDF (NLM SPARQL endpoint) | UMLS Metathesaurus (UTS API) | scripts/cms_generic_names.csv | vocab/src/ndb_substances.csv | vocab/src/therapeutic_classes.csv | vocab/src/ndb_ingredients.csv"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "silver"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "scripts/drugs.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "01ae8926b195"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "scripts/resolve_drugs.py"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-25T10:31"
+     },
+     "derivedFrom": {
+      "type": "literal",
+      "value": "RxNorm and RxClass (NLM RxNav API) | scripts/cms_generic_names.csv | vocab/src/therapeutic_classes.csv"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "silver"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "scripts/indications.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "eb6815872bea"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "scripts/resolve_vocab.py"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-25T10:32"
+     },
+     "derivedFrom": {
+      "type": "literal",
+      "value": "vocab/src/indications.csv | MeSH RDF (NLM SPARQL endpoint)"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "bronze"
+     },
+     "entity": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "CMS Medicare Part D Prescribers by Provider and Drug, data year 2024"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "270ef0b9c9b9"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "retrieval"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-14T02:16 - 2026-10-14T02:32"
+     },
+     "release": {
+      "type": "literal",
+      "value": "data year 2024 (dataset d5aa71a8-dcc0-4570-8bcf-bd39deac69fe)"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "bronze"
+     },
+     "entity": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "MeSH RDF (NLM SPARQL endpoint)"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "66a53b2fa70e"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "retrieval"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-14T10:43 - 2026-10-25T10:32"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "bronze"
+     },
+     "entity": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "RxNorm and RxClass (NLM RxNav API)"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "15f89e744fb6"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "retrieval"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-14T10:43 - 2026-10-25T10:30"
+     },
+     "release": {
+      "type": "literal",
+      "value": "05-Oct-2026"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "bronze"
+     },
+     "entity": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "UMLS Metathesaurus (UTS API)"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "f3722478a1c5"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "retrieval"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-15T02:39 - 2026-10-25T10:32"
+     },
+     "release": {
+      "type": "literal",
+      "value": "2026AA"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "bronze"
+     },
+     "entity": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "openFDA drug labels"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "0cad62cbb251"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "retrieval"
+     },
+     "time": {
+      "type": "literal",
+      "value": "2026-10-15T01:38 - 2026-10-15T04:33"
+     },
+     "release": {
+      "type": "literal",
+      "value": "2026-10-14"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "curated"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "scripts/cms_generic_names.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "b0e943dd8d05"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "hand-curated"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "curated"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "vocab/src/indications.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "7d30dc04d015"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "hand-curated"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "curated"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "vocab/src/ndb_ingredients.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "776d75fae4ae"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "hand-curated"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "curated"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "vocab/src/ndb_substances.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "35cbf4367d88"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "hand-curated"
+     }
+    },
+    {
+     "layer": {
+      "type": "literal",
+      "value": "curated"
+     },
+     "entity": {
+      "type": "literal",
+      "value": "vocab/src/therapeutic_classes.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "6e12bbf8eab7"
+     },
+     "generatedBy": {
+      "type": "literal",
+      "value": "hand-curated"
+     }
+    }
+   ]
+  },
+  "market-share-by-manufacturer reasoning=off": {
+   "vars": [
+    "class",
+    "company",
+    "claimsTotal",
+    "costTotal",
+    "claimSharePct"
+   ],
+   "bindings": [
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "NOVO NORDISK A/S"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "142643"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "193131325"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "59.7"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "ELI LILLY AND COMPANY"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "94444"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "124785093"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "39.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "ASTRAZENECA PLC"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "845"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "885495"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "SANOFI"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "821"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "945739"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0.3"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "company": {
+      "type": "literal",
+      "value": "generic (no single manufacturer)"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "80"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "36056"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Glucagon-like peptide-1 (GLP-1) analogues"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "AMYLIN"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "10535"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "C.H. Boehringer Sohn AG & Co. KG"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "135954"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "155210266"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "68.4"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "ASTRAZENECA PLC"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "59896"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "60746697"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "30.1"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "type": "literal",
+      "value": "generic (no single manufacturer)"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1857"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "836449"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0.9"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Johnson & Johnson"
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "966"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "978341"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0.5"
+     }
+    },
+    {
+     "class": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sodium-glucose co-transporter 2 (SGLT2) inhibitors"
+     },
+     "company": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "MERCK & CO., INC."
+     },
+     "claimsTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "costTotal": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "4337"
+     },
+     "claimSharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    }
+   ]
+  },
+  "prescriber-overlap-reasoning reasoning=off": {
+   "vars": [
+    "group",
+    "prescribers"
+   ],
+   "bindings": [
+    {
+     "group": {
+      "type": "literal",
+      "value": "1 all prescribers"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3896"
+     }
+    }
+   ]
+  },
+  "prescriber-overlap-reasoning reasoning=on": {
+   "vars": [
+    "group",
+    "prescribers"
+   ],
+   "bindings": [
+    {
+     "group": {
+      "type": "literal",
+      "value": "1 all prescribers"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3896"
+     }
+    },
+    {
+     "group": {
+      "type": "literal",
+      "value": "2 SGLT2 prescribers"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2701"
+     }
+    },
+    {
+     "group": {
+      "type": "literal",
+      "value": "3 GLP-1 prescribers"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2362"
+     }
+    },
+    {
+     "group": {
+      "type": "literal",
+      "value": "4 both"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1813"
+     }
+    }
+   ]
+  },
+  "provenance-of-a-graph reasoning=off": {
+   "vars": [
+    "input",
+    "release",
+    "retrieved",
+    "hash"
+   ],
+   "bindings": [
+    {
+     "input": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "GLEIF LEI records"
+     },
+     "release": {
+      "type": "literal",
+      "value": "2026-10-14T16:00:00Z"
+     },
+     "retrieved": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2026-10-15T02:14:42Z"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:165a125d3d09b6d058944e2e61a7d9719bf6d6e73ef56e5eca3c95c7accab411"
+     }
+    },
+    {
+     "input": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Wikidata (CC0), labels by identifier"
+     },
+     "retrieved": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2026-10-25T10:40:38Z"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:b5b6595c3d172a9c2da648172ac49a494548e755d7d4bb2d6dbef5c4f88538f8"
+     }
+    },
+    {
+     "input": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "openFDA Drugs@FDA"
+     },
+     "release": {
+      "type": "literal",
+      "value": "2026-10-14"
+     },
+     "retrieved": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2026-10-15T01:43:35Z"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:1aeab6c3f7dddb14bda88adf5699f6917fd875c5e254ee0092a8bbef582e5f74"
+     }
+    },
+    {
+     "input": {
+      "type": "literal",
+      "value": "scripts/labels_ja_zh.csv"
+     },
+     "retrieved": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2026-11-05T12:14:33Z"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:f114859db3275c9e24521d4e506ee4c9718a6545ad72f41b42ff07fcf61397c1"
+     }
+    },
+    {
+     "input": {
+      "type": "literal",
+      "value": "scripts/organizations.csv"
+     },
+     "retrieved": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2026-11-05T12:14:26Z"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:7023e016eb19baaad983152ca881e9e8518d937f247b26494af396f71533601c"
+     }
+    },
+    {
+     "input": {
+      "type": "literal",
+      "value": "vocab/src/organization_labels_ja_zh.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:b4d1503e193d46a7279f4385ec4f27da1f8c65075d6d098f30b88a5aacbbd28d"
+     }
+    },
+    {
+     "input": {
+      "type": "literal",
+      "value": "vocab/src/sponsor_lei.csv"
+     },
+     "hash": {
+      "type": "literal",
+      "value": "sha256:6904aec612e442197a632126a3a555bd7b12cd4abf65ac9bb33f7bb3681df7c0"
+     }
+    }
+   ]
+  },
+  "sglt2-by-japanese-label reasoning=off": {
+   "vars": [
+    "専門分野",
+    "処方件数",
+    "処方医数"
+   ],
+   "bindings": [
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "内科医"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "62651"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "776"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "家庭医"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "24069"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "369"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "内分泌・糖尿病・代謝内科医"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "23186"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "121"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "循環器内科医"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "20536"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "245"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "家庭医療ナースプラクティショナー"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "17740"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "353"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "フィジシャン・アシスタント"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "6715"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "129"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "腎臓内科医"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "6098"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "73"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "内科系フィジシャン・アシスタント"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5833"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "97"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "成人医療ナースプラクティショナー"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5514"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "99"
+     }
+    },
+    {
+     "専門分野": {
+      "xml:lang": "ja",
+      "type": "literal",
+      "value": "ナースプラクティショナー"
+     },
+     "処方件数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5009"
+     },
+     "処方医数": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "73"
+     }
+    }
+   ]
+  },
+  "sglt2-vs-glp1-by-specialty reasoning=off": {
+   "vars": [
+    "specialty",
+    "prescribers",
+    "sglt2Claims",
+    "glp1Claims",
+    "sglt2SharePct"
+   ],
+   "bindings": [
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Internal Medicine Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "910"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "62651"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "76487"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "45"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Endocrinology, Diabetes & Metabolism Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "136"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "23186"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52729"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "30.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Family Medicine Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "444"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "24069"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "31130"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "43.6"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Family Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "453"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "17740"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "29970"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "37.2"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Cardiovascular Disease Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "250"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "20536"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2166"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "90.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Physician Assistant"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "166"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "6715"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "9249"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "42.1"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Medical Physician Assistant"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "118"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5833"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "8992"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "39.3"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Adult Health Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "116"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5514"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5981"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "48"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "97"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5009"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "5267"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "48.7"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Nephrology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "74"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "6098"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "566"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "91.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Primary Care Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "42"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2468"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2974"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "45.4"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Geriatric Medicine (Internal Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "37"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3256"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1399"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "69.9"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Acute Care Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "32"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2413"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1147"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "67.8"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Student in an Organized Health Care Education/Training Program"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "85"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1277"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "973"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "56.8"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Interventional Cardiology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "34"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2114"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "92"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "95.8"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hospitalist Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "43"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1434"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "756"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "65.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Advanced Heart Failure and Transplant Cardiology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1507"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gerontology Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "24"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "837"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "654"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "56.1"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pulmonary Disease Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "10"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "826"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "302"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "73.2"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Adult Medicine Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "11"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "513"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "478"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "51.8"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Specialist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "7"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "475"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "419"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "53.1"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gastroenterology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "9"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "203"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "681"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "23"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Adult Health Clinical Nurse Specialist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "289"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "576"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "33.4"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Infectious Disease Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "15"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "408"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "451"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "47.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Surgical Physician Assistant"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "6"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "77"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "705"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "9.8"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hospice and Palliative Medicine (Family Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "572"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "93"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "86"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Obesity Medicine (Internal Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "25"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "525"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "4.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Obesity Medicine (Family Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "494"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Nuclear Cardiology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "4"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "335"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "88"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "79.2"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Clinical Cardiac Electrophysiology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "8"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "415"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Surgery Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "10"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "23"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "388"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "5.6"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pediatrics Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "9"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "118"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "254"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "31.7"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Adolescent Medicine (Internal Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "155"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "157"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "49.7"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hypertension Specialist Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "249"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "17.3"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Geriatric Medicine (Family Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "7"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "185"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "81"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "69.5"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Psychiatry Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "6"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "77"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "180"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "30"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ambulatory Care Pharmacist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "20"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "188"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "9.6"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "General Practice Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "95"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "110"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "46.3"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sports Medicine (Family Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "112"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "91"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "55.2"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Addiction Medicine (Internal Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "94"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "89"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "51.4"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Obstetrics & Gynecology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "4"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "168"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Critical Care Medicine (Internal Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "107"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "32.7"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Addiction Medicine (Family Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "44"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "98"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "31"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sports Medicine (Internal Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "50"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "67"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "42.7"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Dermatology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "55"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "51.4"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hematology & Oncology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "14"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "91"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "13.3"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sports Medicine (Orthopaedic Surgery) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "24"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "76"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "24"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Women's Health Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "19"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "54"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "26"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Physical Medicine & Rehabilitation Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "19"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "53"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "26.4"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Vascular Surgery Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "53"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "17"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "75.7"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Reproductive Endocrinology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "20"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Family Health Clinical Nurse Specialist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "65"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Registered Nurse"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "64"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pediatric Cardiology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "3"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "61"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rheumatology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "53"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Medical Specialty Clinic/Center"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "16"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "27"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "37.2"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Critical Care Medicine Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "43"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Community Health Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "20"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "15"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "57.1"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Psychiatric/Mental Health Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "16"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "57.1"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pediatric Nurse Practitioner"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "26"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Obesity Medicine (Preventive Medicine) Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "2"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "25"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Research Study Specialist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "17"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Emergency Medicine Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "16"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pharmacist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "14"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gynecology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Orthopaedic Surgery Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Radiation Oncology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Medical-Surgical Clinical Nurse Specialist"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Anesthesiology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "11"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Plastic Surgery Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "11"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "100"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Integrative Medicine Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "11"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    },
+    {
+     "specialty": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Neurology Physician"
+     },
+     "prescribers": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1"
+     },
+     "sglt2Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "0"
+     },
+     "glp1Claims": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "11"
+     },
+     "sglt2SharePct": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "0"
+     }
+    }
+   ]
+  }
+ }
+}
