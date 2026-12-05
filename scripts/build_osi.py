@@ -347,6 +347,107 @@ JP_MAPPING = {
 }
 MAPPINGS = [US_MAPPING, JP_MAPPING]
 
+# JAPAN_TREND: the monthly series from April 2024 on, deployed to DuckDB only (scripts/load_ndb_monthly.py builds
+# the tables it reads; Snowflake has none of them). FY2024 months come from the graph, FY2025 from the 12th release.
+FY2025_NOTE = "FY2025 only (12th release, from April 2025): NDB publishes prefecture and age by month only from then."
+TREND_MAPPING = {
+    "view": "JAPAN_TREND", "file": "japan-trend", "prefix": "JPT_", "subject": "Monthly diabetes drug use in Japan",
+    "datasets": [
+        jp_facts("month_value", "SEMANTIC.JPT_MONTH_VALUE_CLASS", ["MONTH"], [
+            F("month", "MONTH", term="month", time=True,
+              note="First day of the month of care, from 2024-04 (FY2024: 11th release; FY2025: 12th release)."),
+            F("fiscal_year", "FISCAL_YEAR", note="Japanese fiscal year (April to March) of the month, e.g. 2025 for "
+              "2025-04 to 2026-03. Prices, generic flags and release definitions are per fiscal year."),
+            F("quantity", "QUANTITY", dim=False, term="quantity"),
+            value_fact("generic_quantity", "Quantity of products flagged generic in that fiscal year (reimbursement "
+                       "definition), else 0.")],
+            "National totals per product, care setting and month of care. Masked months are left out."),
+        jp_facts("prefecture_month_value", "SEMANTIC.JPT_PREFECTURE_MONTH_VALUE_CLASS", ["PREFECTURE_MONTH", "PREFECTURE_CODE"], [
+            F("prefecture_month", "PREFECTURE_MONTH", time=True, note="First day of the month of care. " + FY2025_NOTE),
+            F("prefecture_code", "PREFECTURE_CODE", note="JIS X 0401 code, 01-47."),
+            F("quantity", "QUANTITY", dim=False, term="quantity")],
+            "Values by month and prefecture of the issuing medical institution. " + CELL_NOTE),
+        jp_facts("sex_age_month_value", "SEMANTIC.JPT_SEX_AGE_MONTH_VALUE_CLASS", ["SEX_AGE_MONTH", "SEX_AGE_CODE"], [
+            F("sex_age_month", "SEX_AGE_MONTH", time=True, note="First day of the month of care. " + FY2025_NOTE),
+            F("sex_age_code", "SEX_AGE_CODE", note="F or M with the band's minimum age, e.g. F75."),
+            F("quantity", "QUANTITY", dim=False, term="quantity"),
+            value_fact("value_yen_age75plus", "value_yen of patients aged 75 and over (後期高齢者), else 0."),
+            value_fact("value_yen_female", "value_yen of female patients, else 0.")],
+            "Values by month, sex and five-year age band of the patient. " + CELL_NOTE),
+        dict(name="product", source="SEMANTIC.JPT_PRODUCT_PROFILE", term="MedicinalProduct", key=["PRODUCT_ID"],
+             description_note="NDB Open Data products at strength level, with the attributes of the latest release "
+                              "that lists them.", fields=[
+            F("product_id", "PRODUCT_ID", term="receiptCode",
+              note="Never trend by product: a long-listed original had a second receipt code (（選）) under "
+                   "選定療養 from October 2024, so its base code halves and later jumps back. Trend by yj_code, "
+                   "substance or class."),
+            F("product_name_ja", "PRODUCT_NAME_JA", term="MedicinalProduct", lang="ja",
+              note="As printed in NDB, with full-width characters, e.g. ジャディアンス錠１０ｍｇ."),
+            F("yj_code", "YJ_CODE", term="yjCode",
+              note="The level for a product's trend over time: it groups the receipt codes of one product."),
+            F("active_substances", "ACTIVE_SUBSTANCES", term="Substance", lang="en",
+              note="Active substances in English, joined with ' + ' for combination products."),
+            F("active_substances_ja", "ACTIVE_SUBSTANCES_JA", term="Substance", lang="ja",
+              note="Active substances in Japanese, joined with '・'."),
+            F("dispensing_unit", "DISPENSING_UNIT", term="dispensingUnit"),
+            F("route", "ROUTE", term="routeOfAdministration"),
+            F("is_combination", "IS_COMBINATION", term="isCombinationProduct"),
+            F("is_sglt2_product", "IS_SGLT2_PRODUCT", term="SGLT2Product"),
+            F("is_glp1_product", "IS_GLP1_PRODUCT", term="GLP1Product"),
+            F("marketing_authorization_holder", "MAH_NAME", term="manufacturedBy",
+              note="Japanese marketing authorization holder in English; NULL for unified-name generics."),
+            F("marketing_authorization_holder_ja", "MAH_NAME_JA",
+              note="Japanese marketing authorization holder in Japanese, e.g. 日本ベーリンガーインゲルハイム."),
+            F("company", "COMPANY", term="partOfCorporateGroup", values=jp_company_values("en"),
+              note="The corporate group (GLEIF ultimate parent) where known, else the marketing authorization holder."),
+            F("company_ja", "COMPANY_JA", values=jp_company_values("ja"),
+              note="The company in Japanese: the corporate group where known, else the holder."),
+            F("in_graph", "IN_GRAPH", note="FALSE for products new in FY2025 that the knowledge graph does not hold "
+              "yet; their substances and classes follow the graph's rule (YJ ingredient code -> substances)."),
+        ]),
+        THERAPEUTIC_CLASS,
+        *[d for d in JP_MAPPING["datasets"] if d["name"] in ("jp_drug_class", "prefecture", "care_setting", "sex_age_group")],
+    ],
+    "relationships": [
+        *[(f, to, [c], [c], prop) for f in ("month_value", "prefecture_month_value", "sex_age_month_value")
+          for to, c, prop in (("product", "PRODUCT_ID", "aboutProduct"), ("therapeutic_class", "CLASS_ID", "inTherapeuticClass"),
+                              ("care_setting", "CARE_SETTING_ID", "careSetting"))],
+        ("prefecture_month_value", "prefecture", ["PREFECTURE_CODE"], ["PREFECTURE_CODE"], "prefecture"),
+        ("sex_age_month_value", "sex_age_group", ["SEX_AGE_CODE"], ["SEX_AGE_CODE"], "sexAgeGroup"),
+        ("product", "jp_drug_class", ["JP_CLASS_CODE"], ["JP_CLASS_CODE"], "inJapaneseDrugClass"),
+    ],
+    "caveats": "NDB Open Data by month of care: FY2024 (April 2024 - March 2025) from the 11th release, FY2025 from "
+               "the monthly 12th release (April 2025 on, as MHLW publishes it). Values are quantity times the NHI "
+               "price of the month's fiscal year, in yen, so a step from March to April can be a price revision; "
+               "for volume, compare quantities within one YJ code. The 12th release follows the aggregation rules of "
+               "the release before last, and its months need not add up to an annual figure (late claims). "
+               "Quantities are dispensed tablets, pens or kits, not patients or prescriptions. Cells below 1,000 "
+               "(oral) or 400 (injection) are masked. Substances include all their products: tirzepatide includes "
+               "Zepbound and semaglutide Wegovy, both approved in Japan for obesity only.",
+    "instructions": "Answer in yen (value_yen metrics), never by adding quantities across products. Trend over "
+                    "time by substance, class or product.yj_code, never by product_id or product_name_ja: one product "
+                    "can have two receipt codes. The three fact datasets are breakdowns of the same figures: never "
+                    "combine them; use month_value unless the question is by prefecture or by sex and age, which "
+                    "exist only from April 2025. Every fact row is one product in one therapeutic class, broader "
+                    "classes included: for all diabetes drugs use the *_all metrics; for a class, filter or group by "
+                    "one class. 'By drug class' means therapeutic_class.is_drug_class = TRUE. 'Single-ingredient' "
+                    "means NOT product.is_combination. Say that values use each fiscal year's prices. Names exist in "
+                    "English, Japanese (*_ja) and Chinese (*_zh): answer with the names in the language of the question.",
+}
+# Columns of the DuckDB tables load_ndb_monthly.py creates (not in data/snowflake/tables.json).
+TREND_COLUMNS = {
+    "SEMANTIC.JPT_MONTH_VALUE_CLASS": ["PRODUCT_ID", "CARE_SETTING_ID", "MONTH", "CLASS_ID", "FISCAL_YEAR", "QUANTITY",
+                                       "VALUE_YEN", "GENERIC_QUANTITY"],
+    "SEMANTIC.JPT_PREFECTURE_MONTH_VALUE_CLASS": ["PRODUCT_ID", "CARE_SETTING_ID", "PREFECTURE_MONTH", "PREFECTURE_CODE",
+                                                  "CLASS_ID", "QUANTITY", "VALUE_YEN"],
+    "SEMANTIC.JPT_SEX_AGE_MONTH_VALUE_CLASS": ["PRODUCT_ID", "CARE_SETTING_ID", "SEX_AGE_MONTH", "SEX_AGE_CODE", "CLASS_ID",
+                                               "QUANTITY", "VALUE_YEN", "VALUE_YEN_AGE75PLUS", "VALUE_YEN_FEMALE"],
+    "SEMANTIC.JPT_PRODUCT_PROFILE": ["PRODUCT_ID", "PRODUCT_NAME_JA", "YJ_CODE", "JP_CLASS_CODE", "DISPENSING_UNIT",
+                                     "ROUTE", "IN_GRAPH", "IS_COMBINATION", "ACTIVE_SUBSTANCES", "ACTIVE_SUBSTANCES_JA",
+                                     "MAH_NAME", "MAH_NAME_JA", "COMPANY", "COMPANY_JA", "ORGANIZATION_ID",
+                                     "IS_GLP1_PRODUCT", "IS_SGLT2_PRODUCT"],
+}
+
 
 class Ontology:
     def __init__(self):
@@ -477,7 +578,8 @@ def build_model(onto, defined, mapping):
         model["relationships"].append({"name": f"{frm}_to_{to}", "from": frm, "to": to,
                                        "from_columns": [renamed[frm][c] for c in fc],
                                        "to_columns": [renamed[to][c] for c in tc]})
-    metrics, model["verified_queries"] = (us_metrics if mapping is US_MAPPING else jp_metrics)(onto, sglt2, glp1)
+    metrics, model["verified_queries"] = {"DIABETES_MARKET": us_metrics, "JAPAN_MARKET": jp_metrics,
+                                          "JAPAN_TREND": trend_metrics}[mapping["view"]](onto, sglt2, glp1)
     model["metrics"] = [{"name": n, "expression": e, "description": (onto.definition(t) + " " + d).strip() if t else d,
                          "synonyms": onto.labels(t) if t else []} for n, e, t, d in metrics]
     return model
@@ -665,6 +767,68 @@ def jp_metrics(onto, sglt2, glp1):
     return metrics, verified
 
 
+def trend_metrics(onto, sglt2, glp1):
+    """Metrics and verified queries of JAPAN_TREND, on the same pattern as JAPAN_MARKET: a fact row per product
+    and class with all broader classes, so the top class gives all-drug totals and counts each product once."""
+    top = top_class(onto, sglt2)
+    top_name = pref_label(onto, top, "en").lower()
+
+    def when(ds, cls, col="value_yen"):
+        return f"CASE WHEN {ds}.class_id = '{cls}' THEN {ds}.{col} END"
+
+    metrics = [
+        ("month_value_yen_all", f"SUM({when('month_value', top)})", None,
+         f"Value in yen of all {top_name} by month, each product counted once."),
+        ("month_class_value_yen", "SUM(month_value.value_yen)", None,
+         "Value in yen of a therapeutic class by month (national totals). Filter or group by one class; a "
+         "combination product counts in each of its classes."),
+        ("month_quantity", f"SUM({when('month_value', top, 'quantity')})", None,
+         "Dispensed quantity by month, each product counted once. Add up only within one product.yj_code or one "
+         "dispensing unit: tablets, pens and kits cannot be added."),
+        ("month_generic_quantity_share", "SUM(month_value.generic_quantity) / NULLIF(SUM(month_value.quantity), 0)",
+         None, "Generic share (0 to 1) of the dispensed quantity. Meaningful within one class only; group or filter "
+               "by class and month."),
+        ("product_count", "COUNT(DISTINCT product.product_id)", None,
+         "Number of distinct products (receipt codes, strength level)."),
+        ("prefecture_month_value_yen_all", f"SUM({when('prefecture_month_value', top)})", None,
+         f"Value in yen of all {top_name} by prefecture and month, each product counted once. {FY2025_NOTE}"),
+        ("prefecture_month_class_value_yen", "SUM(prefecture_month_value.value_yen)", None,
+         f"Value in yen of a therapeutic class by prefecture and month. Filter or group by one class. {FY2025_NOTE}"),
+        ("prefecture_month_sglt2_value_share",
+         f"SUM({when('prefecture_month_value', sglt2)}) / NULLIF(SUM({when('prefecture_month_value', top)}), 0)", None,
+         f"Share (0 to 1) of {pref_label(onto, sglt2, 'en')} in the value of all {top_name} (from the definition of "
+         f"dm:SGLT2Product), by prefecture and month. {FY2025_NOTE}"),
+        ("age_month_class_value_yen", "SUM(sex_age_month_value.value_yen)", None,
+         f"Value in yen of a therapeutic class by sex, age band and month. Filter or group by one class. {FY2025_NOTE}"),
+        ("age_month_75plus_value_share",
+         "SUM(sex_age_month_value.value_yen_age75plus) / NULLIF(SUM(sex_age_month_value.value_yen), 0)", None,
+         f"Share (0 to 1) of the value dispensed to patients aged 75 and over (後期高齢者), by month. {FY2025_NOTE}"),
+    ]
+    # No SPARQL twin exists (the monthly data is not in the graph): load_ndb_monthly.py checks each one against
+    # plain SQL over the JP tables instead.
+    verified = [
+        ("jpt_glp1_substance_trend", None, True,
+         "How did the monthly value of each GLP-1 receptor agonist substance develop in Japan since April 2024?",
+         "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS month_value.month, product.active_substances METRICS "
+         f"month_class_value_yen WHERE therapeutic_class.class_id = '{glp1}' AND NOT product.is_combination) "
+         "ORDER BY month, month_class_value_yen DESC"),
+        ("jpt_yj_quantity_by_month", None, False,
+         "アマリール1mg錠（YJコード3961008F1020）の月別の処方数量は？",
+         "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS month_value.month METRICS month_quantity "
+         "WHERE product.yj_code = '3961008F1020') ORDER BY month"),
+        ("jpt_drug_class_value_by_month", None, True,
+         "How did the monthly value of each drug class develop in Japan?",
+         "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS month_value.month, therapeutic_class.class_name METRICS "
+         "month_class_value_yen WHERE therapeutic_class.is_drug_class) ORDER BY month, month_class_value_yen DESC"),
+        ("jpt_sglt2_share_by_prefecture_month", None, False,
+         f"2025年6月の都道府県別の{pref_label(onto, sglt2, 'ja')}のシェアは？",
+         "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS prefecture.prefecture_name_ja METRICS "
+         "prefecture_month_sglt2_value_share, prefecture_month_value_yen_all WHERE "
+         "prefecture_month_value.prefecture_month = DATE '2025-06-01') ORDER BY prefecture_month_sglt2_value_share DESC"),
+    ]
+    return metrics, verified
+
+
 def dedupe_synonyms(model):
     """Synonyms must point at one thing. A label used several times stays with the first owner: metrics (what
     people ask for), then fields (what they group by), then datasets. Returns the labels that two different
@@ -702,7 +866,7 @@ def check_columns(model):
                                                      "MANUFACTURER", "TOTAL_CLAIMS", "CLAIMS_ALLOCATED", "TOTAL_DRUG_COST"],
              "SEMANTIC.PRESCRIBER_PROFILE": tables["US.PRESCRIBER"] + ["IS_SGLT2_PRESCRIBER", "IS_GLP1_PRESCRIBER"],
              "SEMANTIC.PRODUCT_PROFILE": tables["US.PRODUCT"] + ["IS_SGLT2_PRODUCT", "IS_GLP1_PRODUCT"]}
-    columns = tables | views
+    columns = tables | views | TREND_COLUMNS
     errors = []
     for d in model["datasets"]:  # the dataset views read existing columns ...
         have = columns[d["physical"].split(".", 1)[1]]
@@ -818,6 +982,72 @@ JOIN {DB}.JP.PRODUCT_CLASS pc ON pc.PRODUCT_ID = q.PRODUCT_ID
 {"LEFT JOIN " + DB + ".VOCAB.SEX_AGE_GROUP g ON g.SEX_AGE_CODE = q.SEX_AGE_CODE" + chr(10) if breakdown == "sex-age" else ""}WHERE q.BREAKDOWN = '{breakdown}' AND NOT q.IS_MASKED;
 """
     return out
+
+
+def trend_helper_views(defined, model):
+    """JAPAN_TREND's views, in DuckDB SQL (the tables exist only in data/duckdb/glp.duckdb). The product profile
+    takes the latest release's attributes and the OWL defined classes as flags, like JP_PRODUCT_PROFILE; the fact
+    views put each month's value at the NHI price of its fiscal year (JP.PRODUCT_RELEASE)."""
+    s = f"{DB}.SEMANTIC"
+    flags = [f"bool_or(pc.CLASS_ID = '{cls}') AS IS_{re.sub(r'Product$', '_PRODUCT', c).upper()}"
+             for c, (base, cls) in sorted(defined.items()) if base == "MedicinalProduct"]
+    fiscal_year = "CASE WHEN month(q.MONTH) >= 4 THEN year(q.MONTH) ELSE year(q.MONTH) - 1 END"
+    out = f"""-- Generated by scripts/build_osi.py from the ontology. Do not edit.
+-- JAPAN_TREND, DuckDB only: reads the tables of scripts/load_ndb_monthly.py, which also runs this file.
+CREATE SCHEMA IF NOT EXISTS {s};
+
+-- The latest release's attributes, the defined classes as flags, substances and company (group, else holder).
+CREATE OR REPLACE VIEW {s}.JPT_PRODUCT_PROFILE AS
+SELECT r.PRODUCT_ID, r.PRODUCT_NAME_JA, r.YJ_CODE, r.JP_CLASS_CODE, r.DISPENSING_UNIT, r.ROUTE, r.IN_GRAPH,
+       h.ORGANIZATION_ID, {", ".join(f"COALESCE(f.{f_.split(' AS ')[1]}, FALSE) AS {f_.split(' AS ')[1]}" for f_ in flags)},
+       sub.N_SUBSTANCES > 1 AS IS_COMBINATION, sub.ACTIVE_SUBSTANCES, sub.ACTIVE_SUBSTANCES_JA,
+       m.NAME_EN AS MAH_NAME, m.NAME_JA AS MAH_NAME_JA,
+       COALESCE(g.NAME_EN, m.NAME_EN, '(no single holder: unified-name generic)') AS COMPANY,
+       COALESCE(g.NAME_JA, m.NAME_JA, '（統一名収載の後発品）') AS COMPANY_JA
+FROM (SELECT * FROM {DB}.JP.PRODUCT_RELEASE
+      QUALIFY row_number() OVER (PARTITION BY PRODUCT_ID ORDER BY FISCAL_YEAR DESC) = 1) r
+-- The holder of the latest release that names one: a product can move into a unified-name listing (統一名収載),
+-- which names no holder (ボグリボースＯＤ錠「杏林」 in FY2025), and still be the same company's product.
+LEFT JOIN (SELECT PRODUCT_ID, arg_max(ORGANIZATION_ID, FISCAL_YEAR) AS ORGANIZATION_ID FROM {DB}.JP.PRODUCT_RELEASE
+           WHERE ORGANIZATION_ID IS NOT NULL GROUP BY PRODUCT_ID) h ON h.PRODUCT_ID = r.PRODUCT_ID
+LEFT JOIN (SELECT pc.PRODUCT_ID, {", ".join(flags)}
+           FROM {DB}.JP.PRODUCT_CLASS_ALL pc GROUP BY pc.PRODUCT_ID) f ON f.PRODUCT_ID = r.PRODUCT_ID
+LEFT JOIN (SELECT ps.PRODUCT_ID, COUNT(*) AS N_SUBSTANCES,
+                  string_agg(v.PREF_LABEL_EN, ' + ' ORDER BY v.PREF_LABEL_EN) AS ACTIVE_SUBSTANCES,
+                  string_agg(COALESCE(v.PREF_LABEL_JA, v.PREF_LABEL_EN), '・' ORDER BY v.PREF_LABEL_EN) AS ACTIVE_SUBSTANCES_JA
+           FROM {DB}.JP.PRODUCT_SUBSTANCE_ALL ps JOIN {DB}.VOCAB.SUBSTANCE v ON v.SUBSTANCE_ID = ps.SUBSTANCE_ID
+           GROUP BY ps.PRODUCT_ID) sub ON sub.PRODUCT_ID = r.PRODUCT_ID
+LEFT JOIN {DB}.JP.ORGANIZATION m ON m.ORGANIZATION_ID = h.ORGANIZATION_ID
+LEFT JOIN {DB}.US.ORGANIZATION g ON g.ORGANIZATION_ID = m.CORPORATE_GROUP_ID;
+
+-- National monthly totals x therapeutic class (both releases); masked months left out.
+CREATE OR REPLACE VIEW {s}.JPT_MONTH_VALUE_CLASS AS
+SELECT n.PRODUCT_ID, n.CARE_SETTING_ID, n.MONTH, pc.CLASS_ID, n.FISCAL_YEAR, n.QUANTITY, n.VALUE_YEN,
+       CASE WHEN n.IS_GENERIC THEN n.QUANTITY ELSE 0 END AS GENERIC_QUANTITY
+FROM {DB}.JP.NATIONAL_MONTH n JOIN {DB}.JP.PRODUCT_CLASS_ALL pc ON pc.PRODUCT_ID = n.PRODUCT_ID
+WHERE NOT n.IS_MASKED;
+"""
+    for view, breakdown, cell, extra, join in (
+            ("JPT_PREFECTURE_MONTH_VALUE_CLASS", "prefecture", "PREFECTURE", "", ""),
+            ("JPT_SEX_AGE_MONTH_VALUE_CLASS", "sex-age", "SEX_AGE",
+             ", CASE WHEN g.MIN_AGE >= 75 THEN q.QUANTITY * r.NHI_PRICE ELSE 0 END AS VALUE_YEN_AGE75PLUS"
+             ", CASE WHEN g.SEX = 'F' THEN q.QUANTITY * r.NHI_PRICE ELSE 0 END AS VALUE_YEN_FEMALE",
+             f"LEFT JOIN {DB}.VOCAB.SEX_AGE_GROUP g ON g.SEX_AGE_CODE = q.SEX_AGE_CODE\n")):
+        out += f"""
+-- Monthly cells of the {breakdown} breakdown x therapeutic class, at the fiscal year's price; masked cells left out.
+CREATE OR REPLACE VIEW {s}.{view} AS
+SELECT q.PRODUCT_ID, q.CARE_SETTING_ID, q.MONTH AS {cell}_MONTH, q.{cell}_CODE, pc.CLASS_ID, q.QUANTITY,
+       q.QUANTITY * r.NHI_PRICE AS VALUE_YEN{extra}
+FROM {DB}.JP.MONTHLY_QUANTITY q
+JOIN {DB}.JP.PRODUCT_RELEASE r ON r.PRODUCT_ID = q.PRODUCT_ID AND r.FISCAL_YEAR = {fiscal_year}
+JOIN {DB}.JP.PRODUCT_CLASS_ALL pc ON pc.PRODUCT_ID = q.PRODUCT_ID
+{join}WHERE q.BREAKDOWN = '{breakdown}' AND NOT q.IS_MASKED;
+"""
+    out += "\n-- One view per dataset of the semantic view, with the logical field names as column names.\n"
+    return out + "\n".join(f"CREATE OR REPLACE VIEW {d['source']} AS\n"
+                           f"SELECT {', '.join(f'{expr} AS {name}' for expr, name in d['view_columns'])}\n"
+                           f"FROM {d['physical']} s{(' ' + d['joins']) if d['joins'] else ''};\n"
+                           for d in model["datasets"])
 
 
 def ansi(expression):
@@ -999,6 +1229,22 @@ def main():
     (OUT / "verified-queries.json").write_text(json.dumps(
         [{"view": m["name"], "name": n, "source": f"queries/{src}", "onboarding": o, "question": q, "sql": s}
          for m in models for n, src, o, q, s in m["verified_queries"]], indent=1, ensure_ascii=False))
+    # JAPAN_TREND: DuckDB only, so its views and verified queries go to their own files.
+    trend = build_model(onto, defined, TREND_MAPPING)
+    if collisions := dedupe_synonyms(trend):
+        print(f"JAPAN_TREND: WARNING, ontology terms share a label, kept by the first owner: {'; '.join(collisions)}")
+    check_columns(trend)
+    osi_doc = osi(trend)
+    jsonschema.validate(json.loads(json.dumps(osi_doc)), json.loads((schemas / "osi-0.1.1.schema.json").read_text()))
+    dump(osi_doc, OUT / "japan-trend.osi.yaml", "# Generated by scripts/build_osi.py from the ontology. Do not edit.\n"
+         f"# Apache Ossie (OSI) {OSI_VERSION}, validated against semantic/schema/osi-0.1.1.schema.json. DuckDB only.\n")
+    (OUT / "japan-trend.sql").write_text(native(trend))
+    (OUT / "japan-trend-views.sql").write_text(trend_helper_views(defined, trend))
+    (OUT / "japan-trend-verified-queries.json").write_text(json.dumps(
+        [{"view": trend["name"], "name": n, "onboarding": o, "question": q, "sql": s}
+         for n, _, o, q, s in trend["verified_queries"]], indent=1, ensure_ascii=False))
+    print(f"JAPAN_TREND: {len(trend['datasets'])} datasets, {sum(len(d['fields']) for d in trend['datasets'])} fields, "
+          f"{len(trend['metrics'])} metrics, {len(trend['verified_queries'])} verified queries -> semantic/japan-trend*")
     print(f"defined classes: {defined}")
     print(f"Layer 4: {len(layer4['ontology'])} concepts; skipped properties: {skipped}")
     print("wrote semantic/: helper-views.sql, " + ", ".join(f"{m['file']}.osi.yaml, {m['file']}.sql" for m in models)

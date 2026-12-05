@@ -56,6 +56,12 @@ TIMEOUT_S = 120
 MODELS = {"us": "DIABETES_MARKET", "jp": "JAPAN_MARKET"}
 SUFFIX = {"native": "", "osi": "_OSI"}[LAYER]
 VIEWS = {key: f"GLP.SEMANTIC.{name}{SUFFIX}" for key, name in MODELS.items()}
+# JAPAN_TREND (monthly, FY2024 + FY2025) exists only in DuckDB (scripts/load_ndb_monthly.py) and has no OSI twin,
+# so it is offered only there, and not in the OSI experiment, whose two arms must see the same models.
+TREND = BACKEND == "duckdb" and LAYER == "native"
+if TREND:
+    VIEWS["jp-trend"] = "GLP.SEMANTIC.JAPAN_TREND"
+MODEL_NAMES = " | ".join(f'"{k}"' for k in VIEWS)
 
 # How to filter on each kind of concept: semantic view dimensions where one exists, else the tables.
 HOW_TO_USE = {
@@ -73,7 +79,8 @@ HOW_TO_USE = {
                   "Japan: the corporate group of the Japanese holders, product.company",
     "jp_company": "Japan: product.marketing_authorization_holder = '{name}'; corporate group: {group}",
     "us_product": "US: product.product_id = '{id}' (brand {name})",
-    "jp_product": "Japan: product.product_id = '{id}'",
+    "jp_product": "Japan: product.product_id = '{id}'" + (
+        "; over time (JAPAN_TREND), by its YJ code: product.yj_code = '{yj}'" if TREND else ""),
 }
 
 INSTRUCTIONS = f"""\
@@ -84,9 +91,16 @@ one substance and drug class vocabulary (ATC-based tree; names in English, Japan
 - {VIEWS['jp']}: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 510 strength-level products with
   NHI prices, dispensed quantities and values in yen by prefecture, month or sex-age band, in three care settings.
   No prescribers or specialties exist for Japan.
+""" + (f"""\
+- {VIEWS.get('jp-trend')}: the same Japan data by month of care from April 2024 on (FY2024 from the 11th
+  release, FY2025 from the monthly 12th release as far as published), at each fiscal year's NHI prices, with
+  products new since FY2024 (e.g. Zepbound). National totals by month; by prefecture or sex-age band only from
+  April 2025. Use it for anything over time; trend by substance, class or YJ code, never by receipt code.
+""" if TREND else "") + f"""\
 
 How to answer a question:
-1. Call describe_model with model="us" or "jp" (or both, for a comparison) to read the semantic view's definition.
+1. Call describe_model with model={MODEL_NAMES.replace(' | ', ' or ')} (or several, for a comparison) to read the
+   semantic view's definition.
 2. Call resolve_term for every drug, drug class, specialty, company, prefecture or condition the user mentions, in
    whatever language or spelling they used. Use the returned ids in filters instead of guessing names.
 3. Call run_sql. Prefer SELECT * FROM SEMANTIC_VIEW(<view> DIMENSIONS ... METRICS ... WHERE ...): the metrics carry
@@ -265,8 +279,13 @@ def _terms():
             group=f"{groups[group]} (organization_id {group})" if group in groups else "none")
     for pid, brand, generic in _rows("SELECT PRODUCT_ID, BRAND_NAME, CMS_GENERIC_NAME FROM GLP.US.PRODUCT")[1]:
         add("us_product", pid, {"en": brand}, [(brand, "brand name"), (generic, "CMS generic name")])
-    for pid, ja, name in _rows("SELECT PRODUCT_ID, PRODUCT_NAME_JA, PRODUCT_NAME FROM GLP.JP.PRODUCT")[1]:
-        add("jp_product", pid, {"ja": name}, [(ja, "product name@ja"), (name, "product name@ja")])
+    for pid, ja, name, yj in _rows("SELECT PRODUCT_ID, PRODUCT_NAME_JA, PRODUCT_NAME, YJ_CODE FROM GLP.JP.PRODUCT")[1]:
+        add("jp_product", pid, {"ja": name}, [(ja, "product name@ja"), (name, "product name@ja")], yj=yj)
+    if TREND:  # products new since FY2024 (not in the graph yet), with the latest release's YJ code
+        for pid, ja, yj in _rows("SELECT PRODUCT_ID, PRODUCT_NAME_JA, YJ_CODE FROM GLP.SEMANTIC.JPT_PRODUCT_PROFILE "
+                                 "WHERE NOT IN_GRAPH")[1]:
+            name = unicodedata.normalize("NFKC", ja)
+            add("jp_product", pid, {"ja": name}, [(ja, "product name@ja"), (name, "product name@ja")], yj=yj)
     return entries
 
 
@@ -312,7 +331,8 @@ def resolve_term(text: str, kind: str = "any") -> str:
         lines.append(f"- [{c['kind']}] id {c['id']}: {names}")
         lines.append(f"    matched: {', '.join(sorted(matched))[:200]}")
         lines.append("    use: " + HOW_TO_USE[c["kind"]].format(id=c["id"], name=name.replace("'", "''"),
-                                                                 class_id=c.get("class_id"), group=c.get("group")))
+                                                                 class_id=c.get("class_id"), group=c.get("group"),
+                                                                 yj=c.get("yj")))
     if len(found) > 15:
         lines.append(f"(and {len(found) - 15} more; narrow the term or set kind)")
     return "\n".join(lines)
@@ -331,15 +351,15 @@ def describe_model(model: str = "") -> str:
     dimensions, facts and metrics with their descriptions, read live from the database.
 
     Args:
-        model: "us" (Connecticut Medicare Part D, DIABETES_MARKET) or "jp" (Japan NDB, JAPAN_MARKET); empty for an
-            overview of both
+        model: "us" (Connecticut Medicare Part D, DIABETES_MARKET), "jp" (Japan NDB FY2024, JAPAN_MARKET) or, on
+            DuckDB, "jp-trend" (Japan by month from April 2024, JAPAN_TREND); empty for an overview
     """
     model = model.lower().strip()
     if model and model not in VIEWS:
-        return f"Unknown model {model!r}; use 'us', 'jp' or ''."
+        return f"Unknown model {model!r}; use {MODEL_NAMES} or ''."
     out = [INSTRUCTIONS, SYNTAX]
     if not model:
-        out.append("Call describe_model('us') or describe_model('jp') for a view's definition.")
+        out.append(f"Call describe_model with {MODEL_NAMES} for a view's definition.")
         return "\n".join(out)
     out += [f"## Definition of {VIEWS[model]}", "```sql", _ddl(VIEWS[model]), "```"]
     return "\n".join(out)

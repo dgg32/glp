@@ -1,0 +1,30 @@
+[
+ {
+  "view": "JAPAN_TREND",
+  "name": "jpt_glp1_substance_trend",
+  "onboarding": true,
+  "question": "How did the monthly value of each GLP-1 receptor agonist substance develop in Japan since April 2024?",
+  "sql": "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS month_value.month, product.active_substances METRICS month_class_value_yen WHERE therapeutic_class.class_id = 'GLP1ReceptorAgonist' AND NOT product.is_combination) ORDER BY month, month_class_value_yen DESC"
+ },
+ {
+  "view": "JAPAN_TREND",
+  "name": "jpt_yj_quantity_by_month",
+  "onboarding": false,
+  "question": "アマリール1mg錠（YJコード3961008F1020）の月別の処方数量は？",
+  "sql": "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS month_value.month METRICS month_quantity WHERE product.yj_code = '3961008F1020') ORDER BY month"
+ },
+ {
+  "view": "JAPAN_TREND",
+  "name": "jpt_drug_class_value_by_month",
+  "onboarding": true,
+  "question": "How did the monthly value of each drug class develop in Japan?",
+  "sql": "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS month_value.month, therapeutic_class.class_name METRICS month_class_value_yen WHERE therapeutic_class.is_drug_class) ORDER BY month, month_class_value_yen DESC"
+ },
+ {
+  "view": "JAPAN_TREND",
+  "name": "jpt_sglt2_share_by_prefecture_month",
+  "onboarding": false,
+  "question": "2025年6月の都道府県別のSGLT2阻害薬のシェアは？",
+  "sql": "SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS prefecture.prefecture_name_ja METRICS prefecture_month_sglt2_value_share, prefecture_month_value_yen_all WHERE prefecture_month_value.prefecture_month = DATE '2025-06-01') ORDER BY prefecture_month_sglt2_value_share DESC"
+ }
+]
