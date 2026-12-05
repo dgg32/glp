@@ -1,0 +1,130 @@
+# RDF Workbench project (rdf_workbench, a local VocBench-style tool) over this repo: the files of data/rdf/manifest.csv,
+# one named graph each. Open with: make run PROJECT=/path/to/glp (in the rdf_workbench checkout).
+# Off by default: the large data graphs (prescriptions, NDB observations, provenance) and the deliberately broken
+# test examples; switch them on in the Graphs tab. data/rdf/ and vocab/nucc-specialty.ttl are built locally
+# (not in git): run the pipeline first.
+
+[project]
+name = "Diabetes drug market (glp)"
+display_lang = "ja"
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/ontology"
+file = "ontology/diabetes-market.ttl"
+role = "ontology"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/idmp-o-extract"
+file = "ontology/imports/idmp-o-1.4.0-extract.ttl"
+role = "ontology"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/therapeutic-class"
+file = "vocab/therapeutic-class.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/substance"
+file = "vocab/substance.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/indication"
+file = "vocab/indication.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/nucc-specialty"
+file = "vocab/nucc-specialty.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/jp-prefecture"
+file = "vocab/jp-prefecture.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/ndb-dimensions"
+file = "vocab/ndb-dimensions.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/vocab/jp-drug-class"
+file = "vocab/jp-drug-class.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/products"
+file = "data/rdf/products.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/cms-partd-2024"
+file = "data/rdf/cms-partd-2024.ttl"
+role = "data"
+enabled = false
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/npi-registry"
+file = "data/rdf/npi-registry.ttl"
+role = "data"
+enabled = false
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/drugsfda"
+file = "data/rdf/drugsfda.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/ndb-products"
+file = "data/rdf/ndb-products.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/ndb-2024"
+file = "data/rdf/ndb-2024.ttl"
+role = "data"
+enabled = false
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/shapes"
+file = "shapes/diabetes-market-shapes.ttl"
+role = "shapes"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/graph/provenance"
+file = "data/rdf/provenance.ttl"
+role = "data"
+enabled = false
+
+[[graph]]
+iri = "urn:glp:test-shacl-broken"
+file = "tests/shacl/broken-examples.ttl"
+role = "data"
+enabled = false
+
+[[graph]]
+iri = "urn:glp:test-owl-inconsistent"
+file = "tests/owl/inconsistent-examples.ttl"
+role = "data"
+enabled = false
+
+[validation]
+mode = "batch"
+use_inferred = false
+
+[reasoning]
+enabled = false
