@@ -293,7 +293,7 @@ GROUP BY ?o ?en ?ja ?zh ?lei"""),
   OPTIONAL {{ ?o dm:partOfCorporateGroup ?grp }} }}"""),
     dict(name="JP.PRODUCT", graphs=["ndb-products"],
          comment="NDB Open Data products at strength level, keyed by receipt code. NHI_PRICE is yen per dispensing "
-                 "unit (price list of 2026-09-02). IS_GENERIC follows the reimbursement definition (generics priced "
+                 "unit, FY2024 price (as printed in the 11th release). IS_GENERIC follows the reimbursement definition (generics priced "
                  "like their originator, such as most metformin, are not flagged). PRODUCT_NAME is the name with "
                  "half-width characters.",
          columns=["PRODUCT_ID VARCHAR NOT NULL", "IRI VARCHAR NOT NULL", "PRODUCT_NAME_JA VARCHAR NOT NULL",

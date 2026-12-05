@@ -90,7 +90,7 @@ SOURCES = {
                ["idmp-o/IDMP-O/1.4.0/*.rdf"], lambda: "1.4.0"),
     "ndb": ("NDB Open Data (MHLW), prescription drugs incl. public-expense claims",
             "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00017.html", ["ndb/ndb11_prescription.zip"],
-            lambda: "11th release, FY2024 claims (Apr 2024 - Mar 2025); NHI prices as of 2026-09-02"),
+            lambda: "11th release, FY2024 claims (Apr 2024 - Mar 2025); FY2024 NHI prices"),
     "nhi-price-list": ("NHI price list (薬価基準収載品目リスト, MHLW)", "https://www.mhlw.go.jp/topics/2026/04/tp20260401-01.html",
                        ["ndb/yakka_*.xlsx"], lambda: "lists in force 2025-03-19 and 2026-10-14"),
 }

@@ -25,9 +25,10 @@
     dcterms:creator "Sixing Huang" ;
     dcterms:created "2026-10-14"^^xsd:date ;
     dcterms:license <https://opensource.org/licenses/MIT> ;
-    owl:versionIRI <https://dgg32.github.io/glp/ontology/0.6.0> ;
-    owl:versionInfo "0.6.0" ;
-    owl:priorVersion <https://dgg32.github.io/glp/ontology/0.5.2> ;
+    owl:versionIRI <https://dgg32.github.io/glp/ontology/0.6.1> ;
+    owl:versionInfo "0.6.1" ;
+    owl:priorVersion <https://dgg32.github.io/glp/ontology/0.6.0> ;
+    skos:changeNote "0.6.1 (2026-12-05): comments only, no axiom changes. dm:nhiPrice: the prices in the 11th release are FY2024 prices (they equal the 2025-03-19 price list for 279 of 306 YJ codes), not current prices as 0.5.0-0.6.0 said; MHLW's update of 2026-09-02 set them, it did not make them current. Values computed with them are FY2024 spending; no number changes."@en ;
     skos:changeNote "0.6.0 (2026-11-04): one new axiom, owl:AllDisjointClasses over the 13 asserted classes. Nothing can be, say, both a substance and an indication; before, a typo such as a product whose indication is a substance was absorbed by the range of dm:hasIndication (the substance was inferred to be an indication). Now it makes the data inconsistent, and scripts/check_local.py fails on it. No asserted individual had two of these types, so query results are unchanged."@en ;
     skos:changeNote "0.5.2 (2026-10-31): labels only, no axiom changes. dm:TherapeuticClass is now 薬効群@ja (altLabel ATC分類@ja), because 薬効分類 is the name of the Japanese classification and stays with dm:JapaneseDrugClass alone. Both classes had 薬効分類, so a synonym generated from the labels could point at only one of them."@en ;
     skos:changeNote "0.5.1 (2026-10-31): labels only, no axiom changes. Japanese and Chinese labels for the US data properties (dm:totalClaims 処方件数, dm:totalDrugCost, dm:city, ...), so the Snowflake semantic view generated from the ontology has synonyms in all three languages. Curated, pending native-speaker review."@en ;
@@ -394,7 +395,7 @@ dm:nhiPrice a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain dm:MedicinalProduct ;
     rdfs:range xsd:decimal ;
     skos:definition "Reimbursement price in yen per dispensing unit (tablet, pen, ...), as printed in NDB Open Data."@en ;
-    rdfs:comment "MHLW updated the prices in the 11th release to the price list of 2026-09-02, so quantity x price is the FY2024 volume at current prices, not FY2024 spending."@en .
+    rdfs:comment "Each NDB release prints the prices of its own fiscal year: the 11th release (FY2024) those of the last FY2024 price list (2025-03-19), so quantity x price is FY2024 spending at FY2024 list prices. The same product can have another price in another fiscal year."@en .
 
 dm:dispensingUnit a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "dispensing unit"@en , "単位"@ja ;

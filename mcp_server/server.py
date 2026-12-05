@@ -95,7 +95,7 @@ Caveats to mention when relevant: Medicare Part D only (mostly people 65+); coun
 (fills and refills), not patients; CMS omits prescriber/drug rows with fewer than 11 claims;
 costs are gross, before rebates; the data cannot say why a drug was prescribed.
 Japan: quantities are tablets, pens or kits, not patients or prescriptions, and cannot be added across
-products; compare in yen (quantity x dm:nhiPrice, prices as of 2026-09-02). Cells below 1,000 (oral) or
+products; compare in yen (quantity x dm:nhiPrice, FY2024 prices). Cells below 1,000 (oral) or
 400 (injection) are masked, so prefecture and age figures are lower bounds; national totals are mostly
 unmasked. The prefecture is where the claim was issued. Country comparisons: use shares, not amounts.
 Privacy: prescribers are pseudonyms. Report aggregates; never try to identify an individual.

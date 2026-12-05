@@ -379,7 +379,8 @@ countries share the substance and class vocabularies.
   about all of 249, which is only partly in scope.
 - **Products are strength-level** (one per receipt code), as NDB counts them; US products are
   brand-level. Compare through substances and classes. Value = quantity x NHI price; the 11th
-  release carries the 2026-09-02 prices, so it is FY2024 volume at current prices.
+  release carries FY2024 prices (corrected 2026-12-05, ontology 0.6.1; it said "2026-09-02
+  prices, FY2024 volume at current prices"), so it is FY2024 spending at FY2024 list prices.
 - **Marketing authorization holders** from the NHI price list (the 2026-10-14 list, the 2025-03-19
   list for 92 products delisted since). 203 unified-name generics (統一名収載) have no holder.
   Japanese subsidiaries of the seven groups already in the US graph link to them with

@@ -64,7 +64,7 @@
 
 ## jp-class-share-yen
 
-[queries/jp-class-share-yen.rq](../queries/jp-class-share-yen.rq): Japan, FY2024 (NDB Open Data): value share by therapeutic class, all care settings, in yen (dispensed quantity x NHI price, at the price list of 2026-09-02). Single-ingredient products only, like cost-per-claim-by-class.rq; combination products are shown as their own row. National totals come from the prefecture slices (each product x setting once); masked totals are left out. xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
+[queries/jp-class-share-yen.rq](../queries/jp-class-share-yen.rq): Japan, FY2024 (NDB Open Data): value share by therapeutic class, all care settings, in yen (dispensed quantity x NHI price, at FY2024 prices). Single-ingredient products only, like cost-per-claim-by-class.rq; combination products are shown as their own row. National totals come from the prefecture slices (each product x setting once); masked totals are left out. xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
 
 *11 rows, 0.7 s*
 

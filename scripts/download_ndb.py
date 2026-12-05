@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "raw" / "ndb"
 NDB_ZIP = "https://www.mhlw.go.jp/content/12400000/001744600.zip"
-# Price lists: the one in force from 2026-10-14 (NDB's own prices were updated to the 2026-09-02 list) and the
+# Price lists: the one in force from 2026-10-14 (for holders and originator flags; NDB prints its own FY2024 prices) and the
 # last one of FY2024 (2025-03-19), for products delisted since; clean_ndb.py prefers the newer one.
 YAKKA = {f"yakka_{date}_{n}.xlsx": f"https://www.mhlw.go.jp/topics/{folder}/xls/{date}_{n}.xlsx"
          for folder, date in (("2026/04", "tp20261014-01"), ("2024/04", "tp20250319-01")) for n in ("01", "02")}

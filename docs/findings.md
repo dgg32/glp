@@ -174,7 +174,7 @@ below use common names.*
 ## 6. Japan: where the diabetes drug money goes
 
 *All of Japan, NDB Open Data FY2024 (April 2024 - March 2025, 11th release), value = dispensed quantity x
-NHI price (price list of 2026-09-02). Computed 2026-10-25 with
+NHI price of FY2024, as printed in the release. Computed 2026-10-25 with
 [queries/jp-class-share-yen.rq](../queries/jp-class-share-yen.rq) and
 [queries/jp-vs-connecticut-class-mix.rq](../queries/jp-vs-connecticut-class-mix.rq).*
 

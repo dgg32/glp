@@ -330,7 +330,7 @@ JP_MAPPING = {
     ],
     "caveats": "NDB Open Data, 11th release: FY2024 (April 2024 - March 2025), all of Japan, all ages. Quantities "
                "are dispensed tablets, pens or kits, not patients or prescriptions, and cannot be added across "
-               "products; values are quantity times the NHI price (price list of 2026-09-02), in yen. Cells below "
+               "products; values are quantity times the NHI price of FY2024, in yen. Cells below "
                "1,000 (oral) or 400 (injection) are masked. The prefecture is where the claim was issued. No "
                "prescribers or specialties exist for Japan.",
     "instructions": "Answer in yen (value_yen metrics), never by adding quantities across products. The four fact "
