@@ -4,6 +4,8 @@ Loads the file into a temporary named graph of the project database, validates o
 against the shapes graph, drops the temporary graph, and checks that every message in the shapes
 file appears in the report. Needs the STARDOG_* settings in .env.
 
+Writes to the live database (a temporary graph, committed, then cleared): run it by hand, never through pytest.
+
 Usage: .venv/bin/python tests/test_shapes_stardog.py
 """
 import sys
@@ -15,6 +17,7 @@ from rdflib import Graph, Namespace
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from load_stardog import Stardog, settings  # noqa: E402
+from shacl_message import english  # noqa: E402
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 TEST_GRAPH = "https://dgg32.github.io/glp/graph/test-broken-examples"
@@ -39,7 +42,8 @@ finally:
     sd.call(f"/{tx}/clear?{graph_param}")
     sd.call(f"/transaction/commit/{tx}")
 
-fired = {str(m) for m in report.objects(None, SH.resultMessage)}  # language tags may be lost
+# Stardog puts one of a rule's messages into a result, for some rules the Japanese one: english() maps it back by rule id
+fired = {str(english(report, r)) for r in report.subjects(SH.resultMessage, None)}
 missing = sorted(expected - fired)
 print(f"{len(expected & fired)} of {len(expected)} rules fired")
 for m in missing:

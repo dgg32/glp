@@ -82,6 +82,9 @@ def nodes():
             id=r["PRODUCT_ID"], iri=r["IRI"], name_ja=r["PRODUCT_NAME_JA"], hiddenLabels=lst(hidden_jp), receiptCode=r["PRODUCT_ID"],
             yjCode=r["YJ_CODE"], nhiPrice=r["NHI_PRICE"], dispensingUnit=r["DISPENSING_UNIT"], routeOfAdministration=r["ROUTE"],
             isGeneric=r["IS_GENERIC"], isOriginator=r["IS_ORIGINATOR"], isCombinationProduct=r["IS_COMBINATION"]))
+    for r in read("JP.PRODUCT_PRICE"):  # one per product and fiscal year (ontology 0.7.0), ids as in the graph
+        out["NhiPriceListing"].append(dict(id=f"{r['PRODUCT_ID']}/price/{r['FISCAL_YEAR']}", fiscalYear=r["FISCAL_YEAR"],
+                                           listedPrice=r["NHI_PRICE"]))
     for r in read("VOCAB.SUBSTANCE"):
         c = concept("Substance", r["SUBSTANCE_ID"], r, "PREF_LABEL_EN", "PREF_LABEL_JA", "PREF_LABEL_ZH")
         c.update(hiddenLabels=hidden("Substance", r["SUBSTANCE_ID"]), atcCodes=r["ATC_CODES"], rxcui=r["RXCUI"], meshId=r["MESH_ID"])
@@ -154,6 +157,8 @@ def relationships():
         R("in-japanese-drug-class", r["PRODUCT_ID"], r["JP_CLASS_CODE"])
         if r["ORGANIZATION_ID"]:
             R("manufactured-by", r["PRODUCT_ID"], r["ORGANIZATION_ID"])
+    for r in read("JP.PRODUCT_PRICE"):
+        R("has-nhi-price-listing", r["PRODUCT_ID"], f"{r['PRODUCT_ID']}/price/{r['FISCAL_YEAR']}")
     for r in read("US.PRODUCT_MANUFACTURER"):
         R("manufactured-by", r["PRODUCT_ID"], r["ORGANIZATION_ID"])
     for r in read("VOCAB.SUBSTANCE"):

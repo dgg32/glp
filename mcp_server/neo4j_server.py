@@ -43,8 +43,8 @@ The graph holds two countries, sharing one substance and drug class vocabulary (
 Japanese and Chinese):
 - US: Medicare Part D prescribing in Connecticut, data year 2024: 3,896 prescribers (pseudonymized),
   22,034 prescriber x product claim aggregates, 51 brand-level products, NUCC specialties, manufacturers.
-- Japan: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 510 strength-level products with
-  NHI prices, dispensed quantities by prefecture, month or sex-age band, in three care settings.
+- Japan: NDB Open Data, FY2024 (April 2024 - March 2025), all of Japan: 519 strength-level products (9 first listed in
+  FY2025, so without FY2024 quantities) with NHI prices per fiscal year, dispensed quantities by prefecture, month or sex-age band, in three care settings.
   No prescribers or specialties exist for Japan.
 
 Caveats to mention when relevant: Medicare Part D only (mostly people 65+); counts are claims
@@ -77,7 +77,8 @@ GUIDE_CONVENTIONS = """\
   obs.quantity and (obs)-[:PREFECTURE]->(pref) or obs.month or (obs)-[:SEX_AGE_GROUP]->(band). Each product x
   setting has one slice per breakdown, so for national totals use the prefecture slices only (else every total
   counts three times).
-- Japan: a masked cell or total has masked = true and no value. Value in yen = quantity * prod.nhiPrice. Products:
+- Japan: a masked cell or total has masked = true and no value. Value in yen = quantity * prod.nhiPrice (the
+  FY2024 price; per year: -[:HAS_NHI_PRICE_LISTING]->(:NhiPriceListing {fiscalYear, listedPrice})). Products:
   yjCode, receiptCode, isGeneric, isOriginator, dispensingUnit, routeOfAdministration,
   -[:IN_JAPANESE_DRUG_CLASS]-> (249 or 396; GLP-1 drugs are mostly 249). Holders: -[:MANUFACTURED_BY]->, then
   -[:PART_OF_CORPORATE_GROUP]-> for the global group shared with the US data.

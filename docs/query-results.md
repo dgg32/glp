@@ -1,12 +1,12 @@
 # Query results
 
-*Generated 2026-11-11 by `scripts/run_queries.py` against Stardog database `glp`. Interpretation: [findings.md](findings.md).*
+*Generated 2026-12-05 by `scripts/run_queries.py` against Stardog database `glp`. Interpretation: [findings.md](findings.md).*
 
 ## cost-per-claim-by-class
 
 [queries/cost-per-claim-by-class.rq](../queries/cost-per-claim-by-class.rq): Cost per claim and per 30-day fill by therapeutic class (Connecticut, Medicare Part D 2024). Single-ingredient products only, so a combination pill's cost is not counted twice. Per 30-day fill is the fairer comparison: a 90-day fill is one claim but three 30-day fills.
 
-*7 rows, 1.4 s*
+*7 rows, 0.9 s*
 
 | class | claimsTotal | costTotal | costPerClaim | costPer30DayFill |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@
 
 [queries/jp-age-profile-by-class.rq](../queries/jp-age-profile-by-class.rq): Japan, FY2024: share of each class's value (yen) dispensed to patients aged 75 and over (後期高齢者), from the sex-age tables, all care settings, products alone or in combination. Masked cells are left out. xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
 
-*10 rows, 3.7 s*
+*10 rows, 1.2 s*
 
 | class | yenMillion | age75plusPct | femalePct |
 |---|---|---|---|
@@ -41,7 +41,7 @@
 
 [queries/jp-boehringer-share-by-class.rq](../queries/jp-boehringer-share-by-class.rq): Japan, FY2024: Boehringer Ingelheim's value share (yen) in the classes where it has products, by corporate group of the marketing authorization holder. Nippon Boehringer Ingelheim links to the same GLEIF group as the US application holder (dm:partOfCorporateGroup), so one IRI finds the company in both countries. Products in combination count in each of their classes (Tradiance: SGLT2 and DPP-4). xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
 
-*16 rows, 0.8 s*
+*16 rows, 0.5 s*
 
 | class | company | yenMillion | sharePct |
 |---|---|---|---|
@@ -66,7 +66,7 @@
 
 [queries/jp-class-share-yen.rq](../queries/jp-class-share-yen.rq): Japan, FY2024 (NDB Open Data): value share by therapeutic class, all care settings, in yen (dispensed quantity x NHI price, at FY2024 prices). Single-ingredient products only, like cost-per-claim-by-class.rq; combination products are shown as their own row. National totals come from the prefecture slices (each product x setting once); masked totals are left out. xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
 
-*11 rows, 0.7 s*
+*11 rows, 0.5 s*
 
 | class | yenMillion | sharePct |
 |---|---|---|
@@ -86,7 +86,7 @@
 
 [queries/jp-generic-share-by-month.rq](../queries/jp-generic-share-by-month.rq): Japan, FY2024: generic share of dispensed tablets per month, oral outpatient (community pharmacy) only, by class, for the classes that have generics. From October 2024, patients pay part of the price gap when they choose an off-patent brand that has a generic (長期収載品の選定療養); a rise from 2024-10 would show it. Masked month cells are left out. Tablets are comparable within one class, not across classes. "Generic" is NDB's reimbursement flag: generics priced like their originator (★ in the price list) are not counted, which is why biguanides (metformin "MT" generics, priced like Metgluco) show almost no generics. xsd:double: Oxigraph returns an error, not 0, for 0 divided by a decimal (months without generics).
 
-*72 rows, 1.2 s*
+*72 rows, 0.7 s*
 
 | class | month | genericPct |
 |---|---|---|
@@ -167,16 +167,16 @@
 
 [queries/jp-glp1-by-japanese-category-reasoning.rq](../queries/jp-glp1-by-japanese-category-reasoning.rq): Products the reasoner classifies as dm:GLP1Product (a defined OWL class: contains a substance in the GLP-1 receptor agonist class or a narrower one), counted by country and Japanese therapeutic category. Japan files most GLP-1 drugs under 249 (other hormones) but the insulin combinations under 396 (antidiabetics); the defined class finds both without knowing either code. Without reasoning, no product has this type.
 
-*reasoning off, 0 rows, 0.6 s*
+*reasoning off, 0 rows, 0.5 s*
 
 | country | category | products | example |
 |---|---|---|---|
 
-*reasoning on, 3 rows, 1.0 s*
+*reasoning on, 3 rows, 0.9 s*
 
 | country | category | products | example |
 |---|---|---|---|
-| Japan | その他のホルモン剤（抗ホルモン剤を含む。） | 23 | ウゴービ皮下注０．２５ｍｇ　ＳＤ　０．５ｍＬ |
+| Japan | その他のホルモン剤（抗ホルモン剤を含む。） | 28 | ウゴービ皮下注０．２５ｍｇ　ＳＤ　０．５ｍＬ |
 | Japan | 糖尿病用剤 | 2 | ソリクア配合注ソロスター |
 | US (Connecticut) | - | 12 | Bydureon Bcise |
 
@@ -184,7 +184,7 @@
 
 [queries/jp-glp1-monthly-uptake.rq](../queries/jp-glp1-monthly-uptake.rq): Japan, FY2024: monthly value (yen) of GLP-1 and GIP/GLP-1 receptor agonists by substance, all care settings. Quantities are in pens, tablets or kits, which cannot be added across products, so value is the common unit. Masked month cells (small products) are left out. Products alone only (no insulin combinations). xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
 
-*68 rows, 1.0 s*
+*68 rows, 0.6 s*
 
 | month | substance | yenMillion |
 |---|---|---|
@@ -261,7 +261,7 @@
 
 [queries/jp-sglt2-share-by-prefecture.rq](../queries/jp-sglt2-share-by-prefecture.rq): Japan, FY2024: SGLT2 inhibitors' share of diabetes drug value (yen) by prefecture, outpatient and inpatient together, products alone or in combination. Masked prefecture cells are left out, so small products in small prefectures are missing on both sides of the ratio. Top 10 and, by ORDER BY ASC, bottom. The prefecture is where the claim was issued, not where the patient lives. xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph).
 
-*47 rows, 1.1 s*
+*47 rows, 0.8 s*
 
 | prefecture | en | sglt2YenMillion | allYenMillion | sglt2SharePct |
 |---|---|---|---|---|
@@ -317,7 +317,7 @@
 
 [queries/jp-vs-connecticut-class-mix.rq](../queries/jp-vs-connecticut-class-mix.rq): Japan (NDB FY2024, yen at NHI prices) vs Connecticut (Medicare Part D 2024, gross USD): each class's share of the country's diabetes drug value, through the shared ATC-based class tree. Single-ingredient products only. Shares, not amounts: different currencies, payers (all ages vs mostly 65+) and price levels. xsd:double: quantity x price overflows the fixed-point decimals of some engines (Oxigraph). COALESCE: in SPARQL, SUM over a variable that is unbound in some rows is an error, not a partial sum.
 
-*10 rows, 0.8 s*
+*10 rows, 0.5 s*
 
 | class | japanPct | connecticutPct |
 |---|---|---|
@@ -336,16 +336,32 @@
 
 [queries/lineage-of-a-table.rq](../queries/lineage-of-a-table.rq): Where does US.PRESCRIPTION come from? Its full lineage, gold -> silver -> bronze, walked with prov:wasDerivedFrom+: every entity with its hash, the step that generated it and when, ordered from the top of the chain down. The gold layer (Snowflake tables) is described in data/snowflake/provenance.ttl, which is not loaded into Stardog; there the walk starts at the named graph.
 
-*0 rows, 0.7 s*
+*16 rows, 0.5 s*
 
 | layer | entity | hash | generatedBy | time | release | derivedFrom |
 |---|---|---|---|---|---|---|
+| silver | graph cms-partd-2024 | b0510530854e | pipeline build (resolve_*.py, build_skos.py, build_rdf.py) | 2026-12-05T02:13 |  | data/clean/partd_claims.csv | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024 |
+| silver | data/clean/partd_claims.csv | e522aa3d465f | scripts/clean_data.py | 2026-11-05T12:14 |  | scripts/products.csv | scripts/drugs.csv | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024 |
+| silver | scripts/products.csv | e0705f20df19 | scripts/resolve_products.py | 2026-11-05T12:14 |  | RxNorm and RxClass (NLM RxNav API) | scripts/drugs.csv | scripts/substances.csv | openFDA drug labels | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024 | scripts/indications.csv |
+| silver | scripts/substances.csv | e6321b290e60 | scripts/resolve_drugs.py | 2026-10-25T10:31 |  | RxNorm and RxClass (NLM RxNav API) | MeSH RDF (NLM SPARQL endpoint) | UMLS Metathesaurus (UTS API) | scripts/cms_generic_names.csv | vocab/src/ndb_substances.csv | vocab/src/therapeutic_classes.csv | vocab/src/ndb_ingredients.csv |
+| silver | scripts/drugs.csv | 01ae8926b195 | scripts/resolve_drugs.py | 2026-10-25T10:31 |  | RxNorm and RxClass (NLM RxNav API) | scripts/cms_generic_names.csv | vocab/src/therapeutic_classes.csv |
+| silver | scripts/indications.csv | eb6815872bea | scripts/resolve_vocab.py | 2026-10-25T10:32 |  | vocab/src/indications.csv | MeSH RDF (NLM SPARQL endpoint) |
+| bronze | CMS Medicare Part D Prescribers by Provider and Drug, data year 2024 | 270ef0b9c9b9 | retrieval | 2026-10-14T02:16 - 2026-10-14T02:32 | data year 2024 (dataset d5aa71a8-dcc0-4570-8bcf-bd39deac69fe) |  |
+| bronze | MeSH RDF (NLM SPARQL endpoint) | 66a53b2fa70e | retrieval | 2026-10-14T10:43 - 2026-10-25T10:32 |  |  |
+| bronze | RxNorm and RxClass (NLM RxNav API) | 15f89e744fb6 | retrieval | 2026-10-14T10:43 - 2026-10-25T10:30 | 05-Oct-2026 |  |
+| bronze | UMLS Metathesaurus (UTS API) | f3722478a1c5 | retrieval | 2026-10-15T02:39 - 2026-10-25T10:32 | 2026AA |  |
+| bronze | openFDA drug labels | 0cad62cbb251 | retrieval | 2026-10-15T01:38 - 2026-10-15T04:33 | 2026-10-14 |  |
+| curated | scripts/cms_generic_names.csv | b0e943dd8d05 | hand-curated |  |  |  |
+| curated | vocab/src/indications.csv | 7d30dc04d015 | hand-curated |  |  |  |
+| curated | vocab/src/ndb_ingredients.csv | 776d75fae4ae | hand-curated |  |  |  |
+| curated | vocab/src/ndb_substances.csv | 35cbf4367d88 | hand-curated |  |  |  |
+| curated | vocab/src/therapeutic_classes.csv | 6e12bbf8eab7 | hand-curated |  |  |  |
 
 ## market-share-by-manufacturer
 
 [queries/market-share-by-manufacturer.rq](../queries/market-share-by-manufacturer.rq): Market share by manufacturer within SGLT2 inhibitors and GLP-1 receptor agonists (claims and cost). Combination products count for every class they contain; multi-source generics have no single manufacturer and are grouped as "generic". Byetta has two application holders and appears under both. claimSharePct = the company's claims as a percentage of all claims in the class; the class total counts every claim once, so Byetta's two holders do not inflate it.
 
-*11 rows, 0.7 s*
+*11 rows, 0.5 s*
 
 | class | company | claimsTotal | costTotal | claimSharePct |
 |---|---|---|---|---|
@@ -365,13 +381,13 @@
 
 [queries/prescriber-overlap-reasoning.rq](../queries/prescriber-overlap-reasoning.rq): How many prescribers use SGLT2 inhibitors, GLP-1 receptor agonists, or both? dm:SGLT2Prescriber and dm:GLP1Prescriber are never stored: Stardog infers them from the OWL definitions at query time. Run with reasoning off and every count except "all" is 0.
 
-*reasoning off, 1 rows, 0.7 s*
+*reasoning off, 1 rows, 0.5 s*
 
 | group | prescribers |
 |---|---|
 | 1 all prescribers | 3,896 |
 
-*reasoning on, 4 rows, 1.2 s*
+*reasoning on, 4 rows, 0.9 s*
 
 | group | prescribers |
 |---|---|
@@ -384,7 +400,7 @@
 
 [queries/provenance-of-a-graph.rq](../queries/provenance-of-a-graph.rq): Where did the manufacturer graph come from? Sources with release and retrieval time, curated inputs and generated intermediates (with their hashes).
 
-*7 rows, 0.6 s*
+*7 rows, 0.4 s*
 
 | input | release | retrieved | hash |
 |---|---|---|---|
@@ -400,7 +416,7 @@
 
 [queries/sglt2-by-japanese-label.rq](../queries/sglt2-by-japanese-label.rq): Ask in Japanese: which specialties prescribe SGLT2阻害薬 (SGLT2 inhibitors) most? The class is found by its Japanese label (preferred or alternative), and specialties are shown with their Japanese label where one exists, otherwise in English.
 
-*10 rows, 1.1 s*
+*10 rows, 1.0 s*
 
 | 専門分野 | 処方件数 | 処方医数 |
 |---|---|---|
@@ -419,7 +435,7 @@
 
 [queries/sglt2-vs-glp1-by-specialty.rq](../queries/sglt2-vs-glp1-by-specialty.rq): SGLT2 vs GLP-1 claims by prescriber primary specialty (Connecticut, Medicare Part D 2024). Works with reasoning OFF: the class roll-up uses the skos:broader* property path, so tirzepatide (dual GIP/GLP-1) counts as GLP-1 and combination products count for every class they contain. sglt2SharePct = SGLT2 claims as a percentage of SGLT2 + GLP-1 claims.
 
-*72 rows, 1.0 s*
+*72 rows, 0.6 s*
 
 | specialty | prescribers | sglt2Claims | glp1Claims | sglt2SharePct |
 |---|---|---|---|---|

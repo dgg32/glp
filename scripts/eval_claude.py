@@ -151,6 +151,17 @@ TREND_QUESTIONS = {
 }
 
 
+def duckdb_glp1_categories():
+    """GLP-1 products per Japanese category (薬効分類, 3 digits) in the local DuckDB file, as jp_ground_truth."""
+    import duckdb
+    con = duckdb.connect(str(ROOT / "data" / "duckdb" / "glp.duckdb"), read_only=True)
+    rows = con.execute("""SELECT LEFT(p.JP_CLASS_CODE, 3), COUNT(*) FROM JP.PRODUCT p
+        JOIN JP.PRODUCT_CLASS pc ON pc.PRODUCT_ID = p.PRODUCT_ID WHERE pc.CLASS_ID = 'GLP1ReceptorAgonist' GROUP BY 1""")
+    out = {k: int(v) for k, v in rows.fetchall()}
+    con.close()
+    return out
+
+
 def trend_ground_truth():
     """Plain SQL on the DuckDB tables: per product and month, FY2024 from the graph's month cells at the FY2024
     price, FY2025 from the 12th release's national totals at the FY2025 price; masked cells count as 0."""
@@ -244,9 +255,10 @@ def score(qid, t, x, text, sqls):
     if qid == "jp-bi-share":
         return {"share": has_share_text(text, t["bi_sglt2_share"])}
     if qid == "jp-glp1-cat":
+        # runs saved before ontology 0.7.0 have no counts in their truth: the graph then held 23 and 2
+        cats = t.get("glp1_categories", {"249": 23, "396": 2})
         return {"both_categories": "249" in text and "396" in text,
-                "counts_23_2": (has(text_numbers(text), 23) and has(text_numbers(text), 2))
-                               or table_counts(text) == {"249": 23, "396": 2}}
+                "counts": all(has(text_numbers(text), n) for n in cats.values()) or table_counts(text) == cats}
     if qid == "jp-mounjaro":
         return {"monthly_totals": all(has_yen(text_numbers(text), t["mounjaro"][m]) for m in ("2024-04", "2025-03"))}
     if qid == "jp-age":
@@ -339,6 +351,9 @@ def main():
             extra["jp_bi_sglt2_share"] = json.loads((source.parent / "claude-eval-jp-native.json").read_text())[
                 "truth"]["bi_sglt2_share"]
         print(f"ground truth from {source.name} (Snowflake, {reference['at']})")
+        if args.model == "jp":  # the graph gained 5 GLP-1 products in 249 with ontology 0.7.0: count them here
+            truth["glp1_categories"] = duckdb_glp1_categories()
+            print(f"GLP-1 products per Japanese category from DuckDB: {truth['glp1_categories']}")
     pool = TREND_QUESTIONS if args.model == "trend" else {
         q: text for q, (text, _) in (QUESTIONS if args.model == "us" else JP_QUESTIONS).items()}
     questions = {q: text for q, text in pool.items() if not args.only or q == args.only}

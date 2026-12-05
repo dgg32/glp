@@ -23,8 +23,9 @@ With --model jp, the Japan questions on JAPAN_MARKET (NDB Open Data), all in Jap
   jp-tokyo       「東京都で処方された糖尿病治療薬の金額は？」     value right (prefecture cells, all settings)
   jp-bi-share    「日本ベーリンガーインゲルハイムのSGLT2阻害薬シェアは？」  share right (the subsidiary resolved
                                                                  to its corporate group)
-  jp-glp1-cat    「GLP-1受容体作動薬は薬効分類のどこに入っている？」  both 249 and 396 named; 23 products in 249,
-                                                                 2 in 396 (counted, or listed one per row)
+  jp-glp1-cat    「GLP-1受容体作動薬は薬効分類のどこに入っている？」  both 249 and 396 named; the GLP-1 products in each
+                                                                 (28 and 2 since ontology 0.7.0; counted, or
+                                                                 listed one per row)
   jp-mounjaro    「マンジャロの月別の金額の推移は？」              April 2024 and March 2025 totals right, or
                                                                  at least right when its rows are added up
   jp-age         「75歳以上の患者への割合が最も高い薬効群は？」    the drug class with the highest share first
@@ -176,7 +177,11 @@ def jp_ground_truth(cur):
           AND (SELECT COUNT(*) FROM GLP.VOCAB.CLASS_ANCESTOR a WHERE a.CLASS_ID = c.CLASS_ID) = 3
         GROUP BY 1 ORDER BY SHARE DESC LIMIT 1""")[0]
     labels = dict(one("SELECT PREF_LABEL_EN, PREF_LABEL_JA FROM GLP.VOCAB.THERAPEUTIC_CLASS"))
-    return {"tokyo": float(tokyo), "bi_sglt2_share": float(sglt2[BI]) / float(sum(sglt2.values())),
+    # GLP-1 products per Japanese category (薬効分類, 3 digits); JP.PRODUCT_CLASS holds the class closure
+    glp1_categories = dict(one("""SELECT LEFT(p.JP_CLASS_CODE, 3), COUNT(*) FROM GLP.JP.PRODUCT p
+        JOIN GLP.JP.PRODUCT_CLASS pc ON pc.PRODUCT_ID = p.PRODUCT_ID WHERE pc.CLASS_ID = 'GLP1ReceptorAgonist' GROUP BY 1"""))
+    return {"glp1_categories": {k: int(v) for k, v in glp1_categories.items()},
+            "tokyo": float(tokyo), "bi_sglt2_share": float(sglt2[BI]) / float(sum(sglt2.values())),
             "mounjaro": {m: float(v) for m, v in mounjaro.items()},
             "oldest_class": [oldest[0], labels[oldest[0]]], "oldest_share": float(oldest[1])}
 
@@ -216,7 +221,8 @@ JP_QUESTIONS = {
         "share": has_share(numbers(rows), t["bi_sglt2_share"])}),
     "jp-glp1-cat": ("GLP-1受容体作動薬は薬効分類のどこに入っている？", lambda t, sql, rows: {
         "both_categories": {"249", "396"} <= set(jp_categories(rows)),
-        "counts_23_2": {23.0, 2.0} <= set(numbers(rows)) or jp_categories(rows) == {"249": 23, "396": 2},
+        "counts": {float(n) for n in t.get("glp1_categories", {"249": 23, "396": 2}).values()} <= set(numbers(rows))
+                  or jp_categories(rows) == t.get("glp1_categories", {"249": 23, "396": 2}),
         "japanese_labels": any(JAPANESE.search(x) for x in texts(rows))}),
     "jp-mounjaro": ("マンジャロの月別の金額の推移は？", lambda t, sql, rows: {
         "monthly_totals": all(has_yen(numbers(rows), t["mounjaro"][m]) for m in ("2024-04", "2025-03")),

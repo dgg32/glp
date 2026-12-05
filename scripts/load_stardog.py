@@ -29,7 +29,7 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-from rdflib import Graph, Namespace
+from rdflib import Graph, Namespace, URIRef
 from rdflib.compare import isomorphic
 from shacl_message import english  # noqa: E402
 
@@ -114,14 +114,28 @@ class Stardog:
         return {b["g"]["value"]: int(b["n"]["value"]) for b in json.loads(body)["results"]["bindings"]}
 
 
+def shape_iris():
+    """The top-level shapes of the local shapes file (the ones loaded into SHAPES_GRAPH), all IRIs."""
+    g = Graph().parse(ROOT / "shapes" / "diabetes-market-shapes.ttl")
+    targets = (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf, SH.target)
+    shapes = {s for t in targets for s in g.subjects(t, None)}
+    if not shapes or any(not isinstance(s, URIRef) for s in shapes):
+        sys.exit("every top-level shape needs an IRI: the gate validates shape by shape")
+    return sorted(str(s) for s in shapes)
+
+
 def gate(sd, tx):
-    """SHACL violations in the transaction's uncommitted state: {message: count}."""
-    query = f"VALIDATE ALL USING SHAPES GRAPH <{SHAPES_GRAPH}>"
-    report = Graph().parse(data=sd.call(f"/{tx}/query?" + urllib.parse.urlencode({"query": query}),
-                                        method="GET", accept="text/turtle"), format="turtle")
+    """SHACL violations in the transaction's uncommitted state: {message: count}.
+    One VALIDATE per shape: all 16 shapes in one query (USING SHAPES GRAPH) exceeded Stardog Cloud's 5-minute query
+    cap with shapes 0.6.0 (2026-12-05), while the shapes one by one take about 50 s in all. A shape IRI that Stardog
+    does not find comes back as a violation, so a missing shape fails the gate instead of passing it."""
     out = defaultdict(int)
-    for r in report.subjects(SH.resultSeverity, SH.Violation):
-        out[str(english(report, r) or report.value(r, SH.sourceConstraintComponent))] += 1
+    for shape in shape_iris():
+        query = f"VALIDATE ALL USING SHAPES <{shape}>"
+        report = Graph().parse(data=sd.call(f"/{tx}/query?" + urllib.parse.urlencode({"query": query}),
+                                            method="GET", accept="text/turtle"), format="turtle")
+        for r in report.subjects(SH.resultSeverity, SH.Violation):
+            out[str(english(report, r) or report.value(r, SH.sourceConstraintComponent))] += 1
     return dict(out)
 
 

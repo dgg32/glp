@@ -554,3 +554,21 @@ imported by URL and are not in the local clone).
   (GLP-1 products under 249: 23 -> 28), recorded as a known change against the frozen Stardog results
   (`tests/stardog-reference-changes.json`). `load_ndb_monthly.py` check 5 retired (checks 1 and 2 and SHACL P1 now
   catch everything it caught), check 9 added (graph prices per year = each release's).
+
+## 2026-12-05: The Stardog SHACL gate validates shape by shape
+
+The first push of ontology 0.7.0 / shapes 0.6.0 failed inside the transaction: `VALIDATE ALL USING SHAPES GRAPH <shapes>`
+(all 16 shapes, 67 rules, in one query) exceeded Stardog Cloud's 5-minute query cap. Stardog cancelled the query and
+dropped the transaction, so the database stayed at 0.6.0. Validated one shape per query (`VALIDATE ALL USING SHAPES
+<shape>`), the same shapes take about 50 s in all (QuantitySliceShape 28 s, every other shape under 4 s, timed
+read-only on the 0.6.0 data). `load_stardog.gate` and `validate.py` now loop over the shapes of the shapes file and
+merge the results. A shape IRI that Stardog does not find comes back as a violation, so a missing shape fails the gate.
+Every top-level shape must be an IRI: the gate refuses to run otherwise.
+
+Stardog also puts only one of a rule's two messages (@en, @ja) into a result, for some rules (H5, C13) the Japanese
+one. `shacl_message.english` maps a Japanese message back to the English message with the same rule id from the shapes
+file, so reports and the fire test (`tests/test_shapes_stardog.py`) compare English text.
+
+The second push passed the gate (0 violations) and committed: 738,547 triples. `validate.py`: 0 violations, 17 warnings,
+130 info, as before. `run_queries.py`: the only changed result is GLP-1 products under 249 (23 → 28, the known change).
+

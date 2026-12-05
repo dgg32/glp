@@ -1,7 +1,8 @@
 """Validate the knowledge graph in Stardog against the SHACL shapes and summarize the report.
 
-Runs `VALIDATE ALL USING SHAPES GRAPH <.../graph/shapes>` over the API (credentials in .env),
-saves the full SHACL report to data/validation/, and writes docs/validation-report.md:
+Runs `VALIDATE ALL USING SHAPES <shape>` over the API (credentials in .env) for each shape of the shapes file, one
+query per shape (all shapes in one query exceed Stardog Cloud's 5-minute cap since shapes 0.6.0; see load_stardog.gate),
+saves the merged SHACL report to data/validation/, and writes docs/validation-report.md:
 results grouped by severity and message, with counts and example focus nodes.
 
 Exit code 1 if any sh:Violation is found, so it can gate a pipeline.
@@ -17,7 +18,7 @@ from pathlib import Path
 from rdflib import Graph, Namespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from load_stardog import Stardog, settings  # noqa: E402
+from load_stardog import Stardog, settings, shape_iris  # noqa: E402
 from shacl_message import english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,15 +35,18 @@ def short(node):
 
 def main():
     sd = Stardog(settings())
-    query = f"VALIDATE ALL USING SHAPES GRAPH <{SHAPES_GRAPH}>"
-    body = sd.call("/query?" + urllib.parse.urlencode({"query": query}), method="GET", accept="text/turtle")
+    g = Graph()
+    for shape in shape_iris():
+        query = f"VALIDATE ALL USING SHAPES <{shape}>"
+        g.parse(data=sd.call("/query?" + urllib.parse.urlencode({"query": query}), method="GET", accept="text/turtle"),
+                format="turtle")
+    body = g.serialize(format="turtle")
 
     out_dir = ROOT / "data" / "validation"
     out_dir.mkdir(parents=True, exist_ok=True)
     report_path = out_dir / f"report-{date.today().isoformat()}.ttl"
     report_path.write_text(body)
 
-    g = Graph().parse(data=body, format="turtle")
     groups = defaultdict(list)
     for r in g.subjects(SH.resultSeverity, None):
         severity = str(g.value(r, SH.resultSeverity)).split("#")[-1]
