@@ -1454,7 +1454,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:IntermediateShape sh:sparql: A generated intermediate needs the inputs it was derived from and the script run that generated it.",
+  "item": "dms:IntermediateShape sh:sparql: L2: A generated intermediate needs the inputs it was derived from and the script run that generated it.",
   "verdict": "excluded",
   "where": "-",
   "note": "No node in the model is a target: the provenance graph is not loaded into Neo4j.",
@@ -1462,7 +1462,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:JapaneseProductShape sh:sparql: Product flagged both generic (NDB) and originator (price list).",
+  "item": "dms:JapaneseProductShape sh:sparql: JP8: The first three digits of the YJ code must be the product's therapeutic category.",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -1470,7 +1470,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:JapaneseProductShape sh:sparql: The first three digits of the YJ code must be the product's therapeutic category.",
+  "item": "dms:JapaneseProductShape sh:sparql: JP9: Product flagged both generic (NDB) and originator (price list).",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -1630,7 +1630,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:LineageHashShape sh:sparql: A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash.",
+  "item": "dms:LineageHashShape sh:sparql: L1: A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash.",
   "verdict": "excluded",
   "where": "-",
   "note": "No node in the model is a target: the provenance graph is not loaded into Neo4j.",
@@ -1640,25 +1640,9 @@
   "source": "SHACL",
   "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass",
   "verdict": "enforced",
-  "where": "nodes.TherapeuticClass.properties.prefLabel_zh.must_exist",
-  "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
-  "unit": "dms:MultilingualShape property 0 (skos:prefLabel)"
- },
- {
-  "source": "SHACL",
-  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance",
-  "verdict": "enforced",
-  "where": "nodes.Substance.properties.prefLabel_zh.must_exist",
-  "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
-  "unit": "dms:MultilingualShape property 0 (skos:prefLabel)"
- },
- {
-  "source": "SHACL",
-  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass",
-  "verdict": "enforced",
   "where": "nodes.TherapeuticClass.properties.prefLabel_ja.must_exist",
   "note": "One property per language turns 'needs a ja label' into an EXISTS constraint.",
-  "unit": "dms:MultilingualShape property 1 (skos:prefLabel)"
+  "unit": "dms:MultilingualShape property 0 (skos:prefLabel)"
  },
  {
   "source": "SHACL",
@@ -1666,6 +1650,22 @@
   "verdict": "enforced",
   "where": "nodes.Substance.properties.prefLabel_ja.must_exist",
   "note": "One property per language turns 'needs a ja label' into an EXISTS constraint.",
+  "unit": "dms:MultilingualShape property 0 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass",
+  "verdict": "enforced",
+  "where": "nodes.TherapeuticClass.properties.prefLabel_zh.must_exist",
+  "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
+  "unit": "dms:MultilingualShape property 1 (skos:prefLabel)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance",
+  "verdict": "enforced",
+  "where": "nodes.Substance.properties.prefLabel_zh.must_exist",
+  "note": "One property per language turns 'needs a zh label' into an EXISTS constraint.",
   "unit": "dms:MultilingualShape property 1 (skos:prefLabel)"
  },
  {
@@ -1918,35 +1918,11 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:PrescriptionShape dm:totalClaims sh:minInclusive",
-  "verdict": "carried",
-  "where": "nodes.Prescription.properties.totalClaims",
-  "note": "No native field (value ranges and property comparisons ride in custom data).",
-  "unit": "dms:PrescriptionShape property 7 (dm:totalClaims)"
- },
- {
-  "source": "SHACL",
-  "item": "dms:PrescriptionShape dm:totalClaims sh:lessThanOrEquals",
-  "verdict": "carried",
-  "where": "nodes.Prescription.properties.totalClaims",
-  "note": "No native field (value ranges and property comparisons ride in custom data).",
-  "unit": "dms:PrescriptionShape property 8 (dm:totalClaims)"
- },
- {
-  "source": "SHACL",
-  "item": "dms:PrescriptionShape dm:totalClaims sh:datatype",
-  "verdict": "enforced",
-  "where": "nodes.Prescription.constraints.prescription-totalclaims-type",
-  "note": "PROPERTY_TYPE INTEGER.",
-  "unit": "dms:PrescriptionShape property 9 (dm:totalClaims)"
- },
- {
-  "source": "SHACL",
   "item": "dms:PrescriptionShape dm:totalClaims sh:minCount",
   "verdict": "enforced",
   "where": "nodes.Prescription.properties.totalClaims.must_exist",
   "note": "EXISTS constraint.",
-  "unit": "dms:PrescriptionShape property 10 (dm:totalClaims)"
+  "unit": "dms:PrescriptionShape property 7 (dm:totalClaims)"
  },
  {
   "source": "SHACL",
@@ -1954,6 +1930,30 @@
   "verdict": "mechanism",
   "where": "nodes.Prescription.properties.totalClaims",
   "note": "A property holds one value unless typed as a LIST.",
+  "unit": "dms:PrescriptionShape property 7 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:datatype",
+  "verdict": "enforced",
+  "where": "nodes.Prescription.constraints.prescription-totalclaims-type",
+  "note": "PROPERTY_TYPE INTEGER.",
+  "unit": "dms:PrescriptionShape property 8 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
+  "unit": "dms:PrescriptionShape property 9 (dm:totalClaims)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalClaims sh:lessThanOrEquals",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalClaims",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
   "unit": "dms:PrescriptionShape property 10 (dm:totalClaims)"
  },
  {
@@ -1974,19 +1974,11 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:PrescriptionShape dm:totalDrugCost sh:minInclusive",
-  "verdict": "carried",
-  "where": "nodes.Prescription.properties.totalDrugCost",
-  "note": "No native field (value ranges and property comparisons ride in custom data).",
-  "unit": "dms:PrescriptionShape property 12 (dm:totalDrugCost)"
- },
- {
-  "source": "SHACL",
   "item": "dms:PrescriptionShape dm:totalDrugCost sh:minCount",
   "verdict": "enforced",
   "where": "nodes.Prescription.properties.totalDrugCost.must_exist",
   "note": "EXISTS constraint.",
-  "unit": "dms:PrescriptionShape property 13 (dm:totalDrugCost)"
+  "unit": "dms:PrescriptionShape property 12 (dm:totalDrugCost)"
  },
  {
   "source": "SHACL",
@@ -1994,6 +1986,14 @@
   "verdict": "enforced",
   "where": "nodes.Prescription.constraints.prescription-totaldrugcost-type",
   "note": "PROPERTY_TYPE FLOAT.",
+  "unit": "dms:PrescriptionShape property 12 (dm:totalDrugCost)"
+ },
+ {
+  "source": "SHACL",
+  "item": "dms:PrescriptionShape dm:totalDrugCost sh:minInclusive",
+  "verdict": "carried",
+  "where": "nodes.Prescription.properties.totalDrugCost",
+  "note": "No native field (value ranges and property comparisons ride in custom data).",
   "unit": "dms:PrescriptionShape property 13 (dm:totalDrugCost)"
  },
  {
@@ -2006,7 +2006,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:ProductShape sh:sparql: The combination flag does not match the number of active substances.",
+  "item": "dms:ProductShape sh:sparql: P6: The combination flag does not match the number of active substances.",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -2086,7 +2086,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:QuantitySliceShape sh:sparql: A slice needs one observation per prefecture (47), month (12) or sex-age band (42).",
+  "item": "dms:QuantitySliceShape sh:sparql: Q5: A slice needs one observation per prefecture (47), month (12) or sex-age band (42).",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -2094,7 +2094,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:QuantitySliceShape sh:sparql: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables).",
+  "item": "dms:QuantitySliceShape sh:sparql: Q6: The cells add up to more than the national total, or, with no cell masked, not to the total.",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -2102,7 +2102,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:QuantitySliceShape sh:sparql: The cells add up to more than the national total, or, with no cell masked, not to the total.",
+  "item": "dms:QuantitySliceShape sh:sparql: Q7: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables).",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -2206,7 +2206,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:SubstanceShape sh:sparql: A substance is in exactly one most specific therapeutic class.",
+  "item": "dms:SubstanceShape sh:sparql: V7: A substance is in exactly one most specific therapeutic class.",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",
@@ -2214,7 +2214,7 @@
  },
  {
   "source": "SHACL",
-  "item": "dms:SubstanceShape sh:sparql: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it.",
+  "item": "dms:SubstanceShape sh:sparql: V8: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it.",
   "verdict": "excluded",
   "where": "custom data (text only)",
   "note": "No SPARQL machinery; the query rides as text.",

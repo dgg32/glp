@@ -21,7 +21,7 @@ TEST_GRAPH = "https://dgg32.github.io/glp/graph/test-broken-examples"
 SHAPES_GRAPH = "https://dgg32.github.io/glp/graph/shapes"
 
 shapes = Graph().parse(ROOT / "shapes" / "diabetes-market-shapes.ttl")
-expected = {str(m) for m in shapes.objects(None, SH.message)}
+expected = {str(m) for m in shapes.objects(None, SH.message) if m.language == "en"}
 
 sd = Stardog(settings())
 graph_param = urllib.parse.urlencode({"graph-uri": TEST_GRAPH})
@@ -39,7 +39,7 @@ finally:
     sd.call(f"/{tx}/clear?{graph_param}")
     sd.call(f"/transaction/commit/{tx}")
 
-fired = {str(m) for m in report.objects(None, SH.resultMessage)}
+fired = {str(m) for m in report.objects(None, SH.resultMessage)}  # language tags may be lost
 missing = sorted(expected - fired)
 print(f"{len(expected & fired)} of {len(expected)} rules fired")
 for m in missing:

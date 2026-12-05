@@ -120,6 +120,9 @@ jpc:39 a skos:Concept,
         "其他代谢类药物"@zh .
 
 <https://dgg32.github.io/glp/vocab/jp-drug-class> a skos:ConceptScheme ;
+    rdfs:label "Japanese therapeutic categories (薬効分類)"@en,
+        "薬効分類"@ja,
+        "日本药效分类"@zh ;
     dcterms:creator "Sixing Huang" ;
     dcterms:description "The therapeutic categories of the Japan Standard Commodity Classification that the diabetes drugs in NDB Open Data are filed under, with SKOS mapping links to the ATC-based therapeutic class scheme. The mappings are computed from the products (scripts/build_ndb.py), not asserted by hand."@en ;
     dcterms:modified "2026-12-05"^^xsd:date ;

@@ -19,9 +19,10 @@
 
 <https://dgg32.github.io/glp/shapes> a owl:Ontology ;
     dcterms:title "SHACL shapes for the Diabetes Drug Market knowledge graph"@en ;
-    owl:versionIRI <https://dgg32.github.io/glp/shapes/0.4.0> ;
-    owl:versionInfo "0.4.0" ;
-    owl:priorVersion <https://dgg32.github.io/glp/shapes/0.3.0> ;
+    owl:versionIRI <https://dgg32.github.io/glp/shapes/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    owl:priorVersion <https://dgg32.github.io/glp/shapes/0.4.0> ;
+    skos:changeNote "0.5.0 (2026-12-05): messages only, no constraint changes. Every rule's message starts with a rule id by section (V vocabulary, P products, JP Japanese products, Q NDB slices and cells, H prescribers, C claims, L lineage), so a report groups by rule, and comes in English (@en) and Japanese (@ja; curated, pending native-speaker review). Messages were untagged before. Scripts that count results by message read the English one."@en ;
     skos:changeNote "0.4.0 (2026-11-05): lineage. Every input of a derivation in the project's own namespaces (source snapshot, curated or generated file, named graph) carries a sha256 content hash, and every generated intermediate records what it was derived from and the script run that generated it. Inputs outside the project (web pages a concept scheme cites) are not checked."@en ;
     skos:changeNote "0.3.0 (2026-10-25): Japan (NDB Open Data). A substance needs RxNorm or, where RxNorm does not have it, UMLS. A product needs exactly one of a CMS generic name (US) and a YJ code (Japan). New shapes for Japanese products, quantity slices and their observations: masked XOR value for cells and totals, the masking threshold, completeness (47 prefectures, 12 months, 42 sex-age bands per slice) and the sum of the cells against the national total."@en ;
     skos:changeNote "0.2.0 (2026-10-20): the substance class rule no longer uses sh:maxCount 1, which the ontology's property chain broke under reasoning. It is split into 'A substance needs a therapeutic class.' (sh:minCount 1) and a SPARQL constraint that counts only the most specific classes, so the shapes give the same result with reasoning off and on. 38 rules (was 37)."@en ;
@@ -43,16 +44,16 @@ dms:ConceptShape a sh:NodeShape ;
     sh:property [
         sh:path skos:prefLabel ;
         sh:uniqueLang true ;
-        sh:message "A concept has at most one preferred label per language." ] ;
+        sh:message "V1: A concept has at most one preferred label per language."@en , "V1: 概念の優先ラベルは各言語で1つまでです。"@ja ] ;
     sh:property [
         sh:path skos:prefLabel ;
         sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ;
         sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
-        sh:message "A concept needs exactly one English preferred label." ] ;
+        sh:message "V2: A concept needs exactly one English preferred label."@en , "V2: 概念には英語の優先ラベルがちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path skos:inScheme ;
         sh:minCount 1 ;
-        sh:message "A concept must belong to a concept scheme." ] .
+        sh:message "V3: A concept must belong to a concept scheme."@en , "V3: 概念はいずれかの概念スキームに属していなければなりません。"@ja ] .
 
 dms:MultilingualShape a sh:NodeShape ;
     sh:name "multilingual drug vocabulary" ;
@@ -61,11 +62,11 @@ dms:MultilingualShape a sh:NodeShape ;
     sh:property [
         sh:path skos:prefLabel ;
         sh:qualifiedValueShape [ sh:languageIn ( "ja" ) ] ; sh:qualifiedMinCount 1 ;
-        sh:message "Missing Japanese preferred label." ] ;
+        sh:message "V4: Missing Japanese preferred label."@en , "V4: 日本語の優先ラベルがありません。"@ja ] ;
     sh:property [
         sh:path skos:prefLabel ;
         sh:qualifiedValueShape [ sh:languageIn ( "zh" ) ] ; sh:qualifiedMinCount 1 ;
-        sh:message "Missing Chinese preferred label." ] .
+        sh:message "V5: Missing Chinese preferred label."@en , "V5: 中国語の優先ラベルがありません。"@ja ] .
 
 dms:SubstanceShape a sh:NodeShape ;
     sh:name "active substance" ;
@@ -74,11 +75,11 @@ dms:SubstanceShape a sh:NodeShape ;
         sh:path dm:inTherapeuticClass ;
         sh:minCount 1 ;
         sh:class dm:TherapeuticClass ;
-        sh:message "A substance needs a therapeutic class." ] ;
+        sh:message "V6: A substance needs a therapeutic class."@en , "V6: 有効成分には薬効群が必要です。"@ja ] ;
     # Not sh:maxCount 1: with reasoning on, the property chain adds every ancestor class. Counting only the
     # classes with no narrower class of the same substance gives the same answer with reasoning off and on.
     sh:sparql [
-        sh:message "A substance is in exactly one most specific therapeutic class." ;
+        sh:message "V7: A substance is in exactly one most specific therapeutic class."@en , "V7: 有効成分が属する最も詳細な薬効群は、ちょうど1つです。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this WHERE {
@@ -91,7 +92,7 @@ dms:SubstanceShape a sh:NodeShape ;
     # SPARQL rather than sh:qualifiedValueShape + sh:pattern: Stardog 12 does not apply sh:pattern to IRIs there.
     # RxNorm covers US drugs only; for substances marketed only in Japan, UMLS is the identifier of record.
     sh:sparql [
-        sh:message "A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it." ;
+        sh:message "V8: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it."@en , "V8: 有効成分にはRxNormへのexactMatch（RxNormにない場合はUMLSへのexactMatch）が必要です。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this WHERE {
@@ -113,27 +114,27 @@ dms:ProductShape a sh:NodeShape ;
         sh:path dm:hasActiveSubstance ;
         sh:minCount 1 ;
         sh:class dm:Substance ;
-        sh:message "A product must have at least one active substance from the substance vocabulary." ] ;
+        sh:message "P1: A product must have at least one active substance from the substance vocabulary."@en , "P1: 製品には、成分語彙にある有効成分が少なくとも1つ必要です。"@ja ] ;
     sh:property [
         sh:path rdfs:label ;
         sh:minCount 1 ; sh:uniqueLang true ;
-        sh:message "A product needs one name per language." ] ;
+        sh:message "P2: A product needs one name per language."@en , "P2: 製品名は言語ごとに1つです。"@ja ] ;
     sh:property [
         sh:path dm:cmsGenericName ;
         sh:maxCount 1 ;
-        sh:message "A product has at most one CMS generic name." ] ;
+        sh:message "P3: A product has at most one CMS generic name."@en , "P3: 製品のCMS一般名は1つまでです。"@ja ] ;
     sh:property [
         sh:path dm:hasIndication ;
         sh:minCount 1 ;
         sh:class dm:Indication ;
-        sh:message "A product needs at least one indication." ] ;
+        sh:message "P4: A product needs at least one indication."@en , "P4: 製品には適応症が少なくとも1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:manufacturedBy ;
         sh:maxCount 1 ;
         sh:severity sh:Warning ;
-        sh:message "Product has more than one manufacturer (application holder) on record." ] ;
+        sh:message "P5: Product has more than one manufacturer (application holder) on record."@en , "P5: 製品に複数の製造販売業者（承認保有者）が登録されています。"@ja ] ;
     sh:sparql [
-        sh:message "The combination flag does not match the number of active substances." ;
+        sh:message "P6: The combination flag does not match the number of active substances."@en , "P6: 配合剤フラグが有効成分の数と一致しません。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this ?value WHERE {
@@ -151,7 +152,7 @@ dms:ProductSourceShape a sh:NodeShape ;
         [ sh:path dm:cmsGenericName ; sh:minCount 1 ]
         [ sh:path dm:yjCode ; sh:minCount 1 ]
     ) ;
-    sh:message "A product needs either a CMS generic name (US) or a YJ code (Japan), not both." .
+    sh:message "P7: A product needs either a CMS generic name (US) or a YJ code (Japan), not both."@en , "P7: 製品には、CMS一般名（米国）とYJコード（日本）のどちらか一方だけが必要です。"@ja .
 
 dms:JapaneseProductShape a sh:NodeShape ;
     sh:name "medicinal product (Japan)" ;
@@ -160,39 +161,39 @@ dms:JapaneseProductShape a sh:NodeShape ;
         sh:path dm:yjCode ;
         sh:maxCount 1 ;
         sh:pattern "^[0-9]{7}[A-Z][0-9A-Z]{4}$" ;
-        sh:message "A YJ code is 12 characters: 7 digits, a dosage form letter, 4 characters." ] ;
+        sh:message "JP1: A YJ code is 12 characters: 7 digits, a dosage form letter, 4 characters."@en , "JP1: YJコードは12文字です（数字7桁、剤形を表す英字1文字、4文字）。"@ja ] ;
     sh:property [
         sh:path dm:receiptCode ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:pattern "^[0-9]{9}$" ;
-        sh:message "A Japanese product needs exactly one receipt code of 9 digits." ] ;
+        sh:message "JP2: A Japanese product needs exactly one receipt code of 9 digits."@en , "JP2: 日本の製品には、レセプト電算処理システムの医薬品コード（9桁）がちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:nhiPrice ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
-        sh:message "A Japanese product needs exactly one positive NHI price." ] ;
+        sh:message "JP3: A Japanese product needs exactly one positive NHI price."@en , "JP3: 日本の製品には正の薬価がちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:dispensingUnit ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:message "A Japanese product needs exactly one dispensing unit." ] ;
+        sh:message "JP4: A Japanese product needs exactly one dispensing unit."@en , "JP4: 日本の製品には単位がちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:isGeneric ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:datatype xsd:boolean ;
-        sh:message "A Japanese product needs exactly one generic flag." ] ;
+        sh:message "JP5: A Japanese product needs exactly one generic flag."@en , "JP5: 日本の製品には後発品フラグがちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:routeOfAdministration ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:in ( "oral" "injection" ) ;
-        sh:message "The route of administration is 'oral' or 'injection' (the NDB table family)." ] ;
+        sh:message "JP6: The route of administration is 'oral' or 'injection' (the NDB table family)."@en , "JP6: 投与経路は「oral」（内服）か「injection」（注射）です（NDBの表の区分）。"@ja ] ;
     sh:property [
         sh:path dm:inJapaneseDrugClass ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class dm:JapaneseDrugClass ;
-        sh:message "A Japanese product is in exactly one Japanese therapeutic category." ] ;
+        sh:message "JP7: A Japanese product is in exactly one Japanese therapeutic category."@en , "JP7: 日本の製品は、ちょうど1つの薬効分類に属します。"@ja ] ;
     sh:sparql [
-        sh:message "The first three digits of the YJ code must be the product's therapeutic category." ;
+        sh:message "JP8: The first three digits of the YJ code must be the product's therapeutic category."@en , "JP8: YJコードの先頭3桁は、製品の薬効分類と一致しなければなりません。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this ?value WHERE {
@@ -201,7 +202,7 @@ dms:JapaneseProductShape a sh:NodeShape ;
             }""" ] ;
     sh:sparql [
         sh:severity sh:Info ;
-        sh:message "Product flagged both generic (NDB) and originator (price list)." ;
+        sh:message "JP9: Product flagged both generic (NDB) and originator (price list)."@en , "JP9: 後発品（NDB）と先発品（薬価基準）の両方のフラグが立っています。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this WHERE { $this dm:isGeneric true ; dm:isOriginator true }""" ] .
@@ -217,25 +218,25 @@ dms:QuantitySliceShape a sh:NodeShape ;
         sh:path dm:aboutProduct ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class dm:MedicinalProduct ;
-        sh:message "A slice is about exactly one medicinal product." ] ;
+        sh:message "Q1: A slice is about exactly one medicinal product."@en , "Q1: スライスは、ちょうど1つの医薬品についてのものです。"@ja ] ;
     sh:property [
         sh:path dm:careSetting ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class dm:CareSetting ;
-        sh:message "A slice has exactly one care setting." ] ;
+        sh:message "Q2: A slice has exactly one care setting."@en , "Q2: スライスの診療区分はちょうど1つです。"@ja ] ;
     sh:property [
         sh:path qb:sliceStructure ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:in ( <https://dgg32.github.io/glp/data/ndb/key/prefecture> <https://dgg32.github.io/glp/data/ndb/key/month> <https://dgg32.github.io/glp/data/ndb/key/sex-age> ) ;
-        sh:message "A slice is broken down by exactly one of prefecture, month or sex-age band." ] ;
+        sh:message "Q3: A slice is broken down by exactly one of prefecture, month or sex-age band."@en , "Q3: スライスの内訳は、都道府県別・診療月別・性年齢別のいずれか1つです。"@ja ] ;
     sh:property [
         sh:path dm:totalQuantity ;
         sh:maxCount 1 ;
         sh:datatype xsd:decimal ;
         sh:minInclusive 0 ;
-        sh:message "The national total is one non-negative decimal." ] ;
+        sh:message "Q4: The national total is one non-negative decimal."@en , "Q4: 総計は0以上の小数値1つです。"@ja ] ;
     sh:sparql [
-        sh:message "A slice needs one observation per prefecture (47), month (12) or sex-age band (42)." ;
+        sh:message "Q5: A slice needs one observation per prefecture (47), month (12) or sex-age band (42)."@en , "Q5: スライスには、都道府県（47）、診療月（12）、性年齢区分（42）ごとに観測値が1つずつ必要です。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this (?n AS ?value) WHERE {
@@ -247,7 +248,7 @@ dms:QuantitySliceShape a sh:NodeShape ;
               FILTER (?n != ?expected)
             }""" ] ;
     sh:sparql [
-        sh:message "The cells add up to more than the national total, or, with no cell masked, not to the total." ;
+        sh:message "Q6: The cells add up to more than the national total, or, with no cell masked, not to the total."@en , "Q6: セルの合計が総計を超えています。または、秘匿されたセルがないのに総計と一致しません。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this (?sum AS ?value) WHERE {
@@ -259,7 +260,7 @@ dms:QuantitySliceShape a sh:NodeShape ;
               FILTER (?sum > ?total + 0.01 || (?masked = 0 && ABS(?sum - ?total) > 0.01))
             }""" ] ;
     sh:sparql [
-        sh:message "An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables)." ;
+        sh:message "Q7: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables)."@en , "Q7: 秘匿されていないセルは、0か秘匿の閾値（内服1,000、注射400）以上です。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this ?value WHERE {
@@ -274,7 +275,7 @@ dms:SliceTotalShape a sh:NodeShape ;
         [ sh:path dm:totalQuantity ; sh:minCount 1 ]
         [ sh:path sdmx-attribute:confStatus ; sh:hasValue sdmx-code:confStatus-C ]
     ) ;
-    sh:message "Either the national total is present or it is flagged as masked (exactly one of the two)." .
+    sh:message "Q8: Either the national total is present or it is flagged as masked (exactly one of the two)."@en , "Q8: 総計があるか、秘匿フラグが立っているか、どちらか一方です。"@ja .
 
 dms:ObservationShape a sh:NodeShape ;
     sh:name "observation (one NDB table cell)" ;
@@ -284,13 +285,13 @@ dms:ObservationShape a sh:NodeShape ;
         sh:maxCount 1 ;
         sh:datatype xsd:decimal ;
         sh:minInclusive 0 ;
-        sh:message "A quantity is one non-negative decimal." ] ;
+        sh:message "Q9: A quantity is one non-negative decimal."@en , "Q9: 数量は0以上の小数値1つです。"@ja ] ;
     # Like the CMS beneficiary count: a value is present OR it is flagged masked, never both, never neither.
     sh:xone (
         [ sh:path dm:quantity ; sh:minCount 1 ]
         [ sh:path sdmx-attribute:confStatus ; sh:hasValue sdmx-code:confStatus-C ]
     ) ;
-    sh:message "Either the quantity is present or the cell is flagged as masked (exactly one of the two)." .
+    sh:message "Q10: Either the quantity is present or the cell is flagged as masked (exactly one of the two)."@en , "Q10: 数量があるか、セルに秘匿フラグが立っているか、どちらか一方です。"@ja .
 
 dms:ObservationDimensionShape a sh:NodeShape ;
     sh:name "observation dimension" ;
@@ -300,7 +301,7 @@ dms:ObservationDimensionShape a sh:NodeShape ;
         [ sh:path dm:month ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYearMonth ]
         [ sh:path dm:sexAgeGroup ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dm:SexAgeGroup ]
     ) ;
-    sh:message "A cell has exactly one dimension value: a prefecture, a month or a sex-age band." .
+    sh:message "Q11: A cell has exactly one dimension value: a prefecture, a month or a sex-age band."@en , "Q11: セルの次元値はちょうど1つです（都道府県、診療月、性年齢区分のいずれか）。"@ja .
 
 #################################################################
 #  Prescribers
@@ -313,34 +314,34 @@ dms:PrescriberShape a sh:NodeShape ;
         sh:path dm:pseudonymousId ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:pattern "^[0-9a-f]{16}$" ;
-        sh:message "A prescriber needs exactly one pseudonymous ID (16 hex characters)." ] ;
+        sh:message "H1: A prescriber needs exactly one pseudonymous ID (16 hex characters)."@en , "H1: 処方医には仮名ID（16桁の16進数）がちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:npi ;
         sh:maxCount 0 ;
-        sh:message "Privacy: real NPIs must never be loaded; use dm:pseudonymousId." ] ;
+        sh:message "H2: Privacy: real NPIs must never be loaded; use dm:pseudonymousId."@en , "H2: プライバシー保護のため、実際のNPIは読み込みません。dm:pseudonymousIdを使います。"@ja ] ;
     sh:property [
         sh:path [ sh:inversePath dm:prescribedBy ] ;
         sh:minCount 1 ;
-        sh:message "A prescriber should have at least one prescription." ] ;
+        sh:message "H3: A prescriber should have at least one prescription."@en , "H3: 処方医には処方集計が少なくとも1つあるはずです。"@ja ] ;
     sh:property [
         sh:path dm:cmsPrescriberType ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:message "A prescriber needs exactly one CMS prescriber type." ] ;
+        sh:message "H4: A prescriber needs exactly one CMS prescriber type."@en , "H4: 処方医には、CMSの処方医区分がちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:hasSpecialty ;
         sh:minCount 1 ;
         sh:class dm:Specialty ;
         sh:severity sh:Warning ;
-        sh:message "No NUCC specialty (prescriber not found in the NPI Registry)." ] ;
+        sh:message "H5: No NUCC specialty (prescriber not found in the NPI Registry)."@en , "H5: NUCC専門分野がありません（NPIレジストリに処方医が見つかりません）。"@ja ] ;
     sh:property [
         sh:path dm:hasPrimarySpecialty ;
         sh:maxCount 1 ;
-        sh:message "A prescriber has at most one primary specialty." ] ;
+        sh:message "H6: A prescriber has at most one primary specialty."@en , "H6: 処方医の主たる専門分野は1つまでです。"@ja ] ;
     sh:property [
         sh:path dm:hasPrimarySpecialty ;
         sh:not [ sh:hasValue dmsp:390200000X ] ;
         sh:severity sh:Info ;
-        sh:message "Primary specialty is 'Student in an Organized Health Care Education/Training Program'; use the CMS prescriber type for analysis." ] .
+        sh:message "H7: Primary specialty is 'Student in an Organized Health Care Education/Training Program'; use the CMS prescriber type for analysis."@en , "H7: 主たる専門分野が「Student in an Organized Health Care Education/Training Program」（研修中の学生）です。分析にはCMSの処方医区分を使ってください。"@ja ] .
 
 # Kept for pipelines that handle real NPIs (e.g. the smoke test); never fires on pseudonymized data.
 dms:NpiFormatShape a sh:NodeShape ;
@@ -349,7 +350,7 @@ dms:NpiFormatShape a sh:NodeShape ;
     sh:property [
         sh:path dm:npi ;
         sh:pattern "^[0-9]{10}$" ;
-        sh:message "NPI must be exactly 10 digits." ] .
+        sh:message "H8: NPI must be exactly 10 digits."@en , "H8: NPIはちょうど10桁の数字です。"@ja ] .
 
 #################################################################
 #  Prescription aggregates (one row of CMS Part D)
@@ -362,77 +363,77 @@ dms:PrescriptionShape a sh:NodeShape ;
         sh:path dm:prescribedBy ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class dm:HealthcareProfessional ;
-        sh:message "A prescription has exactly one prescriber." ] ;
+        sh:message "C1: A prescription has exactly one prescriber."@en , "C1: 処方集計の処方医はちょうど1人です。"@ja ] ;
     sh:property [
         sh:path dm:forProduct ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:class dm:MedicinalProduct ;
-        sh:message "A prescription is for exactly one product." ] ;
+        sh:message "C2: A prescription is for exactly one product."@en , "C2: 処方集計の対象製品はちょうど1つです。"@ja ] ;
     sh:property [
         sh:path dm:dataYear ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:datatype xsd:gYear ;
-        sh:message "A prescription needs exactly one data year." ] ;
+        sh:message "C3: A prescription needs exactly one data year."@en , "C3: 処方集計にはデータ年がちょうど1つ必要です。"@ja ] ;
     # Counts are checked as xsd:integer plus a range, not as xsd:nonNegativeInteger: Stardog stores
     # integer subtypes in canonical form (xsd:integer), so a nonNegativeInteger datatype check would
     # fail on every row there. One message per constraint, so reports say exactly what failed.
     sh:property [
         sh:path dm:totalClaims ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:message "Total claims must be present exactly once." ] ;
+        sh:message "C4: Total claims must be present exactly once."@en , "C4: 総処方件数はちょうど1つ必要です。"@ja ] ;
     sh:property [
         sh:path dm:totalClaims ;
         sh:datatype xsd:integer ;
-        sh:message "Total claims must be an integer." ] ;
+        sh:message "C5: Total claims must be an integer."@en , "C5: 総処方件数は整数です。"@ja ] ;
     sh:property [
         sh:path dm:totalClaims ;
         sh:minInclusive 11 ;
-        sh:message "CMS publishes a prescriber/drug row only with 11 or more claims." ] ;
+        sh:message "C6: CMS publishes a prescriber/drug row only with 11 or more claims."@en , "C6: CMSが処方医×薬剤の行を公開するのは、処方件数が11件以上の場合だけです。"@ja ] ;
     sh:property [
         sh:path dm:totalClaims ;
         sh:lessThanOrEquals dm:totalDaySupply ;
-        sh:message "Claims exceed days of supply (every claim covers at least one day)." ] ;
+        sh:message "C7: Claims exceed days of supply (every claim covers at least one day)."@en , "C7: 処方件数が投与日数を超えています（1件の処方は少なくとも1日分です）。"@ja ] ;
     sh:property [
         sh:path dm:totalDaySupply ;
         sh:minCount 1 ;
         sh:datatype xsd:integer ;
-        sh:message "Days of supply must be present as an integer." ] ;
+        sh:message "C8: Days of supply must be present as an integer."@en , "C8: 投与日数は整数で必要です。"@ja ] ;
     sh:property [
         sh:path dm:total30DayFills ;
         sh:datatype xsd:decimal ;
-        sh:message "30-day fills must be a decimal." ] ;
+        sh:message "C9: 30-day fills must be a decimal."@en , "C9: 30日換算処方数は小数値です。"@ja ] ;
     sh:property [
         sh:path dm:total30DayFills ;
         sh:minInclusive 0 ;
-        sh:message "30-day fills cannot be negative." ] ;
+        sh:message "C10: 30-day fills cannot be negative."@en , "C10: 30日換算処方数は負になりません。"@ja ] ;
     sh:property [
         sh:path dm:totalDrugCost ;
         sh:minCount 1 ;
         sh:datatype xsd:decimal ;
-        sh:message "Drug cost must be present as a decimal." ] ;
+        sh:message "C11: Drug cost must be present as a decimal."@en , "C11: 薬剤費は小数値で必要です。"@ja ] ;
     sh:property [
         sh:path dm:totalDrugCost ;
         sh:minInclusive 0 ;
-        sh:message "Drug cost cannot be negative." ] ;
+        sh:message "C12: Drug cost cannot be negative."@en , "C12: 薬剤費は負になりません。"@ja ] ;
     sh:property [
         sh:path dm:totalDrugCost ;
         sh:minExclusive 0 ;
         sh:severity sh:Warning ;
-        sh:message "Zero total drug cost." ] ;
+        sh:message "C13: Zero total drug cost."@en , "C13: 薬剤費の合計が0です。"@ja ] ;
     sh:property [
         sh:path dm:totalBeneficiaries ;
         sh:datatype xsd:integer ;
-        sh:message "Beneficiary count must be an integer." ] ;
+        sh:message "C14: Beneficiary count must be an integer."@en , "C14: 受給者数は整数です。"@ja ] ;
     sh:property [
         sh:path dm:totalBeneficiaries ;
         sh:lessThanOrEquals dm:totalClaims ;
-        sh:message "More beneficiaries than claims (each beneficiary has at least one claim)." ] ;
+        sh:message "C15: More beneficiaries than claims (each beneficiary has at least one claim)."@en , "C15: 受給者数が処方件数を超えています（受給者1人につき処方は少なくとも1件です）。"@ja ] ;
     # A count is present OR its suppression flag is set, never both, never neither.
     sh:xone (
         [ sh:path dm:totalBeneficiaries ; sh:minCount 1 ]
         [ sh:path dm:beneficiaryCountSuppressed ; sh:hasValue true ]
     ) ;
-    sh:message "Either the beneficiary count is present or it is flagged as suppressed (exactly one of the two)." .
+    sh:message "C16: Either the beneficiary count is present or it is flagged as suppressed (exactly one of the two)."@en , "C16: 受給者数があるか、秘匿フラグが立っているか、どちらか一方です。"@ja .
 
 # --- Lineage (0.4.0): the bronze -> silver -> gold chain of the provenance graph is complete and hashed ---
 
@@ -440,7 +441,7 @@ dms:LineageHashShape a sh:NodeShape ;
     sh:name "lineage: hashed inputs" ;
     sh:targetSubjectsOf prov:wasDerivedFrom ;
     sh:sparql [
-        sh:message "A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash." ;
+        sh:message "L1: A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash."@en , "L1: 系譜の入力（ソースのスナップショット、手作業または生成のファイル、名前付きグラフ）にsha256のハッシュ値がありません。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this ?value WHERE {
@@ -454,7 +455,7 @@ dms:IntermediateShape a sh:NodeShape ;
     sh:name "lineage: generated intermediate" ;
     sh:targetObjectsOf prov:wasDerivedFrom ;
     sh:sparql [
-        sh:message "A generated intermediate needs the inputs it was derived from and the script run that generated it." ;
+        sh:message "L2: A generated intermediate needs the inputs it was derived from and the script run that generated it."@en , "L2: 生成された中間成果物には、派生元の入力と、それを生成したスクリプトの実行記録が必要です。"@ja ;
         sh:prefixes <https://dgg32.github.io/glp/shapes> ;
         sh:select """
             SELECT $this WHERE {

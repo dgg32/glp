@@ -30,6 +30,7 @@ from rdflib import Graph, Namespace
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from load_stardog import SHAPES_GRAPH, Stardog, settings  # noqa: E402
+from shacl_message import english  # noqa: E402
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
@@ -56,7 +57,7 @@ for reasoning, scope, query in runs:
     params = {"query": query, "reasoning": reasoning}
     report = Graph().parse(data=sd.call("/query?" + urllib.parse.urlencode(params), method="GET",
                                         accept="text/turtle"), format="turtle")
-    violations = Counter(str(report.value(r, SH.resultMessage))
+    violations = Counter(str(english(report, r))
                          for r in report.subjects(SH.resultSeverity, SH.Violation))
     print(f"reasoning {reasoning} ({scope}): {sum(violations.values())} violations")
     for message, n in violations.most_common():

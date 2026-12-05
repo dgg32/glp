@@ -135,6 +135,8 @@ def scheme_header(g, scheme, titles, description, sources):
     g.add((scheme, RDF.type, SKOS.ConceptScheme))
     for lang, t in titles.items():
         g.add((scheme, DCTERMS.title, Literal(t, lang=lang)))
+        # also as rdfs:label: tools that show names (rdf_workbench, VocBench) read labels, not dcterms:title
+        g.add((scheme, RDFS.label, Literal(t, lang=lang)))
     g.add((scheme, DCTERMS.description, Literal(description, lang="en")))
     g.add((scheme, DCTERMS.creator, Literal("Sixing Huang")))
     g.add((scheme, DCTERMS.modified, Literal(TODAY, datatype=XSD.date)))
@@ -175,7 +177,7 @@ def label_note(g, node, l):
 def build_therapeutic_classes(classes, ja_zh):
     g = new_graph()
     scheme = URIRef(BASE + "vocab/therapeutic-class")
-    scheme_header(g, scheme, {"en": "Therapeutic classes of diabetes drugs", "ja": "糖尿病治療薬の薬効分類",
+    scheme_header(g, scheme, {"en": "Therapeutic classes of diabetes drugs", "ja": "糖尿病治療薬の薬効群",
                               "zh": "糖尿病治疗药物分类"},
                   "Drug classes for the type 2 diabetes market, following the WHO ATC A10 tree (as served by RxClass) "
                   "with three project classes: dual GIP/GLP-1 agonists under GLP-1 receptor agonists, and glinides and "
@@ -294,7 +296,8 @@ def build_nucc(version, ja_zh, report):
         rows = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
     g = new_graph()
     scheme = URIRef(BASE + "vocab/specialty")
-    scheme_header(g, scheme, {"en": "Health Care Provider Taxonomy (NUCC) as SKOS"},
+    scheme_header(g, scheme, {"en": "Health Care Provider Taxonomy (NUCC) as SKOS", "ja": "医療提供者分類（NUCC）",
+                              "zh": "医疗服务提供者分类（NUCC）"},
                   f"Format conversion of the NUCC Health Care Provider Taxonomy version {version[:-1]}.{version[-1]} "
                   "to SKOS. Grouping, Classification and Specialization become a three-level skos:broader hierarchy; "
                   "codes, names and definitions are unchanged.",

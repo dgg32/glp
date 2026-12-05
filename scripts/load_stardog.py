@@ -31,6 +31,7 @@ from pathlib import Path
 
 from rdflib import Graph, Namespace
 from rdflib.compare import isomorphic
+from shacl_message import english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BATCH = 50_000  # triples per HTTP request
@@ -120,7 +121,7 @@ def gate(sd, tx):
                                         method="GET", accept="text/turtle"), format="turtle")
     out = defaultdict(int)
     for r in report.subjects(SH.resultSeverity, SH.Violation):
-        out[str(report.value(r, SH.resultMessage) or report.value(r, SH.sourceConstraintComponent))] += 1
+        out[str(english(report, r) or report.value(r, SH.sourceConstraintComponent))] += 1
     return dict(out)
 
 

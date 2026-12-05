@@ -226,10 +226,10 @@ enforced 36 · mechanism 31 · descriptive 26 · lossy 2 · carried 20 · exclud
 | dms:ConceptShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass | enforced | `nodes.TherapeuticClass.properties.prefLabel.must_exist` | One property per language turns 'needs a en label' into an EXISTS constraint. |
 | dms:JapaneseProductShape dm:isGeneric sh:datatype | enforced | `nodes.MedicinalProduct.constraints.medicinalproduct-isgeneric-type` | PROPERTY_TYPE BOOLEAN. |
 | dms:JapaneseProductShape dm:nhiPrice sh:datatype | enforced | `nodes.MedicinalProduct.constraints.medicinalproduct-nhiprice-type` | PROPERTY_TYPE FLOAT. |
-| dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance | enforced | `nodes.Substance.properties.prefLabel_zh.must_exist` | One property per language turns 'needs a zh label' into an EXISTS constraint. |
 | dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance | enforced | `nodes.Substance.properties.prefLabel_ja.must_exist` | One property per language turns 'needs a ja label' into an EXISTS constraint. |
-| dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass | enforced | `nodes.TherapeuticClass.properties.prefLabel_zh.must_exist` | One property per language turns 'needs a zh label' into an EXISTS constraint. |
+| dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @Substance | enforced | `nodes.Substance.properties.prefLabel_zh.must_exist` | One property per language turns 'needs a zh label' into an EXISTS constraint. |
 | dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass | enforced | `nodes.TherapeuticClass.properties.prefLabel_ja.must_exist` | One property per language turns 'needs a ja label' into an EXISTS constraint. |
+| dms:MultilingualShape skos:prefLabel sh:qualifiedMinCount @TherapeuticClass | enforced | `nodes.TherapeuticClass.properties.prefLabel_zh.must_exist` | One property per language turns 'needs a zh label' into an EXISTS constraint. |
 | dms:ObservationShape dm:quantity sh:datatype | enforced | `nodes.Observation.constraints.observation-quantity-type` | PROPERTY_TYPE FLOAT. |
 | dms:PrescriberShape dm:cmsPrescriberType sh:minCount | enforced | `nodes.HealthcareProfessional.properties.cmsPrescriberType.must_exist` | EXISTS constraint. |
 | dms:PrescriberShape dm:pseudonymousId sh:minCount | enforced | `nodes.HealthcareProfessional.properties.pseudonymousId.must_exist` | EXISTS constraint. |
@@ -323,20 +323,20 @@ enforced 36 · mechanism 31 · descriptive 26 · lossy 2 · carried 20 · exclud
 | dms:PrescriptionShape dm:totalDrugCost sh:minInclusive | carried | `nodes.Prescription.properties.totalDrugCost` | No native field (value ranges and property comparisons ride in custom data). |
 | dms:ProductShape dm:manufacturedBy sh:maxCount | carried | `custom data` | sh:Warning rule: a Neo4j constraint would reject data that SHACL only reports. |
 | dms:QuantitySliceShape dm:totalQuantity sh:minInclusive | carried | `nodes.QuantitySlice.properties.totalQuantity` | No native field (value ranges and property comparisons ride in custom data). |
-| dms:IntermediateShape sh:sparql: A generated intermediate needs the inputs it was derived from and the script run that generated it. | excluded | `-` | No node in the model is a target: the provenance graph is not loaded into Neo4j. |
-| dms:JapaneseProductShape sh:sparql: Product flagged both generic (NDB) and originator (price list). | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
-| dms:JapaneseProductShape sh:sparql: The first three digits of the YJ code must be the product's therapeutic category. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
-| dms:LineageHashShape sh:sparql: A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash. | excluded | `-` | No node in the model is a target: the provenance graph is not loaded into Neo4j. |
+| dms:IntermediateShape sh:sparql: L2: A generated intermediate needs the inputs it was derived from and the script run that generated it. | excluded | `-` | No node in the model is a target: the provenance graph is not loaded into Neo4j. |
+| dms:JapaneseProductShape sh:sparql: JP8: The first three digits of the YJ code must be the product's therapeutic category. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:JapaneseProductShape sh:sparql: JP9: Product flagged both generic (NDB) and originator (price list). | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:LineageHashShape sh:sparql: L1: A lineage input (source snapshot, curated or generated file, named graph) has no sha256 content hash. | excluded | `-` | No node in the model is a target: the provenance graph is not loaded into Neo4j. |
 | dms:NpiFormatShape dm:npi | excluded | `-` | No node in the model is a target: dm:npi is not in the model (privacy). |
 | dms:ObservationDimensionShape sh:xone | excluded | `custom data (text only)` | No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE). |
 | dms:ObservationShape sh:xone | excluded | `custom data (text only)` | No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE). |
 | dms:PrescriberShape dm:npi sh:maxCount | excluded | `-` | dm:npi is not in the model at all (privacy), which meets sh:maxCount 0. |
 | dms:PrescriptionShape sh:xone | excluded | `custom data (text only)` | No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE). |
-| dms:ProductShape sh:sparql: The combination flag does not match the number of active substances. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:ProductShape sh:sparql: P6: The combination flag does not match the number of active substances. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
 | dms:ProductSourceShape sh:xone | excluded | `custom data (text only)` | No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE). |
-| dms:QuantitySliceShape sh:sparql: A slice needs one observation per prefecture (47), month (12) or sex-age band (42). | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
-| dms:QuantitySliceShape sh:sparql: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables). | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
-| dms:QuantitySliceShape sh:sparql: The cells add up to more than the national total, or, with no cell masked, not to the total. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:QuantitySliceShape sh:sparql: Q5: A slice needs one observation per prefecture (47), month (12) or sex-age band (42). | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:QuantitySliceShape sh:sparql: Q6: The cells add up to more than the national total, or, with no cell masked, not to the total. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:QuantitySliceShape sh:sparql: Q7: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables). | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
 | dms:SliceTotalShape sh:xone | excluded | `custom data (text only)` | No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE). |
-| dms:SubstanceShape sh:sparql: A substance is in exactly one most specific therapeutic class. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
-| dms:SubstanceShape sh:sparql: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:SubstanceShape sh:sparql: V7: A substance is in exactly one most specific therapeutic class. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |
+| dms:SubstanceShape sh:sparql: V8: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it. | excluded | `custom data (text only)` | No SPARQL machinery; the query rides as text. |

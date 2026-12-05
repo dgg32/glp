@@ -894,9 +894,12 @@ dmsub:voglibose a skos:Concept,
     dm:inTherapeuticClass dmtc:AlphaGlucosidaseInhibitor .
 
 <https://dgg32.github.io/glp/vocab/substance> a skos:ConceptScheme ;
+    rdfs:label "Active substances of diabetes drugs"@en,
+        "糖尿病治療薬の有効成分"@ja,
+        "糖尿病治疗药物活性成分"@zh ;
     dcterms:creator "Sixing Huang" ;
     dcterms:description "Active substances (moieties) found in the Part D diabetes subset (Connecticut) and in NDB Open Data (Japan), with CMS and NDB (成分名) spellings as hidden labels for term normalization. Substances not in RxNorm (marketed in Japan only) are identified by their UMLS CUI."@en ;
-    dcterms:modified "2026-10-25"^^xsd:date ;
+    dcterms:modified "2026-12-05"^^xsd:date ;
     dcterms:title "Active substances of diabetes drugs"@en,
         "糖尿病治療薬の有効成分"@ja,
         "糖尿病治疗药物活性成分"@zh ;

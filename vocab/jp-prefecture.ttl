@@ -757,6 +757,9 @@ pref:47 a skos:Concept,
     skos:topConceptOf <https://dgg32.github.io/glp/vocab/prefecture> .
 
 <https://dgg32.github.io/glp/vocab/prefecture> a skos:ConceptScheme ;
+    rdfs:label "Prefectures of Japan"@en,
+        "都道府県"@ja,
+        "日本都道府县"@zh ;
     dcterms:creator "Sixing Huang" ;
     dcterms:description "The 47 prefectures with their JIS X 0401 codes, as NDB Open Data reports them. Labels from Wikidata (CC0), found by ISO 3166-2 code."@en ;
     dcterms:modified "2026-12-05"^^xsd:date ;

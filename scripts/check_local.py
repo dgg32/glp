@@ -41,6 +41,7 @@ from rdflib import Graph, Namespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from load_stardog import LOCAL_CHECK, provenance_digest  # noqa: E402
+from shacl_message import english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -68,7 +69,7 @@ def load(files):
 def violations(data, shapes):
     from pyshacl import validate
     _, report, _ = validate(data, shacl_graph=shapes, inference="none", advanced=True, allow_warnings=True)
-    return Counter(str(report.value(r, SH.resultMessage)) for r in report.subjects(SH.resultSeverity, SH.Violation))
+    return Counter(str(english(report, r)) for r in report.subjects(SH.resultSeverity, SH.Violation))
 
 
 def inconsistencies(g):
@@ -99,11 +100,11 @@ def main():
         return not v, "; ".join(f"{n} x {m}" for m, n in v.most_common(5)) or "0 violations"
 
     def coverage():
-        expected = {str(m) for m in shapes.objects(None, SH.message)}
+        expected = {str(m) for m in shapes.objects(None, SH.message) if m.language == "en"}
         from pyshacl import validate
         _, report, _ = validate(Graph().parse(ROOT / "tests" / "shacl" / "broken-examples.ttl"), shacl_graph=shapes,
                                 inference="none", advanced=True, allow_warnings=True)
-        fired = {str(m) for m in report.objects(None, SH.resultMessage)}
+        fired = {str(m) for m in report.objects(None, SH.resultMessage)}  # language tags may be lost
         missing = sorted(expected - fired)
         return not missing, f"{len(expected & fired)} of {len(expected)} rules fired" + \
             ("; did not fire: " + " | ".join(missing) if missing else "")

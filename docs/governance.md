@@ -200,7 +200,7 @@ and follow the same rule: check locally, publish once.
   added the pseudonym, 0.5.0 added Japan: the Data Cube slice, the Japanese product attributes and
   the defined classes `dm:GLP1Product` and `dm:SGLT2Product`); a definitions-only change is still a
   release, because definitions are part of the contract (0.4.0). The shapes are versioned the same
-  way ([diabetes-market-shapes.ttl](../shapes/diabetes-market-shapes.ttl), now 0.3.0, 59 rules). The RDF/XML copy is regenerated from the Turtle file and checked to be
+  way ([diabetes-market-shapes.ttl](../shapes/diabetes-market-shapes.ttl), now 0.5.0, 61 rules; each message starts with a rule id such as `JP3` and comes in English and Japanese). The RDF/XML copy is regenerated from the Turtle file and checked to be
   isomorphic.
 - **Data and vocabularies:** identified by their content hash and (from a git checkout) the build's
   git commit in the provenance graph, and by the source releases they were derived from. Two builds with the same

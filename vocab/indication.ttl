@@ -113,9 +113,12 @@ dmind:T2DM a skos:Concept,
     skos:topConceptOf <https://dgg32.github.io/glp/vocab/indication> .
 
 <https://dgg32.github.io/glp/vocab/indication> a skos:ConceptScheme ;
+    rdfs:label "Indications"@en,
+        "適応症"@ja,
+        "适应症"@zh ;
     dcterms:creator "Sixing Huang" ;
     dcterms:description "Conditions the medicinal products in the dataset are authorized to treat, as MeSH descriptors."@en ;
-    dcterms:modified "2026-10-25"^^xsd:date ;
+    dcterms:modified "2026-12-05"^^xsd:date ;
     dcterms:title "Indications"@en,
         "適応症"@ja,
         "适应症"@zh ;

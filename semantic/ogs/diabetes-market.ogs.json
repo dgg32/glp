@@ -215,7 +215,7 @@
           "path": "dm:total30DayFills",
           "constraint": "sh:minInclusive",
           "value": "0",
-          "message": "30-day fills cannot be negative."
+          "message": "C10: 30-day fills cannot be negative."
          }
         ]
        }
@@ -243,7 +243,7 @@
           "path": "dm:totalBeneficiaries",
           "constraint": "sh:lessThanOrEquals",
           "value": "https://dgg32.github.io/glp/ontology#totalClaims",
-          "message": "More beneficiaries than claims (each beneficiary has at least one claim)."
+          "message": "C15: More beneficiaries than claims (each beneficiary has at least one claim)."
          }
         ]
        }
@@ -271,14 +271,14 @@
           "path": "dm:totalClaims",
           "constraint": "sh:minInclusive",
           "value": "11",
-          "message": "CMS publishes a prescriber/drug row only with 11 or more claims."
+          "message": "C6: CMS publishes a prescriber/drug row only with 11 or more claims."
          },
          {
           "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
           "path": "dm:totalClaims",
           "constraint": "sh:lessThanOrEquals",
           "value": "https://dgg32.github.io/glp/ontology#totalDaySupply",
-          "message": "Claims exceed days of supply (every claim covers at least one day)."
+          "message": "C7: Claims exceed days of supply (every claim covers at least one day)."
          }
         ]
        }
@@ -327,14 +327,14 @@
           "path": "dm:totalDrugCost",
           "constraint": "sh:minInclusive",
           "value": "0",
-          "message": "Drug cost cannot be negative."
+          "message": "C12: Drug cost cannot be negative."
          },
          {
           "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
           "path": "dm:totalDrugCost",
           "constraint": "sh:minExclusive",
           "value": "0",
-          "message": "Zero total drug cost.",
+          "message": "C13: Zero total drug cost.",
           "severity": "Warning"
          }
         ]
@@ -360,7 +360,7 @@
        {
         "shape": "https://dgg32.github.io/glp/shapes#PrescriptionShape",
         "constraint": "sh:xone",
-        "message": "Either the beneficiary count is present or it is flagged as suppressed (exactly one of the two)."
+        "message": "C16: Either the beneficiary count is present or it is flagged as suppressed (exactly one of the two)."
        }
       ]
      }
@@ -447,7 +447,7 @@
           "path": "rdfs:label",
           "constraint": "sh:minCount",
           "value": "1",
-          "message": "A product needs one name per language."
+          "message": "P2: A product needs one name per language."
          }
         ]
        }
@@ -501,7 +501,7 @@
           "path": "dm:receiptCode",
           "constraint": "sh:minCount",
           "value": "1",
-          "message": "A Japanese product needs exactly one receipt code of 9 digits."
+          "message": "JP2: A Japanese product needs exactly one receipt code of 9 digits."
          }
         ]
        }
@@ -548,7 +548,7 @@
           "path": "dm:dispensingUnit",
           "constraint": "sh:minCount",
           "value": "1",
-          "message": "A Japanese product needs exactly one dispensing unit."
+          "message": "JP4: A Japanese product needs exactly one dispensing unit."
          }
         ]
        }
@@ -594,7 +594,7 @@
           "path": "dm:isGeneric",
           "constraint": "sh:minCount",
           "value": "1",
-          "message": "A Japanese product needs exactly one generic flag."
+          "message": "JP5: A Japanese product needs exactly one generic flag."
          }
         ]
        }
@@ -639,14 +639,14 @@
           "path": "dm:nhiPrice",
           "constraint": "sh:minCount",
           "value": "1",
-          "message": "A Japanese product needs exactly one positive NHI price."
+          "message": "JP3: A Japanese product needs exactly one positive NHI price."
          },
          {
           "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
           "path": "dm:nhiPrice",
           "constraint": "sh:minExclusive",
           "value": "0",
-          "message": "A Japanese product needs exactly one positive NHI price."
+          "message": "JP3: A Japanese product needs exactly one positive NHI price."
          }
         ]
        }
@@ -673,7 +673,7 @@
           "path": "dm:routeOfAdministration",
           "constraint": "sh:minCount",
           "value": "1",
-          "message": "The route of administration is 'oral' or 'injection' (the NDB table family)."
+          "message": "JP6: The route of administration is 'oral' or 'injection' (the NDB table family)."
          }
         ]
        }
@@ -745,25 +745,25 @@
        {
         "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
         "constraint": "sh:sparql",
-        "message": "Product flagged both generic (NDB) and originator (price list).",
-        "select": "SELECT $this WHERE { $this dm:isGeneric true ; dm:isOriginator true }"
+        "message": "JP8: The first three digits of the YJ code must be the product's therapeutic category.",
+        "select": "SELECT $this ?value WHERE { $this dm:yjCode ?value ; dm:inJapaneseDrugClass/skos:notation ?code . FILTER (SUBSTR(?value, 1, 3) != STR(?code)) }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
         "constraint": "sh:sparql",
-        "message": "The first three digits of the YJ code must be the product's therapeutic category.",
-        "select": "SELECT $this ?value WHERE { $this dm:yjCode ?value ; dm:inJapaneseDrugClass/skos:notation ?code . FILTER (SUBSTR(?value, 1, 3) != STR(?code)) }"
+        "message": "JP9: Product flagged both generic (NDB) and originator (price list).",
+        "select": "SELECT $this WHERE { $this dm:isGeneric true ; dm:isOriginator true }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#ProductShape",
         "constraint": "sh:sparql",
-        "message": "The combination flag does not match the number of active substances.",
+        "message": "P6: The combination flag does not match the number of active substances.",
         "select": "SELECT $this ?value WHERE { $this dm:isCombinationProduct ?value . { SELECT $this (COUNT(?s) AS ?n) WHERE { $this dm:hasActiveSubstance ?s } GROUP BY $this } FILTER ((?value && ?n < 2) || (!?value && ?n > 1)) }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#ProductSourceShape",
         "constraint": "sh:xone",
-        "message": "A product needs either a CMS generic name (US) or a YJ code (Japan), not both."
+        "message": "P7: A product needs either a CMS generic name (US) or a YJ code (Japan), not both."
        }
       ]
      }
@@ -978,13 +978,13 @@
        {
         "shape": "https://dgg32.github.io/glp/shapes#SubstanceShape",
         "constraint": "sh:sparql",
-        "message": "A substance is in exactly one most specific therapeutic class.",
+        "message": "V7: A substance is in exactly one most specific therapeutic class.",
         "select": "SELECT $this WHERE { { SELECT $this (COUNT(DISTINCT ?c) AS ?n) WHERE { $this dm:inTherapeuticClass ?c . FILTER NOT EXISTS { $this dm:inTherapeuticClass ?narrower . ?narrower skos:broader+ ?c } } GROUP BY $this } FILTER (?n > 1) }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#SubstanceShape",
         "constraint": "sh:sparql",
-        "message": "A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it.",
+        "message": "V8: A substance needs an exactMatch to RxNorm, or to UMLS when RxNorm does not have it.",
         "select": "SELECT $this WHERE { FILTER NOT EXISTS { $this skos:exactMatch ?m . FILTER (STRSTARTS(STR(?m), \"http://purl.bioontology.org/ontology/RXNORM/\") || STRSTARTS(STR(?m), \"https://identifiers.org/umls:\")) } }"
        }
       ]
@@ -1634,7 +1634,7 @@
           "path": "dm:totalQuantity",
           "constraint": "sh:minInclusive",
           "value": "0",
-          "message": "The national total is one non-negative decimal."
+          "message": "Q4: The national total is one non-negative decimal."
          }
         ]
        }
@@ -1661,25 +1661,25 @@
        {
         "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
         "constraint": "sh:sparql",
-        "message": "A slice needs one observation per prefecture (47), month (12) or sex-age band (42).",
+        "message": "Q5: A slice needs one observation per prefecture (47), month (12) or sex-age band (42).",
         "select": "SELECT $this (?n AS ?value) WHERE { { SELECT $this ?key (COUNT(?o) AS ?n) WHERE { $this qb:sliceStructure ?key . OPTIONAL { $this qb:observation ?o } } GROUP BY $this ?key } # Stardog does not allow VALUES in SPARQL constraints, hence IF BIND (IF(?key = <https://dgg32.github.io/glp/data/ndb/key/prefecture>, 47, IF(?key = <https://dgg32.github.io/glp/data/ndb/key/month>, 12, 42)) AS ?expected) FILTER (?n != ?expected) }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
         "constraint": "sh:sparql",
-        "message": "An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables).",
-        "select": "SELECT $this ?value WHERE { $this dm:aboutProduct/dm:routeOfAdministration ?route ; qb:observation/dm:quantity ?value . FILTER (?value > 0 && ?value < IF(?route = \"oral\", 1000, 400)) }"
+        "message": "Q6: The cells add up to more than the national total, or, with no cell masked, not to the total.",
+        "select": "SELECT $this (?sum AS ?value) WHERE { { SELECT $this (SUM(?q) AS ?sum) (COUNT(?m) AS ?masked) WHERE { $this qb:observation ?o . OPTIONAL { ?o dm:quantity ?q } OPTIONAL { ?o sdmx-attribute:confStatus ?m } } GROUP BY $this } $this dm:totalQuantity ?total . FILTER (?sum > ?total + 0.01 || (?masked = 0 && ABS(?sum - ?total) > 0.01)) }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#QuantitySliceShape",
         "constraint": "sh:sparql",
-        "message": "The cells add up to more than the national total, or, with no cell masked, not to the total.",
-        "select": "SELECT $this (?sum AS ?value) WHERE { { SELECT $this (SUM(?q) AS ?sum) (COUNT(?m) AS ?masked) WHERE { $this qb:observation ?o . OPTIONAL { ?o dm:quantity ?q } OPTIONAL { ?o sdmx-attribute:confStatus ?m } } GROUP BY $this } $this dm:totalQuantity ?total . FILTER (?sum > ?total + 0.01 || (?masked = 0 && ABS(?sum - ?total) > 0.01)) }"
+        "message": "Q7: An unmasked cell is 0 or at least the masking threshold (1,000 in oral tables, 400 in injection tables).",
+        "select": "SELECT $this ?value WHERE { $this dm:aboutProduct/dm:routeOfAdministration ?route ; qb:observation/dm:quantity ?value . FILTER (?value > 0 && ?value < IF(?route = \"oral\", 1000, 400)) }"
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#SliceTotalShape",
         "constraint": "sh:xone",
-        "message": "Either the national total is present or it is flagged as masked (exactly one of the two)."
+        "message": "Q8: Either the national total is present or it is flagged as masked (exactly one of the two)."
        }
       ]
      }
@@ -1755,7 +1755,7 @@
           "path": "dm:quantity",
           "constraint": "sh:minInclusive",
           "value": "0",
-          "message": "A quantity is one non-negative decimal."
+          "message": "Q9: A quantity is one non-negative decimal."
          }
         ]
        }
@@ -1776,12 +1776,12 @@
        {
         "shape": "https://dgg32.github.io/glp/shapes#ObservationDimensionShape",
         "constraint": "sh:xone",
-        "message": "A cell has exactly one dimension value: a prefecture, a month or a sex-age band."
+        "message": "Q11: A cell has exactly one dimension value: a prefecture, a month or a sex-age band."
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#ObservationShape",
         "constraint": "sh:xone",
-        "message": "Either the quantity is present or the cell is flagged as masked (exactly one of the two)."
+        "message": "Q10: Either the quantity is present or the cell is flagged as masked (exactly one of the two)."
        }
       ]
      }
@@ -2591,7 +2591,7 @@
         "value": {
          "hasValue": "https://dgg32.github.io/glp/vocab/specialty/390200000X"
         },
-        "message": "Primary specialty is 'Student in an Organized Health Care Education/Training Program'; use the CMS prescriber type for analysis.",
+        "message": "H7: Primary specialty is 'Student in an Organized Health Care Education/Training Program'; use the CMS prescriber type for analysis.",
         "severity": "Info"
        }
       ]
@@ -2624,7 +2624,7 @@
         "path": "dm:hasSpecialty",
         "constraint": "sh:minCount",
         "value": "1",
-        "message": "No NUCC specialty (prescriber not found in the NPI Registry).",
+        "message": "H5: No NUCC specialty (prescriber not found in the NPI Registry).",
         "severity": "Warning"
        },
        {
@@ -2632,7 +2632,7 @@
         "path": "dm:hasSpecialty",
         "constraint": "sh:class",
         "value": "https://dgg32.github.io/glp/ontology#Specialty",
-        "message": "No NUCC specialty (prescriber not found in the NPI Registry).",
+        "message": "H5: No NUCC specialty (prescriber not found in the NPI Registry).",
         "severity": "Warning"
        }
       ]
@@ -2666,14 +2666,14 @@
         "path": "dm:inJapaneseDrugClass",
         "constraint": "sh:minCount",
         "value": "1",
-        "message": "A Japanese product is in exactly one Japanese therapeutic category."
+        "message": "JP7: A Japanese product is in exactly one Japanese therapeutic category."
        },
        {
         "shape": "https://dgg32.github.io/glp/shapes#JapaneseProductShape",
         "path": "dm:inJapaneseDrugClass",
         "constraint": "sh:maxCount",
         "value": "1",
-        "message": "A Japanese product is in exactly one Japanese therapeutic category."
+        "message": "JP7: A Japanese product is in exactly one Japanese therapeutic category."
        }
       ]
      }
@@ -2732,7 +2732,7 @@
         "path": "dm:manufacturedBy",
         "constraint": "sh:maxCount",
         "value": "1",
-        "message": "Product has more than one manufacturer (application holder) on record.",
+        "message": "P5: Product has more than one manufacturer (application holder) on record.",
         "severity": "Warning"
        }
       ]

@@ -35,6 +35,7 @@ import jsonschema
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import OWL, RDF, RDFS, SH, SKOS, XSD
+from shacl_message import english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "semantic" / "ogs"
@@ -528,10 +529,10 @@ def apply_shapes(model, shapes, report, onto):
                 R("SHACL", f"{sname} {q(shapes.value(ps, SH.path))}", "excluded", "-",
                   f"No node in the model is a target: {why}.", f"{sname} property {k}")
             for k, sp in enumerate(shapes.objects(shape, SH.sparql)):
-                R("SHACL", f"{sname} sh:sparql: {shapes.value(sp, SH.message)}", "excluded", "-",
+                R("SHACL", f"{sname} sh:sparql: {english(shapes, sp, SH.message)}", "excluded", "-",
                   f"No node in the model is a target: {why}.", f"{sname} sparql {k}")
             continue
-        node_msg = str(shapes.value(shape, SH.message) or "")
+        node_msg = str(english(shapes, shape, SH.message) or "")
         # node-level boolean composition and SPARQL
         for comp in (SH.xone, SH["or"], SH["and"], SH["not"]):
             if shapes.value(shape, comp) is not None:
@@ -540,8 +541,8 @@ def apply_shapes(model, shapes, report, onto):
                 R("SHACL", f"{sname} sh:{local(comp)}", "excluded", "custom data (text only)",
                   "No boolean composition in the spec (constraint types are only EXISTS, UNIQUE, KEY, PROPERTY_TYPE).",
                   f"{sname} node-level")
-        for k, sp in enumerate(sorted(shapes.objects(shape, SH.sparql), key=lambda b: str(shapes.value(b, SH.message)))):
-            msg = str(shapes.value(sp, SH.message))
+        for k, sp in enumerate(sorted(shapes.objects(shape, SH.sparql), key=lambda b: str(english(shapes, b, SH.message)))):
+            msg = str(english(shapes, sp, SH.message))
             for nid in tnodes:
                 carry(nodes[nid], dict(shape=str(shape), constraint="sh:sparql", message=msg,
                                        select=" ".join(str(shapes.value(sp, SH.select)).split())))
@@ -549,9 +550,9 @@ def apply_shapes(model, shapes, report, onto):
               "No SPARQL machinery; the query rides as text.", f"{sname} sparql {k}")
         # property shapes
         for k, ps in enumerate(sorted(shapes.objects(shape, SH.property),
-                                      key=lambda b: (str(shapes.value(b, SH.path)), str(shapes.value(b, SH.message))))):
+                                      key=lambda b: (str(shapes.value(b, SH.path)), str(english(shapes, b, SH.message))))):
             path = shapes.value(ps, SH.path)
-            msg = str(shapes.value(ps, SH.message) or "")
+            msg = str(english(shapes, ps, SH.message) or "")
             sev = shapes.value(ps, SH.severity)
             fwd = path if not isinstance(path, BNode) else shapes.value(path, SH.inversePath)
             label = q(fwd) if not isinstance(path, BNode) else f"^{q(fwd)}"

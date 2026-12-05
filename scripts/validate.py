@@ -18,6 +18,7 @@ from rdflib import Graph, Namespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from load_stardog import Stardog, settings  # noqa: E402
+from shacl_message import english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -45,7 +46,7 @@ def main():
     groups = defaultdict(list)
     for r in g.subjects(SH.resultSeverity, None):
         severity = str(g.value(r, SH.resultSeverity)).split("#")[-1]
-        message = str(g.value(r, SH.resultMessage) or g.value(r, SH.sourceConstraintComponent))
+        message = str(english(g, r) or g.value(r, SH.sourceConstraintComponent))
         groups[(severity, message)].append((g.value(r, SH.focusNode), g.value(r, SH.value)))
 
     totals = defaultdict(int)
