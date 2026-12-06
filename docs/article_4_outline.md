@@ -118,7 +118,7 @@ modelling story rather than the migration (see "Decisions for the author").
     provenance are off.
   - Queries with reasoning match Stardog 17/17.
   - SHACL on the real data finds one known warning (Byetta has two application holders). With the broken examples
-    switched on: 84 violations, 7 warnings and 1 info, in 8 s.
+    switched on: 84 violations, 7 warnings and 1 info.
 - **Reasoning cost.** 11 s on the default graphs, but 597 s with everything on, because the workbench reasons over
   the 150k observations too. The checking scripts leave them out.
 - **What the workbench found in the data.** Opening the graph in a second tool showed three gaps:
