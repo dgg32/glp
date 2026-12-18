@@ -13,11 +13,11 @@ below is taken from those files. Lines in HTML comments are notes for the author
 
 ## Oxigraph, owlrl, pyshacl and DuckDB replace Stardog and Snowflake, and a year of monthly Japanese claims data moves in
 
-Free cloud tiers are a good way to learn a product. Yet they come with limits, and two of them arrived at the same time in this project. The Snowflake trial ended at the end of November 2026. Meanwhile, the Stardog Cloud Free database had reached 738,000 of its 1,000,000 allowed edges. Then Japan's Ministry of Health, Labour and Welfare (MHLW) started to publish its NDB Open Data every month instead of once a year. A full fiscal year of the new monthly release holds about 1.4 million cells. As RDF, that is more than the free tier can hold.
+Type 2 diabetes affects millions of people in Japan (1, 2), and its treatment is changing fast. Injectable drugs such as Mounjaro and Ozempic lower blood sugar and also help patients lose weight. As a result, doctors prescribe them more and more, Mounjaro in particular: it quadrupled its monthly sales within a single year. Drug makers watch such shifts to plan production, and insurers watch them to plan budgets. Japan's Ministry of Health, Labour and Welfare (MHLW) provides the data: it publishes how much of each drug was prescribed across the country, and since October 2026 it does so for each month instead of only for the whole year.
 
-This series built a governed knowledge graph of the type 2 diabetes drug market in the US and Japan. The first article modelled it with OWL, SKOS and SHACL and loaded it into Stardog. The second and third articles compiled the same ontology into a Snowflake semantic view and into Neo4j's Ontology Graph Specification. This article moves the graph onto open-source tools that run on a laptop. First, it checks that every answer stays exactly the same. Then it adds the first months of fiscal year 2025 (FY2025) from the monthly release.
+Three earlier articles (1, 2, 3) built a governed knowledge graph of the type 2 diabetes drug market in the US and Japan. The first article modelled it with OWL, SKOS and SHACL and loaded it into Stardog. The second and third articles compiled the same ontology into a Snowflake semantic view and into Neo4j's Ontology Graph Specification. However, the monthly data is far larger than the Stardog free tier can hold, and the Snowflake trial lasts only 30 days. This article therefore moves the graph onto open-source tools that run on a laptop. Oxigraph stores the graph and answers SPARQL queries. owlrl computes the OWL inferences, and pyshacl checks the SHACL shapes. DuckDB, finally, runs the semantic views and holds the monthly data.
 
-Three results stand out. Oxigraph, an open-source RDF store, reproduces all 17 frozen Stardog results once an OWL 2 RL closure stands in for Stardog's reasoner. The monthly data, however, exposed an error in the model: a drug's price belongs to a fiscal year, not to the product. Finally, an AI agent on the new trend layer passes 17 of 18 checks, although every question hides a trap. The code is in the same GitHub repository as before.
+In short, the laptop stack can take over from the cloud stack. Every answer stays exactly the same, and the first months of fiscal year 2025 (FY2025) fit in without a storage limit. The price is slower checks and no shared server. In return, every tool is open source and free. The code is in the same GitHub repository as before.
 
 <!-- Figure 1: architecture before and after. The RDF master graph (OWL, SKOS, SHACL) is the same in both.
 Before: Stardog (store, reasoning, SHACL gate) and Snowflake (semantic views). After: Oxigraph + owlrl + pyshacl
@@ -29,9 +29,9 @@ Figure 1. The same graph before and after the move. Image by author.
 
 ## [GitHub - dgg32/glp](https://github.com/dgg32/glp)
 
-## 1. What each service did, and what replaces it
+## 1. Oxigraph, owlrl, pyshacl and DuckDB take over from Stardog and Snowflake
 
-Stardog served this project well, but the free tier was tight. A database may hold one million edges, and an account may hold three databases. There are no backups. Queries stop after five minutes, and heavy reasoning queries sometimes made the instance answer with HTTP 503 for a few minutes. On 25 October 2026, the instance ran out of disk after several full reloads, and the database had to be rebuilt from local files. Snowflake, in turn, was a 30-day trial. A snapshot of every table was taken on 29 November, the day before it ended.
+Stardog served this project well, but the free tier was tight. A database may hold one million edges, and this graph already used 738,000 of them. A full fiscal year of the monthly NDB release holds about 1.4 million cells, so it would not fit. Moreover, an account may hold only three databases, and there are no backups. Queries stop after five minutes, and heavy reasoning queries sometimes made the instance answer with HTTP 503 for a few minutes. On 25 October 2026, the instance ran out of disk after several full reloads, and the database had to be rebuilt from local files. The Snowflake trial ended on 30 November. A snapshot of every table was taken the day before.
 
 Each role of the two services needed a replacement (Table 1). The guiding rule was simple: the RDF files in the repository stay the master copy, and every engine only reads them.
 
@@ -184,7 +184,7 @@ Mark the fiscal-year boundary between 2025-03 and 2025-04. -->
 
 Figure 3. Monthly spending in Japan on three substances, April 2024 to June 2025, at each fiscal year's prices. Image by author.
 
-The first trend shows how fast the market moves (Figure 3). Tirzepatide, sold as Mounjaro, grew from 1.10 billion yen in April 2024 to 4.47 billion in March 2025 and 5.42 billion in June 2025. Semaglutide (Ozempic, Rybelsus and Wegovy) stayed between 5.8 and 6.7 billion yen a month. Empagliflozin (Jardiance) grew from 9.0 to 11.2 billion yen. One caution applies to the step from March to April 2025. It contains the April price revision as well as any change in volume.
+The first trend puts numbers on the fast-moving market from the introduction (Figure 3). Tirzepatide, sold as Mounjaro, grew from 1.10 billion yen in April 2024 to 4.47 billion in March 2025 and 5.42 billion in June 2025. Semaglutide (Ozempic, Rybelsus and Wegovy) stayed between 5.8 and 6.7 billion yen a month. Empagliflozin (Jardiance) grew from 9.0 to 11.2 billion yen. One caution applies to the step from March to April 2025. It contains the April price revision as well as any change in volume.
 
 ### The agent eval
 
@@ -203,7 +203,7 @@ The agent passed 17 of 18 checks. It used the semantic view in all 12 answers an
 
 The SGLT2 question also carries a business lesson. Spending grew by 12.8% from June 2024 to June 2025. At constant FY2024 prices, however, the same quantities would have grown by 16.4%. The April 2025 price cuts hide part of the growth in volume. A trend in yen therefore always needs a statement about which year's prices it uses.
 
-## 6. What the move costs
+## 6. Slower checks and no shared server, but no edge limit
 
 The move has a price, too. Stardog infers at query time, whereas the owlrl closure must be rebuilt after every change, which takes 222 seconds. Stardog also ran the SHACL gate inside the load transaction, so invalid data could never go live. Now the gate is a script, `check_local.py`, which must pass before anything is published. It takes about twelve minutes and runs SHACL, rule coverage, the OWL 2 RL consistency check and every query. The heaviest query is slower, too (37.6 seconds against 1.1). Voicebox is gone, and so is a server that several people can use at once. From Snowflake, Cortex Analyst and real database roles are gone.
 
@@ -217,7 +217,7 @@ The RDF graph remains the governed master copy of this project. Which engine sto
 
 Time was the hard part. Prices, receipt codes and product lists all change from one release to the next. Each change needed a modelling decision, not just another load. A price became a node with a fiscal year, a trend rule moved into the semantic layer's instructions, and a missing product needed tracing before it could be called harmless. Furthermore, a graph and a columnar database can share the work. The graph keeps the meaning and the rules, while DuckDB keeps the monthly volume, and a set of checks ties the two together.
 
-MHLW will publish the rest of FY2025 month by month, and the pipeline is ready for it. The Japanese SHACL messages still await a review by a native speaker. Meanwhile, the whole stack runs on one laptop, and every number in this article can be rebuilt from public data with the code in the repository.
+MHLW will publish the rest of FY2025 in later installments, and the pipeline is ready for it. The Japanese SHACL messages still await a review by a native speaker. Meanwhile, the whole stack runs on one laptop, and every number in this article can be rebuilt from public data with the code in the repository.
 
 <!-- Author decisions (from the outline):
 - Lead story: migration first (as drafted) or time in the model first (title 2).

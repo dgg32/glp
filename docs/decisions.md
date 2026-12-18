@@ -572,3 +572,28 @@ file, so reports and the fire test (`tests/test_shapes_stardog.py`) compare Engl
 The second push passed the gate (0 violations) and committed: 738,547 triples. `validate.py`: 0 violations, 17 warnings,
 130 info, as before. `run_queries.py`: the only changed result is GLP-1 products under 249 (23 → 28, the known change).
 
+
+## 2026-12-11: owlrl stays; the Rust reasoner `reasonable` is not a replacement
+Tried on a throwaway branch: `reasonable` 0.4.4 (OWL 2 RL in Rust, Python bindings) in place of owlrl 7.6.2, on the
+graph of `check_oxigraph_parity.py`'s closure (260,883 triples, everything except the NDB observations).
+
+| | owlrl | reasonable |
+|---|---|---|
+| closure time | 230 s | 114 s |
+| inferred triples | 113,305 | 105,298 |
+| `dm:inTherapeuticClass` roll-ups | 92 | 0 |
+| `dm:SGLT2Prescriber` / `dm:SGLT2Product` | 2,701 / 28 | 2,701 / 28 |
+| `dm:GLP1Prescriber` / `dm:GLP1Product` | 2,362 / 42 | 2,288 / 31 |
+| disjointness clashes in `tests/owl/inconsistent-examples.ttl` | all reported | none |
+
+- `reasonable` does not apply `owl:propertyChainAxiom`, so `dm:inTherapeuticClass` does not roll up the class tree.
+  SGLT2 matches only because those substances are asserted directly in the SGLT2 class; products whose substance sits
+  in a subclass (tirzepatide, dual GIP/GLP-1) miss `dm:GLP1Product`, and the reasoning queries would fail parity.
+- Its Python API returns triples only, with no inconsistency report, so `check_local.py`'s consistency step (ontology
+  0.6.0 disjointness) would check nothing.
+- The saving is about 2 of the ~12 minutes of `check_local.py`; query times (Oxigraph) are unaffected.
+- Remaining differences are harmless: owlrl's ~25,000 reflexive `owl:sameAs` triples, and `reasonable` re-typing plain
+  literals as `xsd:string`.
+
+rudof (Rust SHACL, for pyshacl) was not tried: SHACL is not the main cost, and its SHACL-SPARQL support (13
+`sh:sparql` constraints here) is new.
