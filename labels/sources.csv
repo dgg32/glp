@@ -1,0 +1,33 @@
+brnd_name,set_id,note
+Basaglar Kwikpen U-100,0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae,
+Byetta,53d03c03-ebf7-418d-88a8-533eabd2ee4f,
+Farxiga,72ad22ae-efe6-4cd6-a302-98aaee423d69,
+Glyxambi,ddbab689-f76c-488c-9613-4168d41dd730,
+Invokamet,6868666b-c25e-40d1-9d1f-306bbe9390c1,shared label with Invokamet XR
+Invokana,b9057d3b-b104-4f09-8a61-c61ef9d4a3f3,
+Janumet,d19c7ed0-ad5c-426e-b2df-722508f97d67,
+Janumet Xr,64beb3d2-3aeb-4cd5-ba11-dacf6c9a5b50,
+Januvia,f85a48d0-0407-4c50-b0fa-7673a160bf01,
+Jardiance,faf3dd6a-9cd0-39c2-0d2e-232cb3f67565,
+Jentadueto,f6dd9b86-0d18-95d4-2bc7-05591bfdd597,
+Jentadueto Xr,3d02a4d4-d312-80b4-05c4-691b8f0aa7aa,
+Lantus,d5e07a0c-7e14-4756-9152-9fea485d654a,shared label
+Lantus Solostar,d5e07a0c-7e14-4756-9152-9fea485d654a,shared label
+Mounjaro,d2d7da5d-ad07-4228-955f-cf7e355c8cc0,
+Ozempic,adec4fd2-6858-4c99-91d4-531f5f2a2d79,"injection; Novo Nordisk's label has no openfda block, so the rxcui search misses it (27f15fac is the tablet label)"
+Rybelsus,27f15fac-7d98-4114-a2ec-92494a91da98,shared label with Ozempic tablets
+Semglee (Yfgn) Pen,8cf5544f-87d6-468b-f6ae-898b1fdb5d80,
+Soliqua 100-33,4bba538b-cf7c-4310-ae8f-cb711ed21bcc,
+Steglatro,e6f3e718-bb99-48f1-ab94-b9f0af05fed6,
+Synjardy,0fdd0255-0055-65f3-b2c0-db8fbb87beae,
+Synjardy Xr,8006ba29-ee3a-f852-a9bb-c8ec9b41cf66,
+Toujeo Max Solostar,c9561d96-124d-48ca-982f-0aa1575bff36,shared label
+Toujeo Solostar,c9561d96-124d-48ca-982f-0aa1575bff36,shared label
+Tradjenta,c797ea5c-cab7-494b-9044-27eba0cfe40f,
+Trijardy Xr,71873567-9594-452a-bb92-34a129adecac,
+Trulicity,463050bd-2b1c-40f5-b3c3-0a04bb433309,
+Victoza 2-Pak,5a9ef4ea-c76a-4d34-a604-27c5b505f5a4,shared label
+Victoza 3-Pak,5a9ef4ea-c76a-4d34-a604-27c5b505f5a4,shared label
+Wegovy,ee06186f-2aa3-4990-a760-757579d8f77b,"injection and tablet; Novo Nordisk's label has no openfda block, so the rxcui search misses it"
+Xigduo Xr,ac8a0f7b-9f69-4495-abbc-3a47cd75a859,
+Xultophy 100-3.6,21335fe4-d395-4501-ac2a-2f20d7520da9,

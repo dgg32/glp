@@ -1,0 +1,266 @@
+{
+ "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae": {
+  "label": "L01",
+  "products": [
+   "Basaglar Kwikpen U-100"
+  ],
+  "version": "35",
+  "effective_time": "20260616",
+  "sha256": "6c65114137c9f8df2d9aab15f89cdd792b2e75605af0c92e8827e0463a42d6d8"
+ },
+ "53d03c03-ebf7-418d-88a8-533eabd2ee4f": {
+  "label": "L02",
+  "products": [
+   "Byetta"
+  ],
+  "version": "26",
+  "effective_time": "20250902",
+  "sha256": "f32fcd54498387d7a52d28229e9841c6c08c8a0a63b656b52221837faf01d02e"
+ },
+ "72ad22ae-efe6-4cd6-a302-98aaee423d69": {
+  "label": "L03",
+  "products": [
+   "Farxiga"
+  ],
+  "version": "49",
+  "effective_time": "20260603",
+  "sha256": "492d1633e314c42da60b487533269294a10f726148f355eabb36ca1cb2eaf52b"
+ },
+ "ddbab689-f76c-488c-9613-4168d41dd730": {
+  "label": "L04",
+  "products": [
+   "Glyxambi"
+  ],
+  "version": "23",
+  "effective_time": "20260120",
+  "sha256": "7efdc2c0ead649dd5bfd7fa8f260a7c1391d21853011e28fbe9261a1518ba75e"
+ },
+ "6868666b-c25e-40d1-9d1f-306bbe9390c1": {
+  "label": "L05",
+  "products": [
+   "Invokamet"
+  ],
+  "version": "32",
+  "effective_time": "20260824",
+  "sha256": "d585a9ae7a61c4350e69647751514d83518fee57a1696345a2691b65ea7b24de"
+ },
+ "b9057d3b-b104-4f09-8a61-c61ef9d4a3f3": {
+  "label": "L06",
+  "products": [
+   "Invokana"
+  ],
+  "version": "32",
+  "effective_time": "20260611",
+  "sha256": "1d07da232ef5302d3701ce8281c5518c269c147b1b2b5966ff13c17f9ff41011"
+ },
+ "d19c7ed0-ad5c-426e-b2df-722508f97d67": {
+  "label": "L07",
+  "products": [
+   "Janumet"
+  ],
+  "version": "61",
+  "effective_time": "20260811",
+  "sha256": "e50406c18f807006500c6670234bfd3a47adea171c4b8f158ce775335e8a4ee8"
+ },
+ "64beb3d2-3aeb-4cd5-ba11-dacf6c9a5b50": {
+  "label": "L08",
+  "products": [
+   "Janumet Xr"
+  ],
+  "version": "44",
+  "effective_time": "20260811",
+  "sha256": "2e0ad3b6e1f018b0e3f3fc1de8ddcd1547830883468025f43b9b31a3c2896ade"
+ },
+ "f85a48d0-0407-4c50-b0fa-7673a160bf01": {
+  "label": "L09",
+  "products": [
+   "Januvia"
+  ],
+  "version": "72",
+  "effective_time": "20241114",
+  "sha256": "1a6ac9c42521ec95b2f916d0835c3e9f8f72647bb3bc4296fbe6d8950fcc80ad"
+ },
+ "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565": {
+  "label": "L10",
+  "products": [
+   "Jardiance"
+  ],
+  "version": "32",
+  "effective_time": "20261110",
+  "sha256": "7022155da3320bb9c902f282597f3179aa71d2dc103d1420bc6309ad7adfcd0d"
+ },
+ "f6dd9b86-0d18-95d4-2bc7-05591bfdd597": {
+  "label": "L11",
+  "products": [
+   "Jentadueto"
+  ],
+  "version": "46",
+  "effective_time": "20260819",
+  "sha256": "6f2b6ff88c9500395fa29b6854f4090961d47907c04bfc8c66b8e2795061337f"
+ },
+ "3d02a4d4-d312-80b4-05c4-691b8f0aa7aa": {
+  "label": "L12",
+  "products": [
+   "Jentadueto Xr"
+  ],
+  "version": "10",
+  "effective_time": "20260819",
+  "sha256": "441ae843717824606aede79b97f46d9f9cf3f362fb388b4ffd902c8c93ea3be7"
+ },
+ "d5e07a0c-7e14-4756-9152-9fea485d654a": {
+  "label": "L13",
+  "products": [
+   "Lantus",
+   "Lantus Solostar"
+  ],
+  "version": "36",
+  "effective_time": "20261123",
+  "sha256": "9382d2ac1655321ba5d83abc0c646faf7bb22889273aa96d43eda7da0ebd35a5"
+ },
+ "d2d7da5d-ad07-4228-955f-cf7e355c8cc0": {
+  "label": "L14",
+  "products": [
+   "Mounjaro"
+  ],
+  "version": "42",
+  "effective_time": "20261208",
+  "sha256": "9276b74777cbbeb2fa1cc053cb6047e7dfc3949751b325da3b3a06db964978e6"
+ },
+ "adec4fd2-6858-4c99-91d4-531f5f2a2d79": {
+  "label": "L15",
+  "products": [
+   "Ozempic"
+  ],
+  "version": "20",
+  "effective_time": "20260601",
+  "sha256": "666420210e7a1daecc7bac3dcf1bd6a837095eafbf611e6ac6fa2efb047dd6a3"
+ },
+ "27f15fac-7d98-4114-a2ec-92494a91da98": {
+  "label": "L16",
+  "products": [
+   "Rybelsus"
+  ],
+  "version": "14",
+  "effective_time": "20260130",
+  "sha256": "180d23e2999a4224d76c50ff0859b4539676051487edcee6c7d335fc1581f381"
+ },
+ "8cf5544f-87d6-468b-f6ae-898b1fdb5d80": {
+  "label": "L17",
+  "products": [
+   "Semglee (Yfgn) Pen"
+  ],
+  "version": "14",
+  "effective_time": "20250303",
+  "sha256": "33b6ebc5b5743a95570c175f39d920ebfe9d7a263ca9248da9e12259653931f5"
+ },
+ "4bba538b-cf7c-4310-ae8f-cb711ed21bcc": {
+  "label": "L18",
+  "products": [
+   "Soliqua 100-33"
+  ],
+  "version": "25",
+  "effective_time": "20260318",
+  "sha256": "0aa7716a4de2a97eeb12d650aaf2bdf43671955f03fc669aca4739d607b3fb5a"
+ },
+ "e6f3e718-bb99-48f1-ab94-b9f0af05fed6": {
+  "label": "L19",
+  "products": [
+   "Steglatro"
+  ],
+  "version": "17",
+  "effective_time": "20260603",
+  "sha256": "536f89dca9cb9d51e2c233a9d9ffc0b7f11d1c236a2822c04eff7927085d2823"
+ },
+ "0fdd0255-0055-65f3-b2c0-db8fbb87beae": {
+  "label": "L20",
+  "products": [
+   "Synjardy"
+  ],
+  "version": "23",
+  "effective_time": "20260825",
+  "sha256": "e579c5e577a311689ba61e85ee8d2c9dce4c1087c4eda1d632e4dcd2475d17d9"
+ },
+ "8006ba29-ee3a-f852-a9bb-c8ec9b41cf66": {
+  "label": "L21",
+  "products": [
+   "Synjardy Xr"
+  ],
+  "version": "18",
+  "effective_time": "20260811",
+  "sha256": "886d8ffcb94f3d64a3a3db7383f128423db0e3368475822dbcc66f5b5a86bb22"
+ },
+ "c9561d96-124d-48ca-982f-0aa1575bff36": {
+  "label": "L22",
+  "products": [
+   "Toujeo Max Solostar",
+   "Toujeo Solostar"
+  ],
+  "version": "25",
+  "effective_time": "20250530",
+  "sha256": "15b5840bba86c1ae85cc004f445e91b8fed200f12212da16918353ec9a1a928f"
+ },
+ "c797ea5c-cab7-494b-9044-27eba0cfe40f": {
+  "label": "L23",
+  "products": [
+   "Tradjenta"
+  ],
+  "version": "32",
+  "effective_time": "20250321",
+  "sha256": "7e47a06152391bea4ca064a9cb62c41dd237dc608aacdea60c53e1047db64da8"
+ },
+ "71873567-9594-452a-bb92-34a129adecac": {
+  "label": "L24",
+  "products": [
+   "Trijardy Xr"
+  ],
+  "version": "11",
+  "effective_time": "20260824",
+  "sha256": "45e72a3bd88636b964fae464058f4dcb970b5a459cb95da95e42788d08c1f58e"
+ },
+ "463050bd-2b1c-40f5-b3c3-0a04bb433309": {
+  "label": "L25",
+  "products": [
+   "Trulicity"
+  ],
+  "version": "63",
+  "effective_time": "20261117",
+  "sha256": "3bd0bd2dbc2083e9ebe40ca7c86a2dbbac4ff38a1f3c1e549dcbfd84846be1f4"
+ },
+ "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4": {
+  "label": "L26",
+  "products": [
+   "Victoza 2-Pak",
+   "Victoza 3-Pak"
+  ],
+  "version": "31",
+  "effective_time": "20251014",
+  "sha256": "b514cf8bdb68769a720804830e2b18425e31abd88142ec555e549a687d7cef59"
+ },
+ "ee06186f-2aa3-4990-a760-757579d8f77b": {
+  "label": "L27",
+  "products": [
+   "Wegovy"
+  ],
+  "version": "19",
+  "effective_time": "20260618",
+  "sha256": "cb417b2a1c2bd60969b8e4853e5cbfe98e65a8e465a49ea8852b3c27179a586c"
+ },
+ "ac8a0f7b-9f69-4495-abbc-3a47cd75a859": {
+  "label": "L28",
+  "products": [
+   "Xigduo Xr"
+  ],
+  "version": "40",
+  "effective_time": "20260811",
+  "sha256": "b95752792699329a390394aa73681704a7103fb1869f364ba9bf1d684d5dca5d"
+ },
+ "21335fe4-d395-4501-ac2a-2f20d7520da9": {
+  "label": "L29",
+  "products": [
+   "Xultophy 100-3.6"
+  ],
+  "version": "14",
+  "effective_time": "20251014",
+  "sha256": "ac100b46916296f8164b6301bf1efd1902cffd33f36b9b31b290acfc1fba5b10"
+ }
+}

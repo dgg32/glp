@@ -1,125 +1,116 @@
-<!-- Outline of article 5, 2026-12-22. Nothing is built yet: every result marked TBD has to be measured. Facts about the
-sources were checked on 2026-12-22 (links in "Sources and reuse terms"). Style: no "you", no question-and-answer
-framing, no "I", short sentences bridged with transitions, no "about me" framing, do not name the drug_atc graph.
-Target length 3,000-3,500 words. -->
+<!-- Outline of article 5, 2026-12-22. Topic: FDA labels (decided 2026-12-22; the Japanese version is parked in
+docs/article_japan_approvals_outline.md). Built so far: labels/ and scripts/fetch_labels.py. No model has run yet;
+results marked TBD have to be measured. Style: no "you", no question-and-answer framing, no "I", short sentences bridged
+with transitions, no "about me" framing. Target length 3,000-3,500 words. -->
 
 # Article 5 outline
 
 ## Title options
 
-1. **From Approval Text to a Governed Knowledge Graph**
-   *An LLM reads Japanese drug approvals, and SHACL decides what enters the graph*
-2. **What Is This Drug Approved For, and Since When?**
-   *Japanese indications in an RDF graph, each with a date and a quote*
-3. **What SHACL Catches When an LLM Fills the Graph, and What It Misses**
+1. **From FDA Label Text to a Governed Knowledge Graph**
+   *An LLM reads the labels, SHACL guards the graph, and a hand-checked reference shows what still gets through*
+2. **What SHACL Catches When an LLM Fills the Graph, and What It Misses**
+3. **Approved for What, Exactly?**
+   *Indications of diabetes drugs, from label text to RDF*
 
-Recommendation: title 1. Title 3 is better if the error analysis turns out to be the strongest result.
+Recommendation: title 1. Title 2 if the error analysis becomes the strongest result.
 
 ## The point in one paragraph
 
-The graph knows how much of each drug is used, but it records only diabetes and obesity as indications. Approvals for
-heart failure and chronic kidney disease are missing. They are published as Japanese free text. An LLM turns that text
-into structured facts, and each fact keeps its quote, its source and its date. SHACL rejects malformed facts before they
-enter the graph. A hand-checked reference set then shows what still gets through.
+The graph records only three indications: type 1 diabetes, type 2 diabetes and obesity. The labels say much more. An LLM
+turns their text into structured facts, and each fact keeps its quote and its source. SHACL rejects malformed facts
+before they enter the graph. A hand-checked reference set then shows what still gets through.
 
 ## Introduction
 
-- **Hook.** Jardiance 10 mg was approved for chronic kidney disease in Japan on 9 February 2024. The graph from the
-  first four articles does not know this.
-- **Series recap, two sentences.** The graph holds US and Japanese diabetes drugs. It runs on open-source tools.
-- **Key results up front.** Extraction accuracy (TBD), share of errors caught by SHACL (TBD), number of new indications
-  (TBD).
-- **Figure 1.** Pipeline: approval list → LLM → candidate facts with quotes → SHACL gate → human review → graph.
+- **Hook.** For the graph, Jardiance is a type 2 diabetes drug and nothing else. Its label also names heart failure and
+  chronic kidney disease.
+- **Scale.** A keyword screen finds such statements in 15 of the 29 labels, which cover the 32 branded products.
+  (Preliminary; replace with the count from the reference set.)
+- **Series recap, two sentences.**
+- **Key results up front.** Precision and recall (TBD), share of errors caught by SHACL (TBD).
+- **Figure 1.** Pipeline: label text → LLM → candidate facts with quotes → quote check → SHACL → review → graph.
 
-## 1. The source decides the design
+## 1. Which label counts
 
-- The obvious source is the package insert (添付文書). However, the manufacturers hold its copyright, and PMDA's search
-  page forbids copying it without their permission. Automated downloads are not allowed either.
-- PMDA's yearly lists of new drug approvals (新医薬品の承認品目一覧) are a better fit. There is one list per fiscal
-  year, from FY2004 on (FY2020 and FY2023 come as Excel and PDF; the formats of the other years are not checked yet). Each row has the approval date, brand, company, active ingredient, type of approval and
-  indication text.
-- The lists also give something the insert does not show directly: when each indication was added.
-- **Table 1.** Sources, licences and what each contributes.
+- openFDA holds several labels per brand, because repackagers publish their own, and theirs can be years old.
+- **Jardiance (cache of 14 October 2026): 9 labels, 5 different texts.** Only 4 of the 9 mention chronic kidney disease.
+  The current pipeline takes a majority vote, so a vote would drop a valid indication.
+- **Wegovy: the graph used a repackager's label from April 2024.** Novo Nordisk's own label is in openFDA, but without
+  the drug codes the pipeline searches by. It also covers MASH, a liver disease, which the older label lacks.
+- **Ozempic: same problem.** The code search finds the tablet label from Novo Nordisk, but not its injection label.
+- Decision: one pinned manufacturer label per brand, with version and SHA-256 (`labels/sources.csv`,
+  `labels/manifest.json`).
+- Lesson: provenance is part of the answer. A correct extraction from an outdated label is still wrong.
 
-## 2. An approval is an event
+## 2. An indication is more than a disease name
 
-- Today `dm:hasIndication` links a product straight to an indication, without a date or a source sentence.
-- New class (working name `dm:RegulatoryApproval`): product, indication, date, type (new drug, new indication, new
-  dosage), authority, quote and source row. This is the same move as the price listing in article 4: a fact that
-  belongs to a point in time becomes a node of its own.
-- `dm:hasIndication` stays, so existing queries keep working.
-- New SKOS concepts for heart failure and chronic kidney disease, with en/ja/zh labels and MeSH links.
-- Conditions are the hard part. An approval can be limited to certain patients or strengths. The Jardiance approval for
-  kidney disease names only the 10 mg tablet.
-- **Code 1.** The Jardiance approval in Turtle.
+- Three label sentences that a list of diseases cannot tell apart:
+  - "...hospitalization for heart failure in adults **with heart failure**": heart failure is the condition.
+  - "...hospitalization for heart failure in adults **with type 2 diabetes**...": heart failure is only the outcome.
+  - "**Not recommended** ... in patients with type 1 diabetes mellitus": a limitation, not an indication.
+- New class (working name `dm:IndicationStatement`): product, condition, further required conditions, aim, minimum age,
+  quote, source label.
+- `dm:hasIndication` stays and is derived from the statements, so existing queries keep working.
+- New SKOS concepts with en/ja/zh labels and MeSH links: Heart Failure (D006333), Renal Insufficiency, Chronic
+  (D051436), Cardiovascular Diseases (D002318), Overweight (D050177), Diabetic Nephropathies (D003928). MASH: check
+  whether D065626 (Metabolic Dysfunction-Associated Steatotic Liver Disease) is an exact or only a broader match.
+- **Code 1.** One Jardiance statement in Turtle.
 
-## 3. An LLM reads, the graph decides
+## 3. Three readers
 
-- The model gets one row at a time and returns a fixed structure: indication, restriction, approval type and the exact
-  quote.
-- It may only choose indications from the SKOS vocabulary. Otherwise it returns "unmapped", which goes to a person.
-- A simple check confirms that each quote appears word for word in the source row.
-- Provenance (PROV-O) records the model, the prompt version and the source file.
-- **Baseline.** Plain pattern matching on 「…を効能・効果とする」. The phrase is regular, so the LLM has to prove that it
-  adds something.
+- **A. Pattern matching:** the current code, plus a fair version with the new terms added.
+- **B. LLM alone:** fixed output structure, conditions only from the SKOS vocabulary, "OTHER" allowed.
+- **C. LLM with checks:** the same output after the quote check and SHACL.
+- The quote check needs no model: each quote must appear word for word in the label.
+- Provenance (PROV-O) records the model, the prompt version and the label version.
 
 ## 4. SHACL as the gate
 
-- New rules, each with a deliberately broken example:
-  - every approval has a date, an indication, a quote and a source
-  - the active ingredient in the row matches the product's ingredient
-  - the combination of product, indication and date is unique
-  - an indication on a product is backed by at least one approval (as a warning, because older approvals are missing)
-- Rejected facts go to a review list with the reason.
-- **Figure 2.** One rejected fact in rdf_workbench.
+- Every statement has a condition, an aim, a quote and a source.
+- The minimum age is a whole number from 0 to 18.
+- Condition and aim fit together, e.g. `weight reduction` only with obesity or overweight.
+- The component is an active ingredient of the product.
+- A quote taken from "Limitations of Use" is rejected.
+- Each rule gets a deliberately broken example, as before.
+- **Figure 2.** One rejected statement in rdf_workbench.
 
 ## 5. What gets through
 
-- Reference set: all rows for the diabetes ingredients in the graph (64 in Japan), checked by hand before the model
-  runs.
-- **Table 2.** Precision and recall for pattern matching, the LLM alone, and the LLM with SHACL (TBD).
-- **Table 3.** Errors by type, and which layer caught them: quote check, SHACL, reviewer, nobody (TBD).
-- Expected lesson: SHACL finds facts with the wrong form. A plausible but wrong fact, such as a missed restriction,
-  has the right form and passes. The review list therefore has to be chosen by risk, not only by rule violations.
+- Reference set: all 29 labels, annotated by hand before any model runs (`labels/reference.xlsx`,
+  `labels/GUIDELINES.md`).
+- **Table 1.** Precision and recall of A, B and C, three runs each for the LLM (TBD).
+- **Table 2.** Errors by type and by the layer that caught them: quote check, SHACL, reviewer, nobody (TBD).
+- Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
+  entered as a condition, has the right form and passes.
 
 ## 6. What the graph can now answer
 
-- Which drugs are approved for heart failure or kidney disease in Japan, and since when.
-- Monthly use before and after a new approval, for approvals that fall within the monthly data (from April 2024).
-- Caveat: NDB does not say why a drug was prescribed. A rise after an approval is not proof that the approval caused it.
+- Which SGLT2 inhibitors and GLP-1 drugs are indicated for heart failure or kidney disease.
+- How much Connecticut prescribing goes to drugs with such an indication, by specialty (e.g. cardiology, nephrology).
+- Caveats: the claims are from 2024 and the labels from 2025 and 2026. Part D does not say why a drug was prescribed.
 
 ## Conclusion
 
-- The licence of a source shapes the model as much as its content does.
+- The choice of source mattered before any model read a word.
 - An LLM can fill a graph if every fact carries its quote and passes a gate.
 - The gate checks form. People still have to check meaning, and the graph shows them where to look.
 
-## Sources and reuse terms (checked 2026-12-22; not legal advice)
-
-| Source | Terms | Consequence |
-|---|---|---|
-| [PMDA website](https://www.pmda.go.jp/0048.html), approval lists included | Public Data License 1.0 unless noted otherwise: reuse and commercial use allowed, source must be named, edits must be stated. No other notice found on the two list pages checked (FY2020, FY2023). | Quotes and derived data can be published with attribution. |
-| [Package inserts](https://www.pmda.go.jp/searchhelp_005.html) | Copyright of the marketing authorization holders. No copying, reposting or distribution without permission, except for use in one's own hospital or pharmacy. For research use, PMDA asks users to obtain permission. | Not used as a data source, and no insert text in the repo. |
-| Downloads from PMDA | Keep to the necessary minimum. Automated crawling is not allowed. | Download the yearly files by hand and record their hashes. |
-| [Public Data License 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) | Third-party rights inside the content remain the user's responsibility. | Quote only the indication text of each row. |
-
-Attribution line: 出典：「新医薬品の承認品目一覧」（独立行政法人医薬品医療機器総合機構（PMDA））（URL）を加工して作成
-
 ## Limits to state in the article
 
-- The lists show approvals, not later removals or changed wording. They are not the current label.
-- They start with FY2004. Older drugs, such as many sulfonylureas, have no entry for their first approval.
-- They cover new drugs and changes. How far ordinary generics are included is not checked yet.
+- 29 labels are a small set. The two Jentadueto, Janumet and Synjardy labels are nearly the same text.
+- The 19 products without a brand label (mostly generics) keep the current method.
+- One annotator, unless a second person checks a sample.
+- The model may know these well-known labels from training. The quote check limits this but does not remove it.
 
-## First steps
+## Sources and terms (checked 2026-12-22)
 
-1. Download three yearly files by hand (FY2014, FY2020, FY2023) and count the rows for the graph's ingredients.
-2. Stop and reconsider if pattern matching already gets nearly everything right. In that case, the article becomes one
-   about dated approvals, and the LLM moves to a side note.
-3. Build the reference set, then the ontology change, the rules and the extraction, in this order.
+- [openFDA](https://open.fda.gov/license/): CC0, with rights of others in the material reserved. No permission needed
+  from the FDA.
 
-## Decisions
+## Next steps
 
-- Scope: Japan only (decided 2026-12-22).
-- PMDA (kouhou[at]pmda.go.jp) is asked to confirm the licence for the approval lists. Email sent 2026-12-22, answer
-  pending. The whole article depends on it.
+1. Fill in `labels/reference.xlsx` by hand. **No model output before this is done.**
+2. Ontology and SKOS additions, SHACL rules with broken examples.
+3. Extraction script and evaluation script.
+4. Measure, then write.
