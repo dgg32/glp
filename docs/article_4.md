@@ -1,7 +1,7 @@
 ---
-title: "A Governed Drug Knowledge Graph Without the Cloud Trials"
-subtitle: "Oxigraph, owlrl, pyshacl and DuckDB replace Stardog and Snowflake, and a year of monthly Japanese claims data moves in"
-status: first draft 2026-12-05
+title: "A Governed Drug Knowledge Graph on Open-Source Tools"
+subtitle: "Oxigraph, owlrl, pyshacl and DuckDB replace Stardog and Snowflake"
+status: published 2026-12-22 (Medium; final text lives in the author's Obsidian archive, may differ from this draft)
 ---
 <!-- First draft of article 4, 2026-12-05. Outline: docs/article_4_outline.md. Sources: japan_extension.md (12th
 release, steps 2-5), snowflake_extension.md (step 6), docs/decisions.md (2026-12-05 entries),
@@ -9,15 +9,15 @@ data/validation/oxigraph-parity.json, data/validation/claude-eval-duckdb-trend.j
 tests/stardog-reference-changes.json, the rdf_workbench README, DuckDB JP.NATIONAL_MONTH (Figure 3). Every number
 below is taken from those files. Lines in HTML comments are notes for the author and are not part of the article. -->
 
-# A Governed Drug Knowledge Graph Without the Cloud Trials
+# A Governed Drug Knowledge Graph on Open-Source Tools
 
-## Oxigraph, owlrl, pyshacl and DuckDB replace Stardog and Snowflake, and a year of monthly Japanese claims data moves in
+## Oxigraph, owlrl, pyshacl and DuckDB replace Stardog and Snowflake
 
-Type 2 diabetes affects millions of people in Japan (1, 2), and its treatment is changing fast. Injectable drugs such as Mounjaro and Ozempic lower blood sugar and also help patients lose weight. As a result, doctors prescribe them more and more, Mounjaro in particular: it quadrupled its monthly sales within a single year. Drug makers watch such shifts to plan production, and insurers watch them to plan budgets. Japan's Ministry of Health, Labour and Welfare (MHLW) provides the data: it publishes how much of each drug was prescribed across the country, and since October 2026 it does so for each month instead of only for the whole year.
+Type 2 diabetes affects millions of people in Japan (1, 2), and its treatment is changing fast. Injectable drugs such as Mounjaro and Ozempic lower blood sugar and also help patients lose weight. As a result, doctors prescribe them more and more, Mounjaro in particular: its monthly sales in Japan quadrupled within a single year. Drug makers watch such shifts to plan production, and insurers watch them to plan budgets. Japan's Ministry of Health, Labour and Welfare (MHLW) provides the data: it publishes how much of each drug was prescribed across the country, and since October 2026 it does so for each month instead of only for the whole year.
 
-Three earlier articles (1, 2, 3) built a governed knowledge graph of the type 2 diabetes drug market in the US and Japan. The first article modelled it with OWL, SKOS and SHACL and loaded it into Stardog. The second and third articles compiled the same ontology into a Snowflake semantic view and into Neo4j's Ontology Graph Specification. However, the monthly data is far larger than the Stardog free tier can hold, and the Snowflake trial lasts only 30 days. This article therefore moves the graph onto open-source tools that run on a laptop. Oxigraph stores the graph and answers SPARQL queries. owlrl computes the OWL inferences, and pyshacl checks the SHACL shapes. DuckDB, finally, runs the semantic views and holds the monthly data.
+Three earlier articles (1, 2, 3) built a governed knowledge graph of the type 2 diabetes drug market in the US and Japan. The first article modeled it with OWL, SKOS and SHACL and loaded it into Stardog. The second and third articles compiled the same ontology into a Snowflake semantic view and into Neo4j's Ontology Graph Specification. However, the monthly data is far larger than the Stardog free tier can hold, and the Snowflake trial lasts only 30 days. This article therefore moves the graph onto open-source tools that run on a laptop. Four tools split the work of the two cloud services. Oxigraph stores the graph and answers SPARQL queries. owlrl computes the OWL inferences, and pyshacl checks the SHACL shapes. DuckDB takes Snowflake's place: it runs the semantic views and holds the monthly data. A fifth tool, rdf_workbench, is a small open-source editor that runs in the browser. It is used to browse, query, validate and edit the RDF files, much as Stardog Studio did.
 
-In short, the laptop stack can take over from the cloud stack. Every answer stays exactly the same, and the first months of fiscal year 2025 (FY2025) fit in without a storage limit. The price is slower checks and no shared server. In return, every tool is open source and free. The code is in the same GitHub repository as before.
+In short, the laptop stack can take over the core work of the cloud stack: storing the graph, answering queries, reasoning, checking the data and serving the semantic views to AI agents. The stored SPARQL queries return the same results as on Stardog, and the first months of fiscal year 2025 fit in without a storage limit. Moreover, the stack costs nothing: no license fees, no compute credits and no trial that runs out. No vendor holds the data, and anyone can rerun the whole pipeline without an account. However, some platform features have no replacement, such as the built-in AI assistants (Stardog Voicebox and Snowflake Cortex Analyst). The checks also run slower, and the graph no longer sits on a shared server that several users can query at once. The code is in the same GitHub repository as before.
 
 <!-- Figure 1: architecture before and after. The RDF master graph (OWL, SKOS, SHACL) is the same in both.
 Before: Stardog (store, reasoning, SHACL gate) and Snowflake (semantic views). After: Oxigraph + owlrl + pyshacl
@@ -31,9 +31,9 @@ Figure 1. The same graph before and after the move. Image by author.
 
 ## 1. Oxigraph, owlrl, pyshacl and DuckDB take over from Stardog and Snowflake
 
-Stardog served this project well, but the free tier was tight. A database may hold one million edges, and this graph already used 738,000 of them. A full fiscal year of the monthly NDB release holds about 1.4 million cells, so it would not fit. Moreover, an account may hold only three databases, and there are no backups. Queries stop after five minutes, and heavy reasoning queries sometimes made the instance answer with HTTP 503 for a few minutes. On 25 October 2026, the instance ran out of disk after several full reloads, and the database had to be rebuilt from local files. The Snowflake trial ended on 30 November. A snapshot of every table was taken the day before.
+Stardog met the needs of the first three articles; however, its free tier imposed tight limits. A database may hold one million edges, and the graph built in those articles already used 734,000 of them. A full fiscal year of the monthly NDB release holds about 1.4 million cells, so it would not fit. Moreover, an account may hold only three databases, and there are no backups. Stardog also reclaims a free endpoint after seven days of inactivity, and it sends a warning email after only three. The graph therefore needed a login at least once a week to survive. Queries stop after five minutes, and heavy reasoning queries sometimes made the instance answer with HTTP 503 for a few minutes. On 25 October 2026, the instance ran out of disk after several full reloads, and the database had to be rebuilt from local files. Snowflake, meanwhile, charges for every query and every stored table once the trial ends.
 
-Each role of the two services needed a replacement (Table 1). The guiding rule was simple: the RDF files in the repository stay the master copy, and every engine only reads them.
+Each core role of the two services got an open-source replacement (Table 1). Besides the four tools in the title of this section, a fifth, rdf_workbench, replaces Stardog Studio for browsing the graph. The guiding rule was simple: the RDF files in the repository stay the master copy, and every engine only reads them.
 
 | Role | Before | After |
 |---|---|---|
@@ -46,17 +46,17 @@ Each role of the two services needed a replacement (Table 1). The guiding rule w
 
 Table 1. Each service and its replacement.
 
-Some features have no replacement. Stardog Voicebox and Snowflake Cortex Analyst are gone, and so is the Stardog virtual graph over Snowflake. Database roles and service users are gone as well. On DuckDB, the MCP server is read-only because it opens the database file in read-only mode. That guarantee is simpler than a role, yet it holds only on one machine.
+Some platform features have no replacement. Stardog Voicebox and Snowflake Cortex Analyst are gone, and so is the Stardog virtual graph over Snowflake. Database roles and service users are gone as well. On DuckDB, the MCP server is read-only because it opens the database file in read-only mode. That guarantee is simpler than a role, yet it holds only on one machine.
 
-## 2. Proving that the answers did not change
+## 2. Query parity with Stardog
 
-A migration is only safe if the answers stay the same. The project has 15 stored SPARQL queries. They range from the SGLT2 share by prescriber specialty in Connecticut to the GLP-1 products in each Japanese drug category. Two of them need reasoning, so they run with reasoning off and on. That gives 17 results to compare.
+A migration is only safe if the answers stay the same. The project has 15 stored SPARQL queries, from the SGLT2 share by prescriber specialty in Connecticut to the GLP-1 products in each Japanese drug category. Two of them run with reasoning off and on, which gives 17 results to compare.
 
-### Freeze once, compare from then on
+### 2.1 Freeze once, compare from then on
 
-The comparison needs a fixed reference. Therefore every query ran one last time on the live Stardog database. The script used only read-only HTTP GET requests, and it saved the exact results to `tests/stardog-reference.json` together with the ontology version Stardog held (0.6.0). From then on, the check runs without Stardog.
+The comparison needs a fixed reference. Therefore every query ran one last time on Stardog, and the exact results were saved to a file. From then on, the check runs without Stardog.
 
-On the other side, the script loads every file of the build manifest into an in-memory Oxigraph store, one named graph per file as in Stardog. This takes about one second for 734,000 quads. Then it runs each query and compares the rows with the frozen ones. Row order does not matter, so the rows are compared as multisets. Numbers may differ by one part in a billion, because two engines can round a division differently. Strings must match exactly, including their language tags. Only the two provenance queries are compared more loosely. They report content hashes and build times, which change with every build, so only their columns and row counts must match (Code 1).
+On the other side, the script loads the source RDF files into Oxigraph, one named graph per file as before. Then it runs each query and compares the rows with the frozen ones. Row order does not matter. Numbers may differ by one part in a billion, because two engines can round a division differently. Strings, however, must match exactly, including their language tags (Code 1).
 
 ```python
 def compare(variables, ref_rows, got_rows):
@@ -76,15 +76,15 @@ def compare(variables, ref_rows, got_rows):
 
 Code 1. The comparison: exact matches first, then numbers with a tolerance (shortened).
 
-### Reasoning without a reasoning engine
+### 2.2 Reasoning without a reasoning engine
 
-Stardog infers new facts when a query runs. For example, the ontology defines a GLP-1 product as any product with a GLP-1 receptor agonist as active substance, and Stardog finds those products at query time. Oxigraph has no reasoner. Instead, the Python library owlrl computes the OWL 2 RL closure once, before the queries run. The inferred triples go into their own named graph, about 111,000 of them in 222 seconds. "Reasoning on" then simply means querying the source graphs plus that graph. The 150,000 NDB observations are left out of the closure, because no axiom says anything new about them. One detail needed a fix: owlrl also derives a few triples with a literal as subject, which RDF cannot store. The script drops them.
+Stardog infers new facts when a query runs. For example, the ontology defines a GLP-1 product as any product with a GLP-1 receptor agonist as active substance. Oxigraph has no reasoner. Instead, the Python library owlrl computes the inferences once, before the queries run, and stores them in their own named graph (about 113,000 triples). "Reasoning on" then simply means querying that graph as well.
 
-The result is 17 of 17. Every row matches, including the two reasoning queries in both modes. A check that always passes proves nothing, however. Therefore six tests damage the frozen results on purpose and expect a difference. They change a number by one millionth, move a label to another language, delete a row and duplicate one. A further test shows that Stardog's reasoning-on and reasoning-off results differ, so the inferred graph is what makes those queries match.
+All 17 results match, including both reasoning modes. A check that always passes proves nothing, however. Like a PCR run without a positive control, it cannot tell "no difference" from "not working". Therefore further tests damage the frozen results on purpose, for example by changing a number or deleting a row, and expect the check to fail. All these tests pass: the check catches every damaged result and names the wrong row.
 
-### A frozen reference needs a change log
+### 2.3 A frozen reference needs a change log
 
-A frozen reference has one weakness. The graph will change, and some answers are meant to change with it. Section 4 adds products, so the number of GLP-1 products in one Japanese drug category grows from 23 to 28. Freezing the reference again would hide that change among all the others. Instead, the change is written down with its old value, its new value and its reason (Code 2). The script applies the entry to the Stardog rows before it compares them. If the entry no longer matches its row, the check fails like any other difference.
+A frozen reference has one weakness: the graph will change, and some answers are meant to change with it. Section 4 adds products, so the number of GLP-1 products in one Japanese drug category grows from 23 to 28. Updating the reference, however, risks accepting accidental changes along with the intended one. To avoid that, only the intended change is written down, with its old value, its new value and its reason (Code 2). The check then expects 28 in that one row and Stardog's frozen answer in every other row. An accidental change therefore still fails the check.
 
 ```json
 {"query": "jp-glp1-by-japanese-category-reasoning reasoning=on",
@@ -97,35 +97,30 @@ A frozen reference has one weakness. The graph will change, and some answers are
 
 Code 2. A known change, recorded instead of re-frozen.
 
-### Speed, and one surprise
-
-Most queries finish in under a second on both engines. The heaviest one, however, is much slower on Oxigraph. The SGLT2 share by prefecture takes 37.6 seconds there and 1.1 seconds on Stardog. The comparison of class mixes between Japan and Connecticut takes 11.4 seconds. For a project of this size, that is acceptable. One behaviour of Oxigraph was a surprise. When several named graphs serve as the default graph, a triple that appears in two of them is counted twice, whereas a SPARQL merge would count it once. No query here was affected, yet aggregates over overlapping graphs could be.
-
 ## 3. A workbench instead of a cloud console
 
-Scripts check a graph well. However, people also need to browse it: open a class, follow a concept up its hierarchy and look at one product's triples. Stardog Studio did this before. Here, rdf_workbench takes over, a small open-source tool in the style of VocBench that runs locally without Java ([GitHub](https://github.com/dgg32/rdf_workbench)). A project is a folder with a `project.toml` file. Each listed file becomes one named graph with a role (ontology, vocabulary, data or shapes), and each graph can be switched on and off. The tool offers SPARQL, SHACL validation and an OWL 2 RL switch. When it saves an edit, it patches the Turtle text rather than rewriting the file, so comments survive and the files stay the source of truth.
+Scripts check an RDF graph well. However, users also need an RDF editor such as Stardog Studio to browse and edit the vocabularies, relations and hierarchies. In this project, rdf_workbench takes that role: a small open-source tool in the style of VocBench that runs locally without Java ([GitHub](https://github.com/dgg32/rdf_workbench)). A project is a folder with a `project.toml` file. Each listed file becomes one named graph with a role (ontology, vocabulary, data or shapes), and each graph can be switched on and off. The tool offers SPARQL, SHACL validation and an OWL 2 RL switch. When it saves an edit, it changes only the affected lines of the Turtle file and keeps the comments. As a result, diffs stay small, and the files remain the source of truth. Most RDF tools, by contrast, write the whole graph back out, which discards comments and layout, since neither is a triple.
 
-This repository opens as a project with 13 graphs switched on by default, about 21,000 triples, in 4.5 seconds. The prescriptions, the NDB observations and the provenance graph are off. With all graphs on and reasoning enabled, the stored queries again match Stardog 17 of 17. SHACL on the real data reports only one known warning: Byetta has two application holders on record. With the deliberately broken test examples switched on, the report lists 84 violations, 7 warnings and 1 info. Reasoning takes 11 seconds on the default graphs. With everything on, it takes 597 seconds, because the workbench also reasons over the 150,000 observations. The checking scripts leave them out for that reason.
+In rdf_workbench, this project opens in 4.5 seconds, with the large graphs (prescriptions, NDB observations and provenance) switched off by default. With all graphs on and reasoning enabled, the stored queries again match Stardog 17 of 17. Reasoning then takes 597 seconds, however, because it also covers the 150,000 NDB observations. SHACL finds no violations in the real data, while the deliberately broken test examples, the positive control, fail as intended.
 
-<!-- Figure 2: rdf_workbench screenshot: the therapeutic-class tree with Japanese labels, and the SHACL tab with the
-report grouped by rule id (JP10-JP15 visible if possible). -->
-![](figure2.png)
+<!-- Figure 2: two rdf_workbench screenshots. 2a: Data > Concepts, scheme 糖尿病治療薬の薬効群, SGLT2阻害薬 selected.
+2b: SHACL > Validation with tests/shacl/broken-examples.ttl switched on, JP12 on 価格違い錠, cropped to the detail
+panel (Data triples show the linked price listings). On Medium, the two sit side by side in one image grid. -->
+![](figure2a.png)
 
-Figure 2. The graph in rdf_workbench, with Japanese labels and the SHACL report grouped by rule. Image by author.
+![](figure2b.png)
 
-A second tool is also a second reader, and it found three gaps in the data. First, the eight concept schemes had their titles only in `dcterms:title`. The workbench reads `rdfs:label` and `skos:prefLabel`, so it showed the schemes as fragments of their IRIs. Each scheme now carries its title as `rdfs:label` in English, Japanese and Chinese. Second, the SHACL messages had no rule ids. The report groups results by an id at the start of the message, so the 61 rules of that time fell into 21 groups. Every message now starts with an id by section, such as JP3 for Japanese products or C13 for claims. Third, the messages existed only in English, so the workbench's language setting had nothing to switch. Every message now also exists in Japanese.
-
-Language tags then caused trouble in two other tools. pyshacl 0.40.1 drops the tags of messages from SPARQL-based rules. Stardog, in turn, puts only one of a rule's two messages into a result, and for some rules it picks the Japanese one. Therefore all scripts now read messages through one small helper. It takes the English message if there is one; otherwise it finds the English message with the same rule id in the shapes file.
+Figure 2. The graph in rdf_workbench. Left: the drug class SGLT2阻害薬 with its labels in three languages, its hierarchy and its links to ATC and MeSH. Right: one of the SHACL violations in the deliberately broken examples. The product's price (166.0) disagrees with its FY2024 listing (150.0), and the panel shows both, next to the rule that compares them. Image by author.
 
 ## 4. Monthly data puts time into the model
 
-The NDB Open Data is Japan's national claims database in aggregate form. Its 11th release covers FY2024 (April 2024 to March 2025) as one annual table per dimension, and the graph has held it since the first article. The 12th release is new and monthly. MHLW published it on 6 October 2026, pulled it three days later and posted it again on 16 October with a corrected May file. So far, it covers April to June 2025. The layout matches the 11th release, apart from the month tables, and so do the masking rules: a cell below 1,000 tablets, or below 400 for injections, appears as a dash. In scope are 466 products and 351,728 cells for the three months. Because a month holds only about a twelfth of a year's volume, 37% of the cells are masked, against 24% in the annual data. Cleaning the new release was routine. Its meaning, however, raised three traps.
+The NDB Open Data is Japan's national claims database in aggregate form. Its 11th release covers FY2024 (April 2024 to March 2025), and the graph has held it since the second article. It breaks the year down by prefecture, by sex and age, or by month, but never by two of these at once. Monthly figures therefore exist only as national totals. The latest release, the 12th, publishes every table per month, so prefecture and age can now be followed monthly, too. MHLW published this release in October 2026. So far, it covers April to June 2025. The layout matches the 11th release, apart from the month tables, and so do the masking rules: a cell below 1,000 tablets, or below 400 for injections, appears as a dash. In scope are 466 products and 351,728 cells for the three months. Because a month holds only about a twelfth of a year's volume, 37% of the cells are masked, against 24% in the annual data. The new release was easy to clean. Comparing it with the previous one, however, is harder, for three reasons. First, prices change every April (Section 4.1). Second, some original drugs have been counted under two receipt codes since October 2024 (Section 4.2). Third, 53 products of the 11th release no longer appear in the 12th (Section 4.3).
 
-### Trap 1: the price year
+### 4.1 Prices change every April
 
-Japan's national health insurance sets a price for each product, and the NDB tables print it next to the quantities. Yen values are then quantity times price. The graph called these "prices as of 2 September 2026", the date of MHLW's last update. A comparison with the official price lists proved that wrong. Each release prints its own fiscal year's prices. The 11th release matches the list of 19 March 2025, the end of FY2024. The 12th matches the list of 18 March 2026, the end of FY2025. The difference matters, because prices are revised every April. Of the 457 products in both releases, 391 changed price. The ontology's comments were corrected first in version 0.6.1. Fortunately, the published articles never stated a price date.
+Japan's national health insurance sets a price for each product and revises the prices every April. The NDB tables print a price next to the quantities, but they do not say which year it belongs to. The graph had assumed it was today's price. A comparison with the official price lists proved that wrong: each release prints the prices of its own fiscal year. The difference matters: of the 457 products in both releases, 391 changed price.
 
-The model needed a real change, too. A price belongs to a product and a fiscal year together, so it became a node of its own. Ontology 0.7.0 adds the class `dm:NhiPriceListing`, with a fiscal year and a listed price, one for each product and year (Code 3). In total, the graph holds 976 listings. The old property `dm:nhiPrice` stays on the product as the FY2024 price, because the graph's quantities are FY2024's. As a result, the seven Japan queries, their Cypher twins and the semantic views stay unchanged. Six new SHACL rules keep the two in step. Every Japanese product needs a listing, and a product with FY2024 quantities needs an FY2024 price that equals its FY2024 listing. Moreover, a product may have only one listing per year, and each listing has exactly one year and one positive price.
+The model therefore needed a change. Each product now has one price listing per fiscal year, a separate node of the class `dm:NhiPriceListing` (Code 3). The old property `dm:nhiPrice` stays on the product as the FY2024 price, so the existing queries and semantic views keep working unchanged. The FY2024 price is now stored twice: on the product and in its FY2024 listing. New SHACL rules make sure the two copies cannot drift apart. Moreover, every Japanese product must have at least one listing.
 
 ```turtle
 data:product/jp/610443002 a dm:MedicinalProduct ;
@@ -143,26 +138,33 @@ data:product/jp/610443002/price/2025 a dm:NhiPriceListing ;
 
 Code 3. Amaryl 1 mg with its two price listings (shortened). The April 2025 revision cut the price from 11.0 to 10.4 yen.
 
-### Trap 2: one product, two codes
+### 4.2 One product, two codes
 
-Since October 2024, a patient who insists on a long-listed original drug instead of its generic pays part of the difference. This scheme is called 選定療養. For billing, such originals received a second receipt code, while their YJ code, the product code of the price list, stayed the same. Amaryl 1 mg is an example. Its base receipt code seems to halve in October 2024 and to jump back in April 2025, when Amaryl left the scheme. Neither movement is real. Summed per YJ code, the series is smooth. It falls from 3,273,000 tablets in September 2024 to 2,707,000 in October, as patients move to generics, and reaches 2,181,000 in March 2025 and 2,319,000 in April. The rule that follows is simple. A trend must group by YJ code, substance or class, never by receipt code.
+The NDB identifies each drug by two codes. The YJ code comes from the price list and names the product. The receipt code is used for billing. Until October 2024, an original drug usually had one of each. Then Japan introduced a surcharge called 選定療養: a patient who chooses an off-patent brand-name drug over its cheaper generic now pays part of the price difference. There are exemptions, however. For example, no surcharge is due when the doctor considers the brand medically necessary, or when the pharmacy cannot supply the generic. To tell the two cases apart, each affected brand received a second receipt code. From then on, the same tablet was counted under two receipt codes, one with the surcharge and one without.
 
-### Trap 3: products that disappear
+Amaryl 1 mg, a sulfonylurea, shows the effect. Its original receipt code lost about half of its tablets in October 2024. The tablets did not disappear, however. Most of the missing ones were simply counted under the new code. Both codes together fell far less, as some patients switched to generics. Under its YJ code, which covers both receipt codes, the product shows that true trend. Therefore a trend must never follow a single receipt code. It must count by YJ code, or by a wider group that includes all codes: the active ingredient (glimepiride, in Amaryl's case) or the drug class (sulfonylureas).
 
-Fifty-three products of the 11th release are missing from the 12th. Thirty-two of them are no longer on the price list at all. The other 21 are still listed, so each was traced through the monthly tables of the 11th release, and none is a data loss. Two are the extra 選定療養 codes from Trap 2. Fourteen are generics from makers that stopped selling them in autumn 2024. Their usage falls to zero from October 2024. Yet the current price list still carries their YJ codes, because generics of the same ingredient share one code. Therefore "still on the price list" does not mean that a product is still sold. The other five were tiny products that faded out before April 2025.
+### 4.3 Products that disappear
 
-In the other direction, nine products are new. Among them is Zepbound, tirzepatide for obesity, in four strengths. It contains the same substance as Mounjaro, yet its approved indication is different, so its curated indication is obesity, as for Wegovy. Almost all of its cells are masked. Only June 2025 shows a number: 551 kits of 2.5 mg, worth 1.69 million yen.
+Fifty-three products of the 11th release are missing from the 12th. A missing product could mean lost data, so each one needed an explanation. Thirty-two of them were removed from the price list, so they can no longer be prescribed. The other 21 are still on the price list, so their monthly usage in the 11th release was checked one by one. Two are the extra surcharge codes from Section 4.2, which the new release no longer uses. Fourteen are generics whose makers stopped selling them in autumn 2024: their usage drops to zero in October 2024. They stay on the price list only because all generics of one active ingredient share one YJ code. In other words, a product on the price list is not necessarily still sold. The last five were small products whose usage faded out before April 2025. Therefore none of the 53 is lost data.
 
-### Where each part lives
+In the other direction, nine products are new. Among them is Zepbound, in four strengths. It contains the same active ingredient as the diabetes drug Mounjaro, tirzepatide, but it is approved only for obesity. The graph therefore records obesity as its indication, as it does for Wegovy. Zepbound is still rarely used, so almost all of its monthly figures are masked. Only June 2025 shows a number: 551 kits of the 2.5 mg strength, worth 1.69 million yen.
 
-The graph now holds all 519 products of both releases and their 976 price listings, 738,545 triples in total. The FY2025 quantities, however, stay in DuckDB. As RDF observations, they would add about two million triples, while the graph adds no meaning to them that the tables lack. In short, the graph keeps the meaning and DuckDB keeps the volume. Nine checks tie the two together when the monthly data loads, and each one is proven to fire on damaged input. For example, one check requires that DuckDB derives the same drug classes as the graph for every product. Another requires that the graph's price for each year equals the price printed in that year's release.
+### 4.4 The graph keeps the meaning, DuckDB the monthly quantities
 
-## 5. A trend layer and an agent with traps
+The graph now holds all 519 products of the two fiscal years and their price listings. The monthly quantities of FY2025, however, stay in DuckDB. As RDF, they would add about two million triples, yet the graph would add nothing to their meaning. The FY2024 quantities remain in the graph, because the Japan queries in the parity check depend on them, and DuckDB holds a copy. DuckDB therefore covers both years. A new project could split the data more cleanly: all quantities in DuckDB, and only the products, prices, vocabularies and rules in the graph.
 
-The monthly data needed a semantic layer of its own, like the Snowflake view for the annual data in the second article. It is called JAPAN_TREND and is generated by the same script as before, from the same ontology terms, labels and class tree. Its main dataset is one national series per product and month from April 2024. FY2024 comes from the graph and FY2025 from the 12th release, and the yen values use each fiscal year's prices. Prefecture and age by month exist only from April 2025. The view defines ten metrics. Its instructions tell a reader to follow trends by substance, class or YJ code and never by receipt code. The view is deployed in the same transaction as the monthly tables, and it is checked there: each of its four verified queries must return what plain SQL over the tables returns.
+Checks tie the two together whenever the monthly data loads. For example, DuckDB must assign every product to the same drug class as the graph. Moreover, the graph's price for each year must equal the price printed in that year's release. Like the comparison in Section 2.2, each check was tested with deliberately damaged data as a positive control.
+
+## 5. A trend layer, tested with trick questions
+
+### 5.1 The trend layer
+
+The monthly data needed a semantic layer of its own, like the Snowflake view in the second article. This view, JAPAN_TREND, is generated by the same script from the same ontology, so it shares the labels and the class tree. For each product, it holds the quantity used in all of Japan, month by month from April 2024. It also gives the value in yen, calculated with the prices of the fiscal year in which the month falls. Its instructions repeat the rule from Section 4.2: follow a trend by YJ code, active ingredient or class, never by receipt code. Before the view goes live, its example queries must return the same numbers as plain SQL over the DuckDB tables, which hold both fiscal years.
 
 <!-- Figure 3: line chart, national yen per month (billion yen, unmasked values, each fiscal year's prices), 2024-04 to
-2025-06, from DuckDB JP.NATIONAL_MONTH joined to JP.PRODUCT_SUBSTANCE_ALL:
+2025-06, from DuckDB JP.NATIONAL_MONTH joined to JP.PRODUCT_SUBSTANCE_ALL; every product that contains the substance
+counts, so empagliflozin includes the combination Tradiance (Jardiance alone: 6.18 in 2024-04, 8.09 in 2025-06):
 month    empagliflozin semaglutide tirzepatide
 2024-04  9.00  6.31  1.10
 2024-05  8.77  6.00  1.12
@@ -184,40 +186,38 @@ Mark the fiscal-year boundary between 2025-03 and 2025-04. -->
 
 Figure 3. Monthly spending in Japan on three substances, April 2024 to June 2025, at each fiscal year's prices. Image by author.
 
-The first trend puts numbers on the fast-moving market from the introduction (Figure 3). Tirzepatide, sold as Mounjaro, grew from 1.10 billion yen in April 2024 to 4.47 billion in March 2025 and 5.42 billion in June 2025. Semaglutide (Ozempic, Rybelsus and Wegovy) stayed between 5.8 and 6.7 billion yen a month. Empagliflozin (Jardiance) grew from 9.0 to 11.2 billion yen. One caution applies to the step from March to April 2025. It contains the April price revision as well as any change in volume.
+Figure 3 shows how fast the market moves. Tirzepatide (Mounjaro) grew from 1.1 billion yen a month in April 2024 to 5.4 billion in June 2025. Semaglutide (Ozempic, Rybelsus and Wegovy) stayed at about 6 billion yen a month, while empagliflozin (Jardiance and the combination tablet Tradiance) grew from 9.0 to 11.2 billion. The price revision of April 2025 changed the monthly spending on each of these three substances by less than 1%. Mounjaro, Rybelsus and Jardiance kept their prices. Ozempic and Wegovy became about 2.5% more expensive, while Tradiance became 2.4% cheaper. The growth in Figure 3 therefore comes almost entirely from increased use.
 
-### The agent eval
+### 5.2 Testing the agent
 
-The previous articles tested an AI agent on the semantic layer, and this one does too. Claude runs headless with only the MCP server's tools: no files, no project instructions. It answers four questions, three times each. The ground truth is plain SQL on the tables, not the semantic view, so a mistake in the view would show up as a wrong answer. Each question hides one trap (Table 2).
+As in the previous articles, an AI agent then answered questions through the semantic layer. Claude had only the MCP server's tools, without access to files or project notes. It answered four questions, three times each. Each question hid one trap, a detail in the data that easily leads to a wrong answer (Table 2). The correct answers came from plain SQL on the tables, not from the view, so a mistake in the view would show up as a wrong answer.
 
 | Question | Trap | Checks passed |
 |---|---|---|
-| Mounjaro's monthly value, up to the latest month | the series crosses the fiscal-year boundary and two sources | 3/3 |
-| Amaryl 1 mg's monthly quantity since April 2024 | two receipt codes: 2,706,561 tablets in October 2024, but 1,728,701 for the base code alone | 3/3 |
-| SGLT2 spending in June 2025 vs June 2024 | each year at its own prices: 24.20 → 27.30 billion yen; FY2024 prices would give 28.16 billion | 3/3 and 3/3 |
-| Zepbound's monthly use | not in the annual data; most cells masked | 3/3 numbers; obesity-only use noted 2/3 |
+| Mounjaro's monthly value, up to the latest month | the series spans two fiscal years and two data sources | 3/3 |
+| Amaryl 1 mg's monthly quantity since April 2024 | two receipt codes (Section 4.2) | 3/3 |
+| SGLT2 spending in June 2025 vs June 2024 | each year at its own prices | 6/6 |
+| Zepbound's monthly use | a new product with most months masked | 5/6 |
 
-Table 2. Four questions, each with a trap. Three runs per question.
+Table 2. Four questions, each with a trap, three runs each. The last two questions have two checks per run.
 
-The agent passed 17 of 18 checks. It used the semantic view in all 12 answers and never fell back to the raw tables. It grouped Amaryl by YJ code every time, which is what the view's instructions ask for. Furthermore, all three Zepbound answers read the masked months as "below 400 kits" rather than as zero. The one miss was subtle. One answer compared Zepbound with Mounjaro but did not say that Zepbound is approved only for obesity, which is why the two are separate products. The answers cost about 0.20 US dollars each at API prices and took about five turns on average.
+The agent passed 17 of 18 checks. It always used the semantic view and followed its instructions. It counted Amaryl by YJ code every time, and it read Zepbound's masked months as "below 400 kits" rather than as zero. The one miss was subtle: one answer compared Zepbound with Mounjaro without saying that Zepbound is approved only for obesity. Each answer cost about 0.20 US dollars at Claude Opus 5.5's API prices.
 
-The SGLT2 question also carries a business lesson. Spending grew by 12.8% from June 2024 to June 2025. At constant FY2024 prices, however, the same quantities would have grown by 16.4%. The April 2025 price cuts hide part of the growth in volume. A trend in yen therefore always needs a statement about which year's prices it uses.
+The SGLT2 question also carries a business lesson. Spending grew by 12.8% from June 2024 to June 2025, from 24.2 to 27.3 billion yen. At constant FY2024 prices, however, it would have grown by 16.4%, because most SGLT2 brands became cheaper in April 2025. A trend in yen therefore always needs to state which year's prices it uses.
 
 ## 6. Slower checks and no shared server, but no edge limit
 
-The move has a price, too. Stardog infers at query time, whereas the owlrl closure must be rebuilt after every change, which takes 222 seconds. Stardog also ran the SHACL gate inside the load transaction, so invalid data could never go live. Now the gate is a script, `check_local.py`, which must pass before anything is published. It takes about twelve minutes and runs SHACL, rule coverage, the OWL 2 RL consistency check and every query. The heaviest query is slower, too (37.6 seconds against 1.1). Voicebox is gone, and so is a server that several people can use at once. From Snowflake, Cortex Analyst and real database roles are gone.
+The migration to open-source tools has a price, mostly in speed. Stardog infers new facts only when a query needs them, whereas owlrl recomputes all of them after every change. Stardog also checked every load against the SHACL shapes, so invalid data could never go live. Now a script, `check_local.py`, plays that role, and it must pass before anything is published. Both owlrl and pyshacl are written in pure Python. Recomputing the inferences therefore takes almost four minutes, and the whole script about twelve, because it also reruns every query. Most queries still finish in under a second. The heaviest one, however, the SGLT2 share by prefecture, takes 37.6 seconds on Oxigraph against 1.1 seconds on Stardog, probably because Oxigraph's query planner is simpler. For a project of this size, that is acceptable. The other cost is sharing. The whole stack runs on one laptop, so colleagues can no longer query the same server. Each of them would need to run a copy.
 
-The gains are just as concrete. There is no edge limit, so all 519 products and their price listings fit, and there is no cloud disk to fill. Every check runs before a change goes anywhere, and every tool is open source. The Neo4j copy from the third article took the price listings, too, and its 13 Cypher queries still match SPARQL row for row.
-
-One last episode shows why the limits mattered. The cloud copy in Stardog received ontology 0.7.0 as a final update. The first push failed. Its SHACL gate ran all 67 rules in one query, and that query exceeded the five-minute limit. Stardog cancelled it and dropped the transaction, so the database stayed unchanged. Validated one shape at a time, the same rules took about 50 seconds, and the second push went through with no violations. The free tier's limits had started to shape the code that talks to it.
+The gains are just as concrete, and the last update to Stardog shows why they matter. The first upload of the price listings from Section 4.1 failed. Its SHACL check ran all 67 rules in one query, which exceeded the free tier's five-minute limit, so Stardog cancelled the whole upload. Checked one shape at a time, the same rules took about 50 seconds, and the second upload went through without violations. The free tier's limits had started to shape the code. On the laptop, those limits are gone: there is no cap on query time, no edge limit and no cloud disk to fill. Moreover, every tool is open source.
 
 ## Conclusion
 
-The RDF graph remains the governed master copy of this project. Which engine stores it turned out to be replaceable. Oxigraph, owlrl and pyshacl reproduce what Stardog did, and DuckDB reproduces what Snowflake did, as long as a frozen reference proves that the answers did not move. That reference also needs a change log, because a living graph changes some answers on purpose.
+The RDF graph remains the master copy of this project, while the platforms around it proved replaceable. Oxigraph, owlrl and pyshacl took over from Stardog, and DuckDB replaced Snowflake. A frozen set of reference answers showed that the query results stayed the same after the migration, and a short change log recorded what was later changed on purpose.
 
-Time was the hard part. Prices, receipt codes and product lists all change from one release to the next. Each change needed a modelling decision, not just another load. A price became a node with a fiscal year, a trend rule moved into the semantic layer's instructions, and a missing product needed tracing before it could be called harmless. Furthermore, a graph and a columnar database can share the work. The graph keeps the meaning and the rules, while DuckDB keeps the monthly volume, and a set of checks ties the two together.
+The harder part was combining data from two fiscal years. Prices, receipt codes and product lists all change from one release to the next, and each change needed a modeling decision, not just another load. Dividing the work between the graph and DuckDB kept this manageable. The graph holds the meaning and the rules, such as which price belongs to which year, while DuckDB holds the monthly quantities.
 
-MHLW will publish the rest of FY2025 in later installments, and the pipeline is ready for it. The Japanese SHACL messages still await a review by a native speaker. Meanwhile, the whole stack runs on one laptop, and every number in this article can be rebuilt from public data with the code in the repository.
+MHLW will publish the rest of FY2025 in later installments, and the pipeline is ready for them. The results in this article can be rebuilt on one laptop, from public data and the code in the repository. Over four articles, the same ontology has served Stardog, Snowflake, Neo4j and now a stack of open-source tools. Each move changed the platform, but the meaning of the data stayed in open standards that no vendor controls. A platform can be replaced within weeks. A well-governed model is what makes that possible.
 
 <!-- Author decisions (from the outline):
 - Lead story: migration first (as drafted) or time in the model first (title 2).
