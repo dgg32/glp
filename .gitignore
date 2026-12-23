@@ -20,3 +20,5 @@ data/neo4j/
 # Local DuckDB mirror of the Snowflake tables (same data as data/snowflake/)
 data/duckdb/
 .venv-duckdb/
+# The label graph of article 5: rebuilt by scripts/build_label_graph.py; holds label texts and claims
+data/rdf-labels/

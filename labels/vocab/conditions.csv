@@ -1,0 +1,11 @@
+id,mesh_id,mesh_match,pref_en,alt_en,definition_en,pref_ja,pref_zh,keep_curated,alternative_to,base_indication,scope_note_en
+T2DM,D003924,exact,,,,2型糖尿病,2型糖尿病,,T1DM,T2DM,
+T1DM,D003922,exact,,,,1型糖尿病,1型糖尿病,,T2DM,T1DM,
+Obesity,D009765,exact,,,,肥満症,肥胖症,,Overweight,Obesity,
+Overweight,D050177,exact,,,,過体重,超重,,Obesity,,"MeSH places Obesity under Overweight. FDA labels name them as alternatives (""either obesity or overweight""), so here they are separate conditions."
+HeartFailure,D006333,exact,,,,心不全,心力衰竭,zh,,,
+CKD,D051436,exact,,,,慢性腎臓病,慢性肾脏病,,,,
+DiabeticNephropathy,D003928,exact,,,,糖尿病性腎症,糖尿病肾病,,,,
+CVD,D002318,exact,,,,心血管疾患,心血管疾病,,CVRisk,,"FDA labels say ""established cardiovascular disease"", in contrast to risk factors alone (see High Cardiovascular Risk)."
+CVRisk,D000082742,close,High Cardiovascular Risk,Multiple Cardiovascular Risk Factors,"High risk of cardiovascular events, or several risk factors for them, without the label requiring established cardiovascular disease.",心血管疾患高リスク,心血管高风险,,CVD,,"A patient group named in FDA labels (""multiple cardiovascular risk factors"", ""at high risk for these events""), not a disease. MeSH has only the risk factors themselves."
+MASH,D065626,broad,Metabolic Dysfunction-Associated Steatohepatitis,MASH|NASH|Nonalcoholic Steatohepatitis,"The inflammatory form of metabolic dysfunction-associated steatotic liver disease (MASLD), formerly called nonalcoholic steatohepatitis (NASH).",代謝機能障害関連脂肪肝炎,代谢功能障碍相关脂肪性肝炎,,,,"MeSH has no descriptor of its own for MASH, only for the broader MASLD."

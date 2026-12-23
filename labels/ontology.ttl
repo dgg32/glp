@@ -1,0 +1,135 @@
+@prefix lbl:     <https://dgg32.github.io/glp/labels/ontology#> .
+@prefix dm:      <https://dgg32.github.io/glp/ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# The ontology of article 5. It uses dm:MedicinalProduct and dm:Substance of the diabetes drug market ontology
+# (articles 1-4, version 0.7.0) and changes nothing there: that graph does not know this module.
+
+<https://dgg32.github.io/glp/labels/ontology> a owl:Ontology ;
+    dcterms:title "Drug Label Indication Ontology"@en , "添付文書の適応症オントロジー"@ja , "药品说明书适应症本体"@zh ;
+    dcterms:description "What FDA drug labels say about the use of a product: for which patients, with which aim, from which age, and in which words. An extension of the Diabetes Drug Market Ontology, kept as a separate module and loaded only into the label graph."@en ;
+    dcterms:creator "Sixing Huang" ;
+    dcterms:created "2026-12-23"^^xsd:date ;
+    dcterms:license <https://opensource.org/licenses/MIT> ;
+    owl:versionIRI <https://dgg32.github.io/glp/labels/ontology/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://dgg32.github.io/glp/ontology/0.7.0> ;
+    skos:changeNote "0.1.0 (2026-12-23): first version."@en .
+
+#################################################################
+#  Classes
+#################################################################
+
+lbl:IndicationStatement a owl:Class ;
+    rdfs:label "indication statement"@en , "適応症の記載"@ja , "适应症陈述"@zh ;
+    skos:definition "One thing a medicinal product is indicated for, in one patient group, as stated in its label."@en ;
+    rdfs:comment "A disease name alone cannot tell 'in adults with heart failure' from 'to reduce the risk of hospitalization for heart failure in adults with type 2 diabetes'. The statement can: heart failure is a required condition only in the first case. Alternatives ('either ... or ...') are separate statements. Limitations of use are not indication statements."@en .
+
+lbl:Condition a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "condition"@en , "疾患・状態"@ja , "疾病或状态"@zh ;
+    skos:definition "A disease, condition or risk state that a label requires of the patient, e.g. type 2 diabetes mellitus or high cardiovascular risk."@en ;
+    rdfs:comment "What a product prevents (e.g. stroke) is an outcome and not a condition, unless a label also requires it of the patient. dm:Indication of the base ontology is narrower: it covers only diseases a product is authorized to treat."@en .
+
+lbl:TherapeuticAim a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "therapeutic aim"@en , "治療目的"@ja , "治疗目的"@zh ;
+    skos:definition "What a product is meant to achieve according to an indication statement, e.g. glycemic control or risk reduction."@en .
+
+lbl:DrugLabel a owl:Class ;
+    rdfs:label "drug label"@en , "添付文書"@ja , "药品说明书"@zh ;
+    skos:definition "One version of the FDA labeling of one or more medicinal products, as published by the manufacturer."@en ;
+    rdfs:comment "dcterms:identifier holds the DailyMed set id. Labels change, so a statement is only as current as the version it was taken from."@en .
+
+[] a owl:AllDisjointClasses ;
+    rdfs:comment "A statement, a condition, an aim, a document, a product and a substance never coincide."@en ;
+    owl:members ( lbl:IndicationStatement lbl:Condition lbl:TherapeuticAim lbl:DrugLabel dm:MedicinalProduct dm:Substance ) .
+
+#################################################################
+#  Object properties
+#################################################################
+
+lbl:hasIndicationStatement a owl:ObjectProperty ;
+    rdfs:label "has indication statement"@en , "適応症の記載"@ja , "适应症陈述"@zh ;
+    rdfs:domain dm:MedicinalProduct ;
+    rdfs:range lbl:IndicationStatement ;
+    skos:definition "Links a product to one indication stated in its label. A statement that covers several products is linked from each of them."@en .
+
+lbl:requiresCondition a owl:ObjectProperty ;
+    rdfs:label "requires condition"@en , "必要な疾患・状態"@ja , "所需疾病或状态"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range lbl:Condition ;
+    skos:definition "A condition the patient must have. If a statement has several, the same patient must have all of them; they have no order."@en .
+
+lbl:hasAim a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has aim"@en , "治療目的"@ja , "治疗目的"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range lbl:TherapeuticAim .
+
+lbl:aboutSubstance a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "about substance"@en , "対象成分"@ja , "所指成分"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range dm:Substance ;
+    skos:definition "The one ingredient of a combination product that the statement is about, e.g. empagliflozin in Synjardy. Absent if the statement is about the product as a whole."@en .
+
+lbl:statedIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "stated in"@en , "記載元"@ja , "出处"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range lbl:DrugLabel ;
+    skos:definition "The label version the statement and its quote were taken from."@en .
+
+lbl:indicatedFor a owl:ObjectProperty ;
+    rdfs:label "indicated for"@en , "適応"@ja , "适用于"@zh ;
+    rdfs:domain dm:MedicinalProduct ;
+    rdfs:range lbl:Condition ;
+    skos:definition "Shortcut from a product to a condition that is sufficient on its own."@en ;
+    rdfs:comment "Derived by the build from the statements that require exactly one condition: 'type 2 diabetes and chronic kidney disease' does not make a product indicated for chronic kidney disease in general. OWL cannot derive it, because it cannot count the conditions under the open-world assumption."@en .
+
+lbl:alternativeTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "alternative to"@en , "代替関係"@ja , "互为替代"@zh ;
+    rdfs:domain lbl:Condition ;
+    rdfs:range lbl:Condition ;
+    skos:definition "Two conditions that labels name as alternatives, so that one statement never requires both, e.g. obesity and overweight."@en .
+
+#################################################################
+#  Datatype properties
+#################################################################
+
+lbl:productAsNamed a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "product as named"@en , "記載された製品名"@ja , "所述产品名称"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range xsd:string ;
+    skos:definition "The product name in the label, if the label covers several and the statement names one, e.g. WEGOVY tablets."@en ;
+    rdfs:comment "Medicare Part D data have one product Wegovy for injection and tablets, so the name is all that keeps their statements apart."@en .
+
+lbl:minimumPatientAge a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "minimum patient age"@en , "対象最低年齢"@ja , "最低患者年龄"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range xsd:integer ;
+    skos:definition "Youngest age in years the statement allows; 18 for 'adults'. Absent if the label includes children without giving an age."@en .
+
+lbl:quote a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "quote"@en , "引用文"@ja , "引文"@zh ;
+    rdfs:domain lbl:IndicationStatement ;
+    rdfs:range xsd:string ;
+    skos:definition "The words of the label that make the statement, as one continuous passage with single spaces."@en .
+
+lbl:labelVersion a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "label version"@en , "添付文書の版"@ja , "说明书版本"@zh ;
+    rdfs:domain lbl:DrugLabel ;
+    rdfs:range xsd:integer .
+
+lbl:effectiveDate a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "effective date"@en , "発効日"@ja , "生效日期"@zh ;
+    rdfs:domain lbl:DrugLabel ;
+    rdfs:range xsd:date .
+
+lbl:indicationsText a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "indications text"@en , "適応症の本文"@ja , "适应症原文"@zh ;
+    rdfs:domain lbl:DrugLabel ;
+    rdfs:range xsd:string ;
+    skos:definition "The section 'Indications and usage' of the label with single spaces. Every quote must occur in it."@en .

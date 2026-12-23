@@ -49,12 +49,17 @@ before they enter the graph. A hand-checked reference set then shows what still 
   - "...hospitalization for heart failure in adults **with heart failure**": heart failure is the condition.
   - "...hospitalization for heart failure in adults **with type 2 diabetes**...": heart failure is only the outcome.
   - "**Not recommended** ... in patients with type 1 diabetes mellitus": a limitation, not an indication.
-- New class (working name `dm:IndicationStatement`): product, condition, further required conditions, aim, minimum age,
-  quote, source label.
-- `dm:hasIndication` stays and is derived from the statements, so existing queries keep working.
-- New SKOS concepts with en/ja/zh labels and MeSH links: Heart Failure (D006333), Renal Insufficiency, Chronic
-  (D051436), Cardiovascular Diseases (D002318), Overweight (D050177), Diabetic Nephropathies (D003928). MASH: check
-  whether D065626 (Metabolic Dysfunction-Associated Steatotic Liver Disease) is an exact or only a broader match.
+- **A graph of its own** (decided 2026-12-23). The label graph has its own ontology, vocabulary, shapes and manifest in
+  `labels/`. It reads the Connecticut files of articles 1-4 and changes nothing there.
+- Class `lbl:IndicationStatement`: product, required conditions (one property, no order), aim, minimum age, ingredient,
+  quote, source label (`lbl:DrugLabel`, with version and date).
+- Shortcut `lbl:indicatedFor`, derived only from statements that require exactly one condition. Otherwise the graph would
+  say that Wegovy is indicated for cardiovascular disease alone. OWL cannot derive it, because it cannot count under the
+  open-world assumption.
+- Ten conditions with en/ja/zh labels. MeSH matches eight exactly. For MASH it has only the broader MASLD (D065626,
+  `skos:broadMatch`), for high cardiovascular risk only a neighbour (D000082742, `skos:closeMatch`).
+- A trap in the vocabulary: MeSH files "Major Adverse Cardiac Events", an outcome, under Cardiovascular Diseases, so it is
+  a synonym of the condition CVD. A reader that matches synonyms can confuse the two.
 - **Code 1.** One Jardiance statement in Turtle.
 
 ## 3. Three readers
@@ -67,12 +72,15 @@ before they enter the graph. A hand-checked reference set then shows what still 
 
 ## 4. SHACL as the gate
 
-- Every statement has a condition, an aim, a quote and a source.
-- The minimum age is a whole number from 0 to 18.
-- Condition and aim fit together, e.g. `weight reduction` only with obesity or overweight.
-- The component is an active ingredient of the product.
-- A quote taken from "Limitations of Use" is rejected.
-- Each rule gets a deliberately broken example, as before.
+- `labels/shapes.ttl`, 21 rules: 11 on statements (S), 5 on quotes (Q), 4 on labels (D), 1 on the shortcut (K).
+- Every statement has a product, a condition, an aim, a quote and a source. The minimum age is a whole number from 0 to 18.
+- Condition and aim fit together, e.g. `weight reduction` only with obesity or overweight (S9).
+- The component is an active ingredient of the product (S7).
+- "Obesity or overweight" in one statement is rejected, because it would mean both (S10).
+- The quote must occur word for word in the label (Q2), must not come from "Limitations of Use" (Q3), and must contain the
+  minimum age (Q4). The quote check of reader C is therefore part of SHACL and needs no code of its own.
+- Each rule has a deliberately broken example (`tests/labels/broken-examples.ttl`), and all 73 reference statements pass.
+- One more example is wrong and still passes: heart failure entered as the condition where it is only the outcome.
 - **Figure 2.** One rejected statement in rdf_workbench.
 
 ## 5. What gets through
@@ -110,7 +118,7 @@ before they enter the graph. A hand-checked reference set then shows what still 
 
 ## Next steps
 
-1. Fill in `labels/reference.xlsx` by hand. **No model output before this is done.**
-2. Ontology and SKOS additions, SHACL rules with broken examples.
+1. Done 2026-12-23: `labels/reference.xlsx`, 73 rows (how it was made: `labels/GUIDELINES.md`).
+2. Done 2026-12-23: ontology, vocabulary, SHACL rules with broken examples (`scripts/build_label_graph.py`).
 3. Extraction script and evaluation script.
 4. Measure, then write.

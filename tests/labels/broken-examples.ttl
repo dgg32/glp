@@ -1,0 +1,242 @@
+# Deliberately broken indication statements (made-up drugs and label). Each example breaks exactly the rule named in
+# t:breaks and no other; t:ok... must pass. tests/test_label_graph.py checks both.
+@prefix lbl:  <https://dgg32.github.io/glp/labels/ontology#> .
+@prefix dm:   <https://dgg32.github.io/glp/ontology#> .
+@prefix cond: <https://dgg32.github.io/glp/labels/vocab/condition/> .
+@prefix aim:  <https://dgg32.github.io/glp/labels/vocab/aim/> .
+@prefix t:    <https://dgg32.github.io/glp/test/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+t:substanceA a dm:Substance . t:substanceB a dm:Substance . t:substanceC a dm:Substance .
+t:single a dm:MedicinalProduct ; dm:hasActiveSubstance t:substanceA .
+t:combination a dm:MedicinalProduct ; dm:hasActiveSubstance t:substanceA , t:substanceB .
+
+t:label a lbl:DrugLabel ;
+    dcterms:identifier "00000000-0000-0000-0000-000000000001" ; lbl:labelVersion 1 ; lbl:effectiveDate "2026-01-01"^^xsd:date ;
+    lbl:indicationsText "EXAMPLEX is indicated to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus. EXAMPLEX is indicated to reduce the risk of stroke in adults with type 2 diabetes mellitus and established cardiovascular disease. EXAMPLEX is indicated to reduce excess body weight in adults with obesity or overweight. Limitations of Use EXAMPLEX is not recommended for use to improve glycemic control in adults with type 1 diabetes mellitus." .
+
+# --- correct statements ---
+t:single lbl:hasIndicationStatement t:okGlycemic .
+t:okGlycemic a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label .
+
+t:combination lbl:hasIndicationStatement t:okTwoConditions .
+t:okTwoConditions a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM , cond:CVD ;
+    lbl:hasAim aim:risk-reduction ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "to reduce the risk of stroke in adults with type 2 diabetes mellitus and established cardiovascular disease" ;
+    lbl:statedIn t:label ;
+    lbl:aboutSubstance t:substanceB .
+
+t:single lbl:indicatedFor cond:T2DM .
+
+# --- broken statements ---
+
+# S1: linked from no product
+t:noProduct a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "S1" .
+
+# S2: no condition
+t:single lbl:hasIndicationStatement t:noCondition .
+t:noCondition a lbl:IndicationStatement ;
+    lbl:hasAim aim:risk-reduction ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "S2" .
+
+# S3: a condition that is not in the vocabulary
+t:single lbl:hasIndicationStatement t:unknownCondition .
+t:unknownCondition a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM , t:Stroke ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "S3" .
+
+# S4: two aims
+t:single lbl:hasIndicationStatement t:twoAims .
+t:twoAims a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    lbl:hasAim aim:risk-reduction ;
+    t:breaks "S4" .
+
+# S5: no source
+t:single lbl:hasIndicationStatement t:noLabel .
+t:noLabel a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    t:breaks "S5" .
+
+# S6: 65 is not a minimum age of a label group; Q4 as well, because it is not in the quote
+t:single lbl:hasIndicationStatement t:ageTooHigh .
+t:ageTooHigh a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 65 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "S6 Q4" .
+
+# S7: an ingredient the product does not contain
+t:combination lbl:hasIndicationStatement t:foreignIngredient .
+t:foreignIngredient a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    lbl:aboutSubstance t:substanceC ;
+    t:breaks "S7" .
+
+# S8: a product with one ingredient
+t:single lbl:hasIndicationStatement t:needlessIngredient .
+t:needlessIngredient a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    lbl:aboutSubstance t:substanceA ;
+    t:breaks "S8" .
+
+# S9: weight reduction in type 2 diabetes
+t:single lbl:hasIndicationStatement t:weightWithoutObesity .
+t:weightWithoutObesity a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:weight-reduction ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "S9" .
+
+# S9: glycemic control without diabetes
+t:single lbl:hasIndicationStatement t:glycemicWithoutDiabetes .
+t:glycemicWithoutDiabetes a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:CKD ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "S9" .
+
+# S10: 'obesity or overweight' read as both
+t:single lbl:hasIndicationStatement t:eitherOrMerged .
+t:eitherOrMerged a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:Obesity , cond:Overweight ;
+    lbl:hasAim aim:weight-reduction ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "to reduce excess body weight in adults with obesity or overweight" ;
+    lbl:statedIn t:label ;
+    t:breaks "S10" .
+
+# S11: a property that does not exist
+t:single lbl:hasIndicationStatement t:inventedProperty .
+t:inventedProperty a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    lbl:severity "moderate" ;
+    t:breaks "S11" .
+
+# Q1: no evidence
+t:single lbl:hasIndicationStatement t:noQuote .
+t:noQuote a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 10 ;
+    lbl:statedIn t:label ;
+    t:breaks "Q1" .
+
+# Q2: a paraphrase instead of a quote
+t:single lbl:hasIndicationStatement t:paraphrase .
+t:paraphrase a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "for improving blood sugar in adults with type 2 diabetes" ;
+    lbl:statedIn t:label ;
+    t:breaks "Q2" .
+
+# Q3: genuine words, but from 'not recommended for use to improve glycemic control ...'
+t:single lbl:hasIndicationStatement t:limitation .
+t:limitation a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T1DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "to improve glycemic control in adults with type 1 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "Q3" .
+
+# Q4: 12 instead of the 10 in the quote
+t:single lbl:hasIndicationStatement t:wrongAge .
+t:wrongAge a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 12 ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "Q4" .
+
+# Q5: the quote says 10 years, the statement nothing
+t:single lbl:hasIndicationStatement t:ageForgotten .
+t:ageForgotten a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:quote "to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus" ;
+    lbl:statedIn t:label ;
+    t:breaks "Q5" .
+
+# --- broken labels ---
+
+# D1-D4: no set id, no version, no date, no text
+t:emptyLabel a lbl:DrugLabel ; t:breaks "D1 D2 D3 D4" .
+
+# --- broken shortcut ---
+
+# K1: type 2 diabetes *and* cardiovascular disease does not make a product indicated for cardiovascular disease
+t:shortcutProduct a dm:MedicinalProduct ; dm:hasActiveSubstance t:substanceA ;
+    lbl:hasIndicationStatement t:okForShortcut ;
+    lbl:indicatedFor cond:CVD ;
+    t:breaks "K1" .
+t:okForShortcut a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:T2DM , cond:CVD ;
+    lbl:hasAim aim:risk-reduction ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "to reduce the risk of stroke in adults with type 2 diabetes mellitus and established cardiovascular disease" ;
+    lbl:statedIn t:label .
+
+# --- passes the gate, although it is wrong ---
+
+# Heart failure entered as a condition, where the label names it only as an outcome. The form is right and the quote is
+# genuine, so no rule fires: this is what only a comparison with the reference set can find.
+t:passesOutcomeLabel a lbl:DrugLabel ;
+    dcterms:identifier "00000000-0000-0000-0000-000000000002" ; lbl:labelVersion 1 ; lbl:effectiveDate "2026-01-01"^^xsd:date ;
+    lbl:indicationsText "EXAMPLEX is indicated to reduce the risk of hospitalization for heart failure in adults with type 2 diabetes mellitus." .
+t:single lbl:hasIndicationStatement t:passesOutcomeAsCondition .
+t:passesOutcomeAsCondition a lbl:IndicationStatement ;
+    lbl:requiresCondition cond:HeartFailure ;
+    lbl:hasAim aim:risk-reduction ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "to reduce the risk of hospitalization for heart failure in adults with type 2 diabetes mellitus" ;
+    lbl:statedIn t:passesOutcomeLabel .

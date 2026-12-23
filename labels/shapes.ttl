@@ -1,0 +1,206 @@
+@prefix lbls: <https://dgg32.github.io/glp/labels/shapes#> .
+@prefix lbl:  <https://dgg32.github.io/glp/labels/ontology#> .
+@prefix dm:   <https://dgg32.github.io/glp/ontology#> .
+@prefix cond: <https://dgg32.github.io/glp/labels/vocab/condition/> .
+@prefix aim:  <https://dgg32.github.io/glp/labels/vocab/aim/> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# The gate for indication statements (article 5). S = statement, Q = quote, D = label document, K = shortcut.
+# These rules check form and evidence. They cannot tell whether a statement says what the label means:
+# an outcome entered as a condition, with a genuine quote, passes.
+
+<https://dgg32.github.io/glp/labels/shapes> a owl:Ontology ;
+    dcterms:title "SHACL shapes for drug label indications"@en ;
+    owl:versionIRI <https://dgg32.github.io/glp/labels/shapes/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    skos:changeNote "0.1.0 (2026-12-23): first version."@en ;
+    sh:declare [ sh:prefix "lbl" ; sh:namespace "https://dgg32.github.io/glp/labels/ontology#"^^xsd:anyURI ] ,
+               [ sh:prefix "dm" ; sh:namespace "https://dgg32.github.io/glp/ontology#"^^xsd:anyURI ] .
+
+#################################################################
+#  Statements
+#################################################################
+
+lbls:StatementShape a sh:NodeShape ;
+    sh:name "indication statement" ;
+    sh:targetClass lbl:IndicationStatement ;
+    sh:property [
+        sh:path [ sh:inversePath lbl:hasIndicationStatement ] ;
+        sh:minCount 1 ;
+        sh:message "S1: A statement must belong to at least one product."@en , "S1: 記載は少なくとも1つの製品に属していなければなりません。"@ja ] ;
+    sh:property [
+        sh:path lbl:requiresCondition ;
+        sh:minCount 1 ;
+        sh:message "S2: A statement needs at least one required condition."@en , "S2: 記載には必要な疾患・状態が少なくとも1つ必要です。"@ja ] ;
+    sh:property [
+        sh:path lbl:requiresCondition ;
+        sh:class lbl:Condition ;
+        sh:message "S3: A required condition must come from the condition vocabulary."@en , "S3: 疾患・状態は語彙にあるものでなければなりません。"@ja ] ;
+    sh:property [
+        sh:path lbl:hasAim ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class lbl:TherapeuticAim ;
+        sh:message "S4: A statement needs exactly one aim from the aim vocabulary."@en , "S4: 記載には語彙にある治療目的がちょうど1つ必要です。"@ja ] ;
+    sh:property [
+        sh:path lbl:statedIn ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:class lbl:DrugLabel ;
+        sh:message "S5: A statement needs exactly one source label."@en , "S5: 記載には出典の添付文書がちょうど1つ必要です。"@ja ] ;
+    sh:property [
+        sh:path lbl:minimumPatientAge ;
+        sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 18 ;
+        sh:message "S6: The minimum age is one whole number from 0 to 18."@en , "S6: 最低年齢は0から18までの整数1つです。"@ja ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "S7: The ingredient must be an active substance of every product the statement belongs to."@en , "S7: 対象成分は、記載が属するすべての製品の有効成分でなければなりません。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:aboutSubstance ?value .
+              ?product lbl:hasIndicationStatement $this .
+              FILTER NOT EXISTS { ?product dm:hasActiveSubstance ?value }
+            }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "S8: Only a statement about a combination product may name an ingredient."@en , "S8: 対象成分を記載できるのは配合剤だけです。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:aboutSubstance ?value .
+              ?product lbl:hasIndicationStatement $this ; dm:hasActiveSubstance ?value .
+              FILTER NOT EXISTS { ?product dm:hasActiveSubstance ?other . FILTER(?other != ?value) }
+            }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "S9: Weight reduction needs obesity or overweight, glycemic control needs type 1 or type 2 diabetes."@en , "S9: 体重減少には肥満または過体重、血糖コントロールには1型または2型糖尿病が必要です。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:hasAim ?value .
+              FILTER(
+                (?value = <https://dgg32.github.io/glp/labels/vocab/aim/weight-reduction> &&
+                 NOT EXISTS { $this lbl:requiresCondition <https://dgg32.github.io/glp/labels/vocab/condition/Obesity> } &&
+                 NOT EXISTS { $this lbl:requiresCondition <https://dgg32.github.io/glp/labels/vocab/condition/Overweight> }) ||
+                (?value = <https://dgg32.github.io/glp/labels/vocab/aim/glycemic-control> &&
+                 NOT EXISTS { $this lbl:requiresCondition <https://dgg32.github.io/glp/labels/vocab/condition/T1DM> } &&
+                 NOT EXISTS { $this lbl:requiresCondition <https://dgg32.github.io/glp/labels/vocab/condition/T2DM> }))
+            }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "S10: Alternative conditions (e.g. obesity or overweight) belong in separate statements."@en , "S10: 代替関係にある疾患・状態は別々の記載に分けてください。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:requiresCondition ?value , ?other .
+              ?value lbl:alternativeTo ?other .
+              FILTER(STR(?value) < STR(?other))
+            }""" ] .
+
+lbls:ClosedStatementShape a sh:NodeShape ;
+    sh:name "indication statement, known properties only" ;
+    sh:targetClass lbl:IndicationStatement ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type rdfs:label rdfs:comment owl:sameAs <http://www.w3.org/ns/prov#wasGeneratedBy> <http://www.w3.org/ns/prov#wasDerivedFrom> ) ;
+    sh:property [ sh:path lbl:requiresCondition ] , [ sh:path lbl:hasAim ] , [ sh:path lbl:aboutSubstance ] ,
+                [ sh:path lbl:statedIn ] , [ sh:path lbl:productAsNamed ] , [ sh:path lbl:minimumPatientAge ] ,
+                [ sh:path lbl:quote ] ;
+    sh:message "S11: A statement may only use the properties defined for it."@en , "S11: 記載には定義済みのプロパティしか使えません。"@ja .
+
+#################################################################
+#  Quotes: the evidence
+#################################################################
+
+lbls:QuoteShape a sh:NodeShape ;
+    sh:name "quote" ;
+    sh:targetClass lbl:IndicationStatement ;
+    sh:property [
+        sh:path lbl:quote ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 20 ;
+        sh:message "Q1: A statement needs exactly one quote of at least 20 characters."@en , "Q1: 記載には20文字以上の引用文がちょうど1つ必要です。"@ja ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "Q2: The quote must occur word for word in the source label."@en , "Q2: 引用文は出典の添付文書に一字一句同じ形で存在しなければなりません。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:quote ?value ; lbl:statedIn/lbl:indicationsText ?text .
+              FILTER(!CONTAINS(?text, ?value))
+            }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "Q3: The quote must not come from a limitation of use."@en , "Q3: 使用上の制限からの引用は認められません。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:quote ?value ; lbl:statedIn/lbl:indicationsText ?text .
+              FILTER(CONTAINS(?text, ?value))
+              BIND("limitations of use|not (for|recommended|indicated|been studied|been established)|should not" AS ?limiting)
+              FILTER(REGEX(?value, ?limiting, "i") ||
+                     REGEX(STRBEFORE(?text, ?value), CONCAT("(", ?limiting, ")[^.•]*$"), "i"))
+            }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "Q4: The minimum age must be in the quote: the number itself, or the word adult for 18."@en , "Q4: 最低年齢は引用文に含まれていなければなりません（数字、または18歳の場合はadult）。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:minimumPatientAge ?value ; lbl:quote ?quote .
+              FILTER(!REGEX(?quote, CONCAT("(^|[^0-9.])", STR(?value), " years"), "i") &&
+                     !(?value = 18 && REGEX(?quote, "adult", "i")))
+            }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "Q5: The quote gives an age limit, but the statement has no minimum age."@en , "Q5: 引用文に年齢制限がありますが、最低年齢がありません。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:quote ?value .
+              FILTER NOT EXISTS { $this lbl:minimumPatientAge ?age }
+              FILTER(REGEX(?value, "[0-9]+ years", "i") ||
+                     (REGEX(?value, "adult", "i") && !REGEX(?value, "pediatric", "i")))
+            }""" ] .
+
+#################################################################
+#  Labels and the shortcut
+#################################################################
+
+lbls:LabelShape a sh:NodeShape ;
+    sh:name "drug label" ;
+    sh:targetClass lbl:DrugLabel ;
+    sh:property [
+        sh:path dcterms:identifier ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$" ;
+        sh:message "D1: A label needs exactly one DailyMed set id."@en , "D1: 添付文書にはDailyMedのset idがちょうど1つ必要です。"@ja ] ;
+    sh:property [
+        sh:path lbl:labelVersion ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ;
+        sh:message "D2: A label needs exactly one version number."@en , "D2: 添付文書には版番号がちょうど1つ必要です。"@ja ] ;
+    sh:property [
+        sh:path lbl:effectiveDate ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ;
+        sh:message "D3: A label needs exactly one effective date."@en , "D3: 添付文書には発効日がちょうど1つ必要です。"@ja ] ;
+    sh:property [
+        sh:path lbl:indicationsText ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 20 ;
+        sh:message "D4: A label needs its indications text, or no quote can be checked."@en , "D4: 引用文を確認するため、添付文書には適応症の本文が必要です。"@ja ] .
+
+lbls:ShortcutShape a sh:NodeShape ;
+    sh:name "indicated for" ;
+    sh:targetSubjectsOf lbl:indicatedFor ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes <https://dgg32.github.io/glp/labels/shapes> ;
+        sh:message "K1: The shortcut needs a statement of the product that requires this condition and no other."@en , "K1: ショートカットには、この疾患・状態だけを必要とする記載が必要です。"@ja ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this lbl:indicatedFor ?value .
+              FILTER NOT EXISTS {
+                $this lbl:hasIndicationStatement ?statement .
+                ?statement lbl:requiresCondition ?value .
+                FILTER NOT EXISTS { ?statement lbl:requiresCondition ?other . FILTER(?other != ?value) }
+              }
+            }""" ] .

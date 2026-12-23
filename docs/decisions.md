@@ -597,3 +597,19 @@ graph of `check_oxigraph_parity.py`'s closure (260,883 triples, everything excep
 
 rudof (Rust SHACL, for pyshacl) was not tried: SHACL is not the main cost, and its SHACL-SPARQL support (13
 `sh:sparql` constraints here) is new.
+
+## 2026-12-23: Article 5 gets a graph of its own
+The label graph is separate from the graph of articles 1-4. That one stays at ontology 0.7.0, so the published articles
+keep matching it. A first version (ontology 0.8.0, never committed) had extended the shared ontology and vocabulary.
+
+- **Files:** `labels/ontology.ttl`, `labels/vocabulary.ttl`, `labels/shapes.ttl`, `data/rdf-labels/` (git-ignored), built by
+  `scripts/build_label_graph.py` with its own manifest. Own namespaces under `https://dgg32.github.io/glp/labels/`.
+- **One-way dependency:** the manifest also lists the Connecticut files of articles 1-4 (products, substances, claims),
+  read as they are. `load_stardog.py` and `check_local.py` do not know the label graph. `tests/test_label_graph.py` checks
+  that the shared files never mention it.
+- **Required conditions have no order** (`lbl:requiresCondition`): the split into condition and also_required in
+  `labels/reference.xlsx` has no meaning of its own.
+- **Obesity and Overweight are alternatives** (`lbl:alternativeTo`), although MeSH puts Obesity under Overweight. The same
+  holds for type 1 and type 2 diabetes, and for established cardiovascular disease and high risk. Rule S10 uses this.
+- **The quote rules were written with the reference set at hand.** They are general, but "all 73 statements pass" is no
+  independent evidence for them.

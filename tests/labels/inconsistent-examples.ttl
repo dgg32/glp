@@ -1,0 +1,24 @@
+# Wrong links that contradict owl:AllDisjointClasses of labels/ontology.ttl. After an OWL 2 RL closure exactly the
+# individuals marked t:mustClash are inconsistent (tests/test_label_graph.py).
+@prefix lbl: <https://dgg32.github.io/glp/labels/ontology#> .
+@prefix dm:  <https://dgg32.github.io/glp/ontology#> .
+@prefix t:   <https://dgg32.github.io/glp/test/> .
+
+# A correct statement with two conditions: must stay consistent.
+t:product a dm:MedicinalProduct ; lbl:hasIndicationStatement t:statement .
+t:statement a lbl:IndicationStatement ;
+    lbl:requiresCondition t:diseaseA , t:diseaseB ; lbl:hasAim t:aim ; lbl:aboutSubstance t:substance ; lbl:statedIn t:label .
+t:diseaseA a lbl:Condition . t:diseaseB a lbl:Condition . t:aim a lbl:TherapeuticAim .
+t:substance a dm:Substance . t:label a lbl:DrugLabel .
+
+# The aim entered as a required condition.
+t:statement1 a lbl:IndicationStatement ; lbl:requiresCondition t:aimAsCondition .
+t:aimAsCondition a lbl:TherapeuticAim ; t:mustClash true .
+
+# The product instead of its ingredient.
+t:statement2 a lbl:IndicationStatement ; lbl:aboutSubstance t:productAsSubstance .
+t:productAsSubstance a dm:MedicinalProduct ; t:mustClash true .
+
+# The shortcut pointing to the statement instead of the condition.
+t:product3 a dm:MedicinalProduct ; lbl:indicatedFor t:statementAsCondition .
+t:statementAsCondition a lbl:IndicationStatement ; t:mustClash true .

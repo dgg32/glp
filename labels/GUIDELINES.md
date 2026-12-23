@@ -38,7 +38,8 @@ risk or several risk factors, without established disease), `DiabeticNephropathy
    has a different condition, one row per group.
 5. **Limitations of Use are not indications.** "Not recommended in type 1 diabetes" gives no row.
 6. **A limitation that narrows every indication** (Synjardy: "limited to patients with type 2 diabetes mellitus for all
-   indications") adds T2DM to also_required in every row it affects.
+   indications") adds T2DM to the required conditions in every row it affects. Which of the two conditions stands in
+   condition and which in also_required makes no difference: T2DM + HeartFailure and HeartFailure + T2DM are the same.
 7. **"Pediatric patients" without an age**: leave min_age empty and write "pediatric, no age" in the remark.
 8. **One condition or two?** If a patient with only one of the conditions is covered, each condition gets its own row
    ("type 1 diabetes ... and ... type 2 diabetes"). If the patient needs both, it is one row with also_required. The word
@@ -61,7 +62,8 @@ cardiovascular disease."
 
 ## Comparing with model output
 
-Differences in upper and lower case and in spacing are ignored, an empty product stands for all products of the label, and
+Condition and also_required are compared together, as one set without order. Differences in upper and lower case and in
+spacing are ignored, an empty product stands for all products of the label, and
 a quote from the full text or from the summary is accepted.
 
 ## How the reference set was made (2026-12-23)
