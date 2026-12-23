@@ -64,7 +64,18 @@ before they enter the graph. A hand-checked reference set then shows what still 
 
 ## 3. Three readers
 
-- **A. Pattern matching:** the current code, plus a fair version with the new terms added.
+- **A. Pattern matching** (`scripts/read_labels_pattern.py`), three levels. F1 against the reference, 2026-12-23:
+
+  | Reader | Condition names | Patient group | Whole statement |
+  |---|---|---|---|
+  | A0: code of articles 1-4, three diseases | 0.67 | 0.62 | 0 (returns names only) |
+  | A1: same keyword search, ten conditions | 0.91 | 0.57 | 0 (returns names only) |
+  | A2: patterns for the sentence structure | 1.00 | 1.00 | 1.00 |
+
+- **A2 was written after its author had seen all 29 texts and the reference set.** Its first run reached 0.94 on whole
+  statements, before two defects were fixed. The score shows how regular the label language is, not how A2 does on new
+  labels. A fair comparison with B and C needs labels that nobody has looked at while writing patterns or prompts.
+- More terms do not mean better patient groups: A1 finds more names than A0, but its patient groups are less often right.
 - **B. LLM alone:** fixed output structure, conditions only from the SKOS vocabulary, "OTHER" allowed.
 - **C. LLM with checks:** the same output after the quote check and SHACL.
 - The quote check needs no model: each quote must appear word for word in the label.
@@ -120,5 +131,6 @@ before they enter the graph. A hand-checked reference set then shows what still 
 
 1. Done 2026-12-23: `labels/reference.xlsx`, 73 rows (how it was made: `labels/GUIDELINES.md`).
 2. Done 2026-12-23: ontology, vocabulary, SHACL rules with broken examples (`scripts/build_label_graph.py`).
-3. Extraction script and evaluation script.
+3. Done 2026-12-23: reader A and the scorer (`scripts/score_labels.py`, results in `labels/scores.json`).
+   Open: held-out labels, then readers B and C.
 4. Measure, then write.

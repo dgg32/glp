@@ -159,8 +159,10 @@ def add_statement(g, node, set_id, products, conditions, aim, quote, min_age=Non
         g.add((p, LBL.hasIndicationStatement, node))
     for c in conditions:
         g.add((node, LBL.requiresCondition, COND[c]))
-    g.add((node, LBL.hasAim, AIM[aim.replace(" ", "-")]))
-    g.add((node, LBL.quote, Literal(squeeze(quote))))
+    if aim:
+        g.add((node, LBL.hasAim, AIM[aim.replace(" ", "-")]))
+    if quote:
+        g.add((node, LBL.quote, Literal(squeeze(quote))))
     if min_age is not None:
         g.add((node, LBL.minimumPatientAge, Literal(int(min_age))))
     if substance:

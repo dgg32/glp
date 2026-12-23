@@ -1,0 +1,3085 @@
+{
+ "A0": {
+  "statements": 33,
+  "raw": {
+   "names": {
+    "found": 33,
+    "correct": 33,
+    "truth": 66,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "patients": {
+    "found": 38,
+    "correct": 38,
+    "truth": 84,
+    "precision": 1.0,
+    "recall": 0.452,
+    "f1": 0.623
+   },
+   "full": {
+    "found": 38,
+    "correct": 0,
+    "truth": 84,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "gated": {
+   "names": {
+    "found": 0,
+    "correct": 0,
+    "truth": 66,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "patients": {
+    "found": 0,
+    "correct": 0,
+    "truth": 84,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "full": {
+    "found": 0,
+    "correct": 0,
+    "truth": 84,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "errors": {
+   "wrong_statements": 33,
+   "wrong_stopped_by_gate": 33,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "Q1": 33,
+    "S4": 33
+   },
+   "wrong_fields": {
+    "aim+min_age": 33,
+    "aim": 5
+   }
+  },
+  "wrong": [
+   [
+    "L01",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L01",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L02",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L04",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L07",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L08",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L09",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L11",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L12",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L14",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L16",
+    "ozempic tablets",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L16",
+    "rybelsus",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L18",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L19",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L23",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L24",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L29",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L01",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L01",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L02",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "ckd"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "heartfailure"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L04",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L04",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "diabeticnephropathy",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "diabeticnephropathy",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "diabeticnephropathy",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L07",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L08",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L09",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "ckd"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "heartfailure"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L11",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L12",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L14",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L14",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "ozempic tablets",
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "ozempic tablets",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "rybelsus",
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "rybelsus",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L18",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L19",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    6,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    6,
+    null
+   ],
+   [
+    "L23",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L24",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L24",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "cvd",
+     "obesity"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "cvd",
+     "overweight"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "mash"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    12,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "cvd",
+     "obesity"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "cvd",
+     "overweight"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L29",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ]
+ },
+ "A1": {
+  "statements": 59,
+  "raw": {
+   "names": {
+    "found": 59,
+    "correct": 57,
+    "truth": 66,
+    "precision": 0.966,
+    "recall": 0.864,
+    "f1": 0.912
+   },
+   "patients": {
+    "found": 73,
+    "correct": 45,
+    "truth": 84,
+    "precision": 0.616,
+    "recall": 0.536,
+    "f1": 0.573
+   },
+   "full": {
+    "found": 73,
+    "correct": 0,
+    "truth": 84,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "gated": {
+   "names": {
+    "found": 0,
+    "correct": 0,
+    "truth": 66,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "patients": {
+    "found": 0,
+    "correct": 0,
+    "truth": 84,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "full": {
+    "found": 0,
+    "correct": 0,
+    "truth": 84,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "errors": {
+   "wrong_statements": 59,
+   "wrong_stopped_by_gate": 59,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "Q1": 59,
+    "S4": 59
+   },
+   "wrong_fields": {
+    "aim+min_age": 40,
+    "conditions+aim+min_age": 28,
+    "aim": 5
+   }
+  },
+  "wrong": [
+   [
+    "L01",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L01",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L02",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L04",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "diabeticnephropathy"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "diabeticnephropathy"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "diabeticnephropathy"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L07",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L08",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L09",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L11",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L12",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L14",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L16",
+    "ozempic tablets",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L16",
+    "rybelsus",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L18",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L19",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L23",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L24",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "cvrisk"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "mash"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "mash"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "cvd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "L29",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L01",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L01",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L02",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "ckd"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "heartfailure"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L03",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L04",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L04",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "diabeticnephropathy",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet xr",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "diabeticnephropathy",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "canagliflozin"
+   ],
+   [
+    "L05",
+    "invokamet",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "diabeticnephropathy",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L06",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L07",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L08",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L09",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "ckd"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "heartfailure"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L10",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L11",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L12",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L13",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L14",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L14",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L15",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "ozempic tablets",
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "ozempic tablets",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "rybelsus",
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L16",
+    "rybelsus",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L17",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    null,
+    null
+   ],
+   [
+    "L18",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L19",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L20",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy xr",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L21",
+    "synjardy",
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t1dm"
+    ],
+    "glycemic control",
+    6,
+    null
+   ],
+   [
+    "L22",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    6,
+    null
+   ],
+   [
+    "L23",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L24",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "empagliflozin"
+   ],
+   [
+    "L24",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L25",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L26",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "cvd",
+     "obesity"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "cvd",
+     "overweight"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "mash"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    12,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "cvd",
+     "obesity"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "cvd",
+     "overweight"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L28",
+    null,
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "cvd",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "cvrisk",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "heartfailure",
+     "t2dm"
+    ],
+    "risk reduction",
+    18,
+    "dapagliflozin"
+   ],
+   [
+    "L28",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    10,
+    null
+   ],
+   [
+    "L29",
+    null,
+    [
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ]
+ },
+ "A2": {
+  "statements": 75,
+  "raw": {
+   "names": {
+    "found": 66,
+    "correct": 66,
+    "truth": 66,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "patients": {
+    "found": 84,
+    "correct": 84,
+    "truth": 84,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "full": {
+    "found": 84,
+    "correct": 84,
+    "truth": 84,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "labels_fully_right": 29
+  },
+  "gated": {
+   "names": {
+    "found": 66,
+    "correct": 66,
+    "truth": 66,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "patients": {
+    "found": 84,
+    "correct": 84,
+    "truth": 84,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "full": {
+    "found": 84,
+    "correct": 84,
+    "truth": 84,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "labels_fully_right": 29
+  },
+  "errors": {
+   "wrong_statements": 0,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 0,
+   "rules": {},
+   "wrong_fields": {}
+  },
+  "wrong": [],
+  "missed": []
+ }
+}

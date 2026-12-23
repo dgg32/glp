@@ -1,0 +1,857 @@
+[
+ {
+  "label": "L01",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE BASAGLAR ® is indicated to improve glycemic control in adults and pediatric patients with type 1 diabetes mellitus and in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L01",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": null,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE BASAGLAR ® is indicated to improve glycemic control in adults and pediatric patients with type 1 diabetes mellitus and in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L02",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE BYETTA is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "To reduce the risk of sustained eGFR decline, end-stage kidney disease, cardiovascular (CV) death, and hospitalization for heart failure in adults with chronic kidney disease at risk of progression."
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "To reduce the risk of CV death, hospitalization for heart failure, and urgent heart failure visit in adults with heart failure."
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "CVRisk",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "To reduce the risk of hospitalization for heart failure in adults with type 2 diabetes mellitus and either established CV disease or multiple CV risk factors."
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "To reduce the risk of hospitalization for heart failure in adults with type 2 diabetes mellitus and either established CV disease or multiple CV risk factors."
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "As an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L04",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE GLYXAMBI is a combination of empagliflozin and linagliptin indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L04",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin is indicated to reduce the risk of cardiovascular (CV) death in adults with type 2 diabetes mellitus and established CV disease [see Clinical Studies (14.2) ] ."
+ },
+ {
+  "label": "L05",
+  "product": "INVOKAMET",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE INVOKAMET INVOKAMET is a combination of canagliflozin and metformin HCl immediate-release indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L05",
+  "product": "INVOKAMET XR",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "INVOKAMET XR INVOKAMET XR is a combination of canagliflozin and metformin HCl extended-release indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "canagliflozin",
+  "quote": "Canagliflozin Canagliflozin, when used as a component of INVOKAMET or INVOKAMET XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Major adverse cardiovascular events (cardiovascular death, nonfatal myocardial infarction and nonfatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease (CVD)."
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "canagliflozin",
+  "quote": "Canagliflozin Canagliflozin, when used as a component of INVOKAMET or INVOKAMET XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Major adverse cardiovascular events (cardiovascular death, nonfatal myocardial infarction and nonfatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease (CVD). End-stage kidney disease (ESKD), doubling of serum creatinine, cardiovascular (CV) death, and hospitalization for heart failure in adults with type 2 diabetes mellitus and diabetic nephropathy with albuminuria greater than 300 mg/day."
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "INVOKAMET and INVOKAMET XR are a combination of canagliflozin, a sodium-glucose co-transporter 2 (SGLT2) inhibitor, and metformin hydrochloride (HCl), a biguanide, indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus ( 1 )."
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular events (cardiovascular death, nonfatal myocardial infarction and nonfatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease (CVD)."
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of end-stage kidney disease (ESKD), doubling of serum creatinine, cardiovascular (CV) death, and hospitalization for heart failure in adults with type 2 diabetes mellitus and diabetic nephropathy with albuminuria greater than 300 mg/day."
+ },
+ {
+  "label": "L07",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE JANUMET ® is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L08",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE JANUMET ® XR is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L09",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE JANUVIA ® is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of cardiovascular death and hospitalization for heart failure in adults with heart failure."
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of sustained decline in eGFR, end-stage kidney disease, cardiovascular death, and hospitalization in adults with chronic kidney disease at risk of progression."
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of cardiovascular death in adults with type 2 diabetes mellitus and established cardiovascular disease."
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L11",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE JENTADUETO is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L12",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE JENTADUETO XR is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L13",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": null,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE LANTUS is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus."
+ },
+ {
+  "label": "L13",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": null,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE LANTUS is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus."
+ },
+ {
+  "label": "L14",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L14",
+  "product": null,
+  "conditions": [
+   "CVRisk",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction (MI), or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events."
+ },
+ {
+  "label": "L15",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L15",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease."
+ },
+ {
+  "label": "L15",
+  "product": null,
+  "conditions": [
+   "CKD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of sustained eGFR decline, end-stage kidney disease, and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease."
+ },
+ {
+  "label": "L16",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L16",
+  "product": null,
+  "conditions": [
+   "CVRisk",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events."
+ },
+ {
+  "label": "L17",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": null,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE SEMGLEE is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus."
+ },
+ {
+  "label": "L17",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": null,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE SEMGLEE is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus."
+ },
+ {
+  "label": "L18",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE SOLIQUA 100/33 is a combination of insulin glargine and lixisenatide and is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L19",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE STEGLATRO ® is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L20",
+  "product": "SYNJARDY",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE SYNJARDY SYNJARDY is a combination of empagliflozin, a sodium-glucose co-transporter 2 (SGLT2) inhibitor and metformin hydrochloride (HCl) immediate-release, a biguanide, indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L20",
+  "product": "SYNJARDY XR",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "SYNJARDY XR SYNJARDY XR is a combination of empagliflozin, a SGLT2 inhibitor and metformin HCl extended-release, a biguanide, indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L20",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin Empagliflozin, when used as a component of SYNJARDY or SYNJARDY XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Cardiovascular (CV) death in adults with established CV disease."
+ },
+ {
+  "label": "L20",
+  "product": null,
+  "conditions": [
+   "HeartFailure",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin Empagliflozin, when used as a component of SYNJARDY or SYNJARDY XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Cardiovascular (CV) death in adults with established CV disease. ( 1 ) CV death and hospitalization for heart failure in adults with heart failure."
+ },
+ {
+  "label": "L20",
+  "product": null,
+  "conditions": [
+   "CKD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin Empagliflozin, when used as a component of SYNJARDY or SYNJARDY XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Cardiovascular (CV) death in adults with established CV disease. ( 1 ) CV death and hospitalization for heart failure in adults with heart failure. ( 1 ) Sustained decline in eGFR, end-stage kidney disease, CV death, and hospitalization in adults with chronic kidney disease at risk of progression."
+ },
+ {
+  "label": "L21",
+  "product": "SYNJARDY",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE SYNJARDY SYNJARDY is a combination of empagliflozin, a sodium-glucose co-transporter 2 (SGLT2) inhibitor and metformin hydrochloride (HCl) immediate-release, a biguanide, indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L21",
+  "product": "SYNJARDY XR",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "SYNJARDY XR SYNJARDY XR is a combination of empagliflozin, a SGLT2 inhibitor and metformin HCl extended-release, a biguanide, indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L21",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin Empagliflozin, when used as a component of SYNJARDY or SYNJARDY XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Cardiovascular (CV) death in adults with established CV disease."
+ },
+ {
+  "label": "L21",
+  "product": null,
+  "conditions": [
+   "HeartFailure",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin Empagliflozin, when used as a component of SYNJARDY or SYNJARDY XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Cardiovascular (CV) death in adults with established CV disease. ( 1 ) CV death and hospitalization for heart failure in adults with heart failure."
+ },
+ {
+  "label": "L21",
+  "product": null,
+  "conditions": [
+   "CKD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin Empagliflozin, when used as a component of SYNJARDY or SYNJARDY XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: Cardiovascular (CV) death in adults with established CV disease. ( 1 ) CV death and hospitalization for heart failure in adults with heart failure. ( 1 ) Sustained decline in eGFR, end-stage kidney disease, CV death, and hospitalization in adults with chronic kidney disease at risk of progression."
+ },
+ {
+  "label": "L22",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 6,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE TOUJEO is indicated to improve glycemic control in adults and pediatric patients 6 years of age and older with diabetes mellitus."
+ },
+ {
+  "label": "L22",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 6,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE TOUJEO is indicated to improve glycemic control in adults and pediatric patients 6 years of age and older with diabetes mellitus."
+ },
+ {
+  "label": "L23",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE TRADJENTA is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L24",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE TRIJARDY XR is a combination of empagliflozin, linagliptin, and metformin hydrochloride (HCl) indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus ."
+ },
+ {
+  "label": "L24",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "empagliflozin",
+  "quote": "Empagliflozin is indicated to reduce the risk of cardiovascular (CV) death in adults with type 2 diabetes mellitus and established CV disease [see Clinical Studies (14.2) ] ."
+ },
+ {
+  "label": "L25",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "As an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L25",
+  "product": null,
+  "conditions": [
+   "CVRisk",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "To reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus who have established cardiovascular disease or multiple cardiovascular risk factors."
+ },
+ {
+  "label": "L25",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "To reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus who have established cardiovascular disease or multiple cardiovascular risk factors."
+ },
+ {
+  "label": "L26",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus,"
+ },
+ {
+  "label": "L26",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY injection",
+  "conditions": [
+   "CVD",
+   "Overweight"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY injection",
+  "conditions": [
+   "CVD",
+   "Obesity"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY injection",
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": null,
+  "quote": "o adults and pediatric patients aged 12 years and older with obesity."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY injection",
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "o adults with overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY injection",
+  "conditions": [
+   "MASH"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "for the treatment of noncirrhotic metabolic dysfunction-associated steatohepatitis (MASH), formerly known as nonalcoholic steatohepatitis (NASH), with moderate to advanced liver fibrosis (consistent with stages F2 to F3 fibrosis) in adults."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY tablets",
+  "conditions": [
+   "CVD",
+   "Overweight"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse CV events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY tablets",
+  "conditions": [
+   "CVD",
+   "Obesity"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce the risk of major adverse CV events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY tablets",
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce excess body weight and maintain weight reduction long term in adults with obesity, or in adults with overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "L27",
+  "product": "WEGOVY tablets",
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "to reduce excess body weight and maintain weight reduction long term in adults with obesity, or in adults with overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 10,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE XIGDUO XR is a combination of dapagliflozin and metformin hydrochloride (HCl) extended-release, indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus."
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "CKD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "dapagliflozin",
+  "quote": "Dapagliflozin, when used as a component of XIGDUO XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: • Sustained eGFR decline, end‑stage kidney disease, (CV) death, and hospitalization for heart failure in patients with chronic kidney disease at risk of progression."
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "HeartFailure",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "dapagliflozin",
+  "quote": "Dapagliflozin, when used as a component of XIGDUO XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: • Sustained eGFR decline, end‑stage kidney disease, (CV) death, and hospitalization for heart failure in patients with chronic kidney disease at risk of progression. • CV death, hospitalization for heart failure, and urgent heart failure visit in patients with heart failure."
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "CVRisk",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "dapagliflozin",
+  "quote": "Dapagliflozin, when used as a component of XIGDUO XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: • Sustained eGFR decline, end‑stage kidney disease, (CV) death, and hospitalization for heart failure in patients with chronic kidney disease at risk of progression. • CV death, hospitalization for heart failure, and urgent heart failure visit in patients with heart failure. • Hospitalization for heart failure in patients with type 2 diabetes mellitus and either established CV disease or multiple CV risk factors."
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "CVD",
+   "T2DM"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "dapagliflozin",
+  "quote": "Dapagliflozin, when used as a component of XIGDUO XR, is indicated in adults with type 2 diabetes mellitus to reduce the risk of: • Sustained eGFR decline, end‑stage kidney disease, (CV) death, and hospitalization for heart failure in patients with chronic kidney disease at risk of progression. • CV death, hospitalization for heart failure, and urgent heart failure visit in patients with heart failure. • Hospitalization for heart failure in patients with type 2 diabetes mellitus and either established CV disease or multiple CV risk factors."
+ },
+ {
+  "label": "L29",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE XULTOPHY 100/3.6 is a combination of insulin degludec and liraglutide and is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ }
+]

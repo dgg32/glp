@@ -1,0 +1,651 @@
+[
+ {
+  "label": "L01",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L01",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L02",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L03",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L04",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L05",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L06",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L07",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L08",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L09",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L10",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L11",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L12",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L13",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L13",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L14",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L15",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L15",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L15",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L16",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L17",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L17",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L18",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L19",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L20",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L20",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L20",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L21",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L21",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L21",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L22",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L22",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L23",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L24",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L25",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L25",
+  "product": null,
+  "conditions": [
+   "CVRisk"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L25",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L26",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L26",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L27",
+  "product": null,
+  "conditions": [
+   "MASH"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L27",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L27",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "CVD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L28",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "L29",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ }
+]
