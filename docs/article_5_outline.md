@@ -102,6 +102,23 @@ before they enter the graph. A hand-checked reference set then shows what still 
   `labels/GUIDELINES.md`).
 - **Table 1.** Precision and recall of A, B and C, three runs each for the LLM (TBD).
 - **Table 2.** Errors by type and by the layer that caught them: quote check, SHACL, reviewer, nobody (TBD).
+- **First set, 2026-12-23** (prompt frozen at commit e782f49, three runs each, F1 on whole statements):
+
+  | Reader | B: LLM alone | C: after the gate |
+  |---|---|---|
+  | Claude Opus 5.6 | 0.98, 0.98, 0.98 | the same |
+  | Claude Haiku 5.5 | 0.98, 0.97, 0.98 | 0.97, 0.96, 0.98 |
+
+  - All six runs share one deviation, in the Wegovy label: "overweight in the presence of at least one weight-related comorbid
+    condition" became Overweight + OTHER. `labels/GUIDELINES.md` (rule 11) says to leave the comorbid condition in the quote, and
+    the prompt did not pass this rule on. It is a gap between two instructions more than a reading error. Without it, Opus
+    has no error left, Haiku one (a wrong age for the Wegovy injection in one run).
+  - No run took an outcome for a condition or a limitation for an indication. The keyword search A1 did take an outcome for
+    a condition (heart failure in two labels).
+  - The gate stopped 4 of Haiku's 216 statements, all for quotes that are not word for word: a dropped "®" twice, passages
+    joined twice. Three of the four statements were right, so here the gate costs recall and gains nothing. It stopped none of
+    the 219 statements of Opus.
+  - These labels are too easy and too well known to separate the readers. The second set has to decide.
 - Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
   entered as a condition, has the right form and passes.
 

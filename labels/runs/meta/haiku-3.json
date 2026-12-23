@@ -1,0 +1,241 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt": "extract-v1.md",
+ "prompt_sha256": "b06d10a70f9a6c69f5848238317096f01d8ccf2fb6dbc4e44a464e8e97e28907",
+ "at": "2026-12-23T03:49:35+00:00",
+ "cost_usd": 0.0294,
+ "labels": {
+  "L01": {
+   "cost_usd": 0.00090839,
+   "seconds": 5.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L02": {
+   "cost_usd": 0.00049728,
+   "seconds": 2.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L03": {
+   "cost_usd": 0.00116526,
+   "seconds": 5.9,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L04": {
+   "cost_usd": 0.00108951,
+   "seconds": 6.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L05": {
+   "cost_usd": 0.0017185999999999998,
+   "seconds": 11.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L06": {
+   "cost_usd": 0.00110168,
+   "seconds": 5.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L07": {
+   "cost_usd": 0.00055429,
+   "seconds": 2.5,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L08": {
+   "cost_usd": 0.0006962900000000001,
+   "seconds": 3.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L09": {
+   "cost_usd": 0.0005824900000000001,
+   "seconds": 2.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L10": {
+   "cost_usd": 0.00117305,
+   "seconds": 5.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L11": {
+   "cost_usd": 0.00050113,
+   "seconds": 2.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L12": {
+   "cost_usd": 0.00051623,
+   "seconds": 2.5,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L13": {
+   "cost_usd": 0.0006563900000000001,
+   "seconds": 3.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L14": {
+   "cost_usd": 0.00082412,
+   "seconds": 4.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L15": {
+   "cost_usd": 0.00072163,
+   "seconds": 3.2,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L16": {
+   "cost_usd": 0.00065122,
+   "seconds": 2.9,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L17": {
+   "cost_usd": 0.00063994,
+   "seconds": 3.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L18": {
+   "cost_usd": 0.00070681,
+   "seconds": 3.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L19": {
+   "cost_usd": 0.00052103,
+   "seconds": 1.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L20": {
+   "cost_usd": 0.00216679,
+   "seconds": 12.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L21": {
+   "cost_usd": 0.00278245,
+   "seconds": 17.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L22": {
+   "cost_usd": 0.00081548,
+   "seconds": 4.2,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L23": {
+   "cost_usd": 0.0005822600000000001,
+   "seconds": 2.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L24": {
+   "cost_usd": 0.00095803,
+   "seconds": 5.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L25": {
+   "cost_usd": 0.0008653300000000001,
+   "seconds": 4.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L26": {
+   "cost_usd": 0.0007007199999999999,
+   "seconds": 3.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L27": {
+   "cost_usd": 0.00219479,
+   "seconds": 13.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L28": {
+   "cost_usd": 0.00242319,
+   "seconds": 14.6,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L29": {
+   "cost_usd": 0.00071335,
+   "seconds": 3.6,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  }
+ }
+}

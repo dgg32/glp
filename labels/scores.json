@@ -3081,5 +3081,693 @@
   },
   "wrong": [],
   "missed": []
+ },
+ "haiku-1": {
+  "statements": 73,
+  "raw": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "gated": {
+   "names": {
+    "found": 66,
+    "correct": 65,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 0.985,
+    "f1": 0.985
+   },
+   "patients": {
+    "found": 83,
+    "correct": 81,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.964,
+    "f1": 0.97
+   },
+   "full": {
+    "found": 83,
+    "correct": 81,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.964,
+    "f1": 0.97
+   },
+   "labels_fully_right": 27
+  },
+  "errors": {
+   "wrong_statements": 2,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 1,
+   "rules": {
+    "Q2": 1
+   },
+   "wrong_fields": {
+    "conditions": 2
+   }
+  },
+  "wrong": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ]
+ },
+ "haiku-2": {
+  "statements": 70,
+  "raw": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 85,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.965,
+    "recall": 0.976,
+    "f1": 0.97
+   },
+   "labels_fully_right": 28
+  },
+  "gated": {
+   "names": {
+    "found": 66,
+    "correct": 65,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 0.985,
+    "f1": 0.985
+   },
+   "patients": {
+    "found": 82,
+    "correct": 80,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.952,
+    "f1": 0.964
+   },
+   "full": {
+    "found": 83,
+    "correct": 80,
+    "truth": 84,
+    "precision": 0.964,
+    "recall": 0.952,
+    "f1": 0.958
+   },
+   "labels_fully_right": 27
+  },
+  "errors": {
+   "wrong_statements": 2,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 1,
+   "rules": {
+    "Q2": 1
+   },
+   "wrong_fields": {
+    "conditions": 3
+   }
+  },
+  "wrong": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ]
+ },
+ "haiku-3": {
+  "statements": 73,
+  "raw": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "gated": {
+   "names": {
+    "found": 66,
+    "correct": 65,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 0.985,
+    "f1": 0.985
+   },
+   "patients": {
+    "found": 82,
+    "correct": 81,
+    "truth": 84,
+    "precision": 0.988,
+    "recall": 0.964,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 82,
+    "correct": 81,
+    "truth": 84,
+    "precision": 0.988,
+    "recall": 0.964,
+    "f1": 0.976
+   },
+   "labels_fully_right": 27
+  },
+  "errors": {
+   "wrong_statements": 2,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 1,
+   "rules": {
+    "Q2": 2
+   },
+   "wrong_fields": {
+    "conditions": 2
+   }
+  },
+  "wrong": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ]
+ },
+ "opus-1": {
+  "statements": 74,
+  "raw": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "gated": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "errors": {
+   "wrong_statements": 2,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 0,
+   "rules": {},
+   "wrong_fields": {
+    "conditions": 2
+   }
+  },
+  "wrong": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ]
+ },
+ "opus-2": {
+  "statements": 74,
+  "raw": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "gated": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "errors": {
+   "wrong_statements": 2,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 0,
+   "rules": {},
+   "wrong_fields": {
+    "conditions": 2
+   }
+  },
+  "wrong": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ]
+ },
+ "opus-3": {
+  "statements": 71,
+  "raw": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "gated": {
+   "names": {
+    "found": 67,
+    "correct": 66,
+    "truth": 66,
+    "precision": 0.985,
+    "recall": 1.0,
+    "f1": 0.992
+   },
+   "patients": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "full": {
+    "found": 84,
+    "correct": 82,
+    "truth": 84,
+    "precision": 0.976,
+    "recall": 0.976,
+    "f1": 0.976
+   },
+   "labels_fully_right": 28
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 0,
+   "rules": {},
+   "wrong_fields": {
+    "conditions": 2
+   }
+  },
+  "wrong": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "L27",
+    "wegovy injection",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "L27",
+    "wegovy tablets",
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ]
  }
 }

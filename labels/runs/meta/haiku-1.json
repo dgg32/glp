@@ -1,0 +1,241 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt": "extract-v1.md",
+ "prompt_sha256": "b06d10a70f9a6c69f5848238317096f01d8ccf2fb6dbc4e44a464e8e97e28907",
+ "at": "2026-12-23T03:48:13+00:00",
+ "cost_usd": 0.0335,
+ "labels": {
+  "L01": {
+   "cost_usd": 0.0008244000000000001,
+   "seconds": 4.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L02": {
+   "cost_usd": 0.00047860000000000003,
+   "seconds": 1.2,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L03": {
+   "cost_usd": 0.0015425,
+   "seconds": 7.2,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L04": {
+   "cost_usd": 0.001239,
+   "seconds": 5.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L05": {
+   "cost_usd": 0.0020396999999999998,
+   "seconds": 11.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L06": {
+   "cost_usd": 0.0012906,
+   "seconds": 5.5,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L07": {
+   "cost_usd": 0.0006619,
+   "seconds": 2.6,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L08": {
+   "cost_usd": 0.0006664,
+   "seconds": 2.5,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L09": {
+   "cost_usd": 0.0007414,
+   "seconds": 3.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L10": {
+   "cost_usd": 0.0014512,
+   "seconds": 6.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L11": {
+   "cost_usd": 0.0006051000000000001,
+   "seconds": 2.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L12": {
+   "cost_usd": 0.0006586,
+   "seconds": 2.2,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L13": {
+   "cost_usd": 0.0006824,
+   "seconds": 3.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L14": {
+   "cost_usd": 0.0008898,
+   "seconds": 4.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L15": {
+   "cost_usd": 0.0008621000000000001,
+   "seconds": 3.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L16": {
+   "cost_usd": 0.0010108,
+   "seconds": 5.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L17": {
+   "cost_usd": 0.0007134,
+   "seconds": 3.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L18": {
+   "cost_usd": 0.0008315000000000001,
+   "seconds": 3.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L19": {
+   "cost_usd": 0.0006756,
+   "seconds": 2.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L20": {
+   "cost_usd": 0.0025639,
+   "seconds": 13.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L21": {
+   "cost_usd": 0.0029937000000000006,
+   "seconds": 16.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L22": {
+   "cost_usd": 0.0008951,
+   "seconds": 4.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L23": {
+   "cost_usd": 0.0006195,
+   "seconds": 2.5,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L24": {
+   "cost_usd": 0.0009786,
+   "seconds": 3.9,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L25": {
+   "cost_usd": 0.0008691,
+   "seconds": 3.9,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L26": {
+   "cost_usd": 0.0007588000000000001,
+   "seconds": 2.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L27": {
+   "cost_usd": 0.0024188999999999994,
+   "seconds": 12.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L28": {
+   "cost_usd": 0.0025678999999999997,
+   "seconds": 14.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "L29": {
+   "cost_usd": 0.0009611999999999999,
+   "seconds": 3.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  }
+ }
+}
