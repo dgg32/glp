@@ -11,10 +11,12 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_label_graph as B  # noqa: E402
+import label_sets  # noqa: E402
 import read_labels_pattern as A  # noqa: E402
 import score_labels as S  # noqa: E402
 
-NAMES, TRUTH = A.product_names(), S.reference()
+DATA = label_sets.load("first")
+NAMES, TRUTH = DATA.product_names(), DATA.reference()
 needs_texts = pytest.mark.skipif(not (B.OUT / "manifest.csv").exists(), reason="run scripts/build_label_graph.py first")
 
 
@@ -69,8 +71,8 @@ def test_the_gate_stops_form_errors_and_lets_errors_of_meaning_through():
     i = index("L10", min_age=10)
     outcome = changed(i, conditions=["HeartFailure"], aim="risk reduction")  # a genuine quote, a wrong condition
     invented = changed(i, conditions=["Stroke"], quote="indicated for the treatment of stroke", component="unobtainium")
-    assert S.gate(TRUTH) == {} and S.gate(outcome) == {}
-    assert S.gate(invented) == {i: {"S3", "S7", "S9", "Q2", "Q4"}}  # S9: glycemic control without diabetes
+    assert S.gate(TRUTH, DATA) == {} and S.gate(outcome, DATA) == {}
+    assert S.gate(invented, DATA) == {i: {"S3", "S7", "S9", "Q2", "Q4"}}  # S9: glycemic control without diabetes
 
 
 def test_patterns_tell_condition_from_outcome():

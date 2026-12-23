@@ -1,4 +1,4 @@
-"""Compare the statements of a reader with the hand-made reference set (labels/reference.xlsx), article 5.
+"""Compare the statements of a reader with the hand-made reference set (reference.xlsx of the test set), article 5.
 
 Rules as in labels/GUIDELINES.md: conditions are a set without order, upper and lower case do not matter, and an empty
 product stands for all products of the label (labels/product_names.csv). A statement about two products therefore counts
@@ -12,28 +12,24 @@ Three levels, from lenient to strict:
 The gate is labels/shapes.ttl. "gated" scores only what passes it; the error table says how many wrong statements it
 stopped, by which rule, and how many correct ones.
 
-Usage: .venv/bin/python scripts/score_labels.py [run ...]     (default: all of labels/runs/; writes labels/scores.json)
+Usage: .venv/bin/python scripts/score_labels.py [run ...] [--set first|heldout]
+(default: every run of the set; then scores.json is written as well)
 """
+import argparse
 import json
-import sys
 from collections import Counter
 from urllib.parse import quote as url_quote
 
 from pyshacl import validate
 from rdflib import Graph, Namespace
-from rdflib.namespace import RDF, SKOS
+from rdflib.namespace import RDF
 
 import build_label_graph as B
-from read_labels_pattern import RUNS, product_names
+import label_sets
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 FIELDS = ("product", "conditions", "aim", "min_age", "component")
 LEVELS = {"names": None, "patients": ("product", "conditions"), "full": FIELDS}
-
-
-def reference():
-    return [dict(label=r["label"], product=r["product"], aim=r["aim"], min_age=r["min_age"], component=r["component"],
-                 quote=r["quote"], conditions=[r["condition"], *B.split(r["also_required"], ";")]) for r in B.reference_rows()]
 
 
 def low(value):
@@ -78,23 +74,13 @@ def difference(unit, truth):
     return min(([f for f in FIELDS if unit[f] != t[f]] for t in same), key=lambda d: (len(d), d), default=["label"])
 
 
-def substances():
-    g = Graph().parse(B.ROOT / "vocab" / "substance.ttl")
-    return {str(o).lower(): s for p in (SKOS.hiddenLabel, SKOS.altLabel, SKOS.prefLabel) for s, o in g.subject_objects(p)}
-
-
-def gate(statements):
+def gate(statements, data):
     """index of a statement -> ids of the rules it breaks"""
-    manifest = json.loads((B.LABELS / "manifest.json").read_text())
-    by_number = {m["label"]: (s, m) for s, m in manifest.items()}
-    g, products, substance = B.new_graph(), B.base_products(), substances()
-    for file in ("labels/vocabulary.ttl", "data/rdf-labels/labels.ttl", "vocab/substance.ttl", "data/rdf/products.ttl"):
-        g.parse(B.ROOT / file)
+    g, products_of, substance = data.context()
     node = lambda i: B.DATA[f"run/{i}"]
     for i, s in enumerate(statements):
-        set_id, label = by_number[s["label"]]
         component = s["component"] and substance.get(low(s["component"]), B.DMSUB[url_quote(s["component"])])
-        B.add_statement(g, node(i), set_id, B.products_of(label, s["product"], products),
+        B.add_statement(g, node(i), data.by_number[s["label"]][0], products_of(s["label"], s["product"]),
                         [url_quote(c) for c in s["conditions"]], s["aim"] and url_quote(s["aim"].replace(" ", "-")),
                         s["quote"], s["min_age"], component, s["product"])
     _, report, _ = validate(g, shacl_graph=Graph().parse(B.LABELS / "shapes.ttl"), inference="none", advanced=True)
@@ -106,10 +92,10 @@ def gate(statements):
     return broken
 
 
-def evaluate(statements, truth, names):
+def evaluate(statements, truth, names, data):
     t_units = [u for s in truth for u in units(s, names)]
     right = keys(t_units, "full")
-    broken = gate(statements)
+    broken = gate(statements, data)
     result = {"statements": len(statements), "raw": score(statements, truth, names),
               "gated": score([s for i, s in enumerate(statements) if i not in broken], truth, names)}
     wrong = {i for i, s in enumerate(statements) if keys(units(s, names), "full") - right}
@@ -127,18 +113,24 @@ def evaluate(statements, truth, names):
 
 
 def main():
-    truth, names, results = reference(), product_names(), {}
-    for run in sys.argv[1:] or sorted(p.stem for p in RUNS.glob("*.json")):
-        results[run] = evaluate(json.loads((RUNS / f"{run}.json").read_text()), truth, names)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run", nargs="*")
+    ap.add_argument("--set", choices=label_sets.SETS, default="first")
+    args = ap.parse_args()
+    data = label_sets.load(args.set)
+    data.require_finished_annotation()
+    truth, names, results = data.reference(), data.product_names(), {}
+    for run in args.run or sorted(p.stem for p in data.runs.glob("*.json")):
+        results[run] = evaluate(json.loads((data.runs / f"{run}.json").read_text()), truth, names, data)
     print(f"{'run':14}{'level':10}{'found':>6}{'right':>6}{'truth':>6}{'prec':>7}{'recall':>7}{'F1':>7}")
     for run, r in results.items():
         for part in ("raw", "gated"):
             for level in LEVELS:
                 s = r[part][level]
                 print(f"{run + ' ' + part:14}{level:10}{s['found']:6}{s['correct']:6}{s['truth']:6}{s['precision']:7.2f}{s['recall']:7.2f}{s['f1']:7.2f}")
-        print(f"{'':14}labels fully right {r['raw']['labels_fully_right']} of 29; " + json.dumps(r["errors"]))
-    if not sys.argv[1:]:
-        (B.LABELS / "scores.json").write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n")
+        print(f"{'':14}labels fully right {r['raw']['labels_fully_right']} of {len(data.texts)}; " + json.dumps(r["errors"]))
+    if not args.run:
+        data.scores.write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":

@@ -12,20 +12,20 @@ the ingredient hid it. labels/scores.json holds the result after that.
 
 Output: labels/runs/<reader>.json, a list of {label, product, conditions, aim, min_age, component, quote}, the format
 that scripts/score_labels.py reads for every reader.
-Usage: .venv/bin/python scripts/read_labels_pattern.py
+Usage: .venv/bin/python scripts/read_labels_pattern.py [--set first|heldout]
 """
+import argparse
 import csv
 import json
 import re
-from pathlib import Path
 
 from rdflib import Graph
-from rdflib.namespace import RDF, RDFS, SKOS
+from rdflib.namespace import RDF, SKOS
 
-from build_label_graph import DM, LABELS, LBL, ROOT, squeeze
+import label_sets
+from build_label_graph import LABELS, LBL, ROOT
 from resolve_products import LIMITING, stated_indications
 
-RUNS = LABELS / "runs"
 # How labels write the conditions, beyond the MeSH terms of the vocabulary
 SPELLINGS = {"CVD": ["cardiovascular disease", "CV disease"], "CKD": ["chronic kidney disease"],
              "CVRisk": ["cardiovascular risk factors", "CV risk factors", "high risk for these events"],
@@ -34,17 +34,6 @@ UNTYPED = "diabetes mellitus"  # without a type: both types (rule 9 of labels/GU
 AIMS = [("weight reduction", r"body weight|weight reduction"), ("glycemic control", r"glycemic control"),
         ("risk reduction", r"reduce the risk"), ("treatment", r"treatment of")]
 POPULATION = re.compile(r"\b(?:adults?|patients)\b[^:]*?\bwith\b.*?(?=\bto (?:reduce|improve)\b|\bin adults\b|$)", re.I)
-
-
-def labels():
-    texts = json.loads((ROOT / "data" / "clean" / "fda_label_texts.json").read_text())
-    manifest = json.loads((LABELS / "manifest.json").read_text())
-    return {manifest[t["set_id"]]["label"]: (manifest[t["set_id"]], squeeze(t["text"])) for t in texts}
-
-
-def product_names():
-    with open(LABELS / "product_names.csv", newline="") as f:
-        return {r["label"]: r["names"].split("|") for r in csv.DictReader(f)}
 
 
 def vocabulary():
@@ -137,26 +126,24 @@ def read_a2(label, text, terms, alternatives, names, ingredients):
     return list(unique.values())
 
 
-def ingredients_of():
-    """Part D product name -> names of its active substances (from the graph: CMS shortens them, "Dapaglifloz")"""
-    g = Graph().parse(ROOT / "data" / "rdf" / "products.ttl").parse(ROOT / "vocab" / "substance.ttl")
-    return {str(g.value(p, RDFS.label)): sorted(str(o) for s in g.objects(p, DM.hasActiveSubstance)
-                                                for o in g.objects(s, SKOS.prefLabel) if o.language == "en")
-            for p in g.subjects(RDF.type, DM.MedicinalProduct)}
-
-
 def main():
-    RUNS.mkdir(exist_ok=True)
-    (terms, alternatives), names, ingredients = vocabulary(), product_names(), ingredients_of()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=label_sets.SETS, default="first")
+    data = label_sets.load(ap.parse_args().set)
+    data.require_finished_annotation()
+    data.runs.mkdir(exist_ok=True)
+    (terms, alternatives), names, ingredients = vocabulary(), {}, data.ingredients()
+    if data.name == "first":  # on the second set they are known only from the annotation, which no reader may see
+        names = data.product_names()
     runs = {"A0": [], "A1": [], "A2": []}
-    for label, (m, text) in sorted(labels().items()):
+    for label, text in sorted(data.texts.items()):
         runs["A0"] += read_a0(label, text)
         runs["A1"] += read_a1(label, text, terms)
-        own = ingredients[m["products"][0]]
+        own = ingredients[label]
         runs["A2"] += read_a2(label, text, terms, alternatives, names.get(label, []), own if len(own) > 1 else [])
     for name, statements in runs.items():
-        (RUNS / f"{name}.json").write_text(json.dumps(statements, ensure_ascii=False, indent=1) + "\n")
-        print(f"{name}: {len(statements)} statements -> labels/runs/{name}.json")
+        (data.runs / f"{name}.json").write_text(json.dumps(statements, ensure_ascii=False, indent=1) + "\n")
+        print(f"{name}: {len(statements)} statements -> {(data.runs / name).relative_to(ROOT)}.json")
 
 
 if __name__ == "__main__":

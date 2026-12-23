@@ -76,8 +76,10 @@ before they enter the graph. A hand-checked reference set then shows what still 
   statements, before two defects were fixed. The score shows how regular the label language is, not how A2 does on new
   labels. A fair comparison with B and C needs labels that nobody has looked at while writing patterns or prompts.
 - More terms do not mean better patient groups: A1 finds more names than A0, but its patient groups are less often right.
-- **B. LLM alone:** fixed output structure, conditions only from the SKOS vocabulary, "OTHER" allowed.
-- **C. LLM with checks:** the same output after the quote check and SHACL.
+- **B. LLM alone** (`scripts/read_labels_llm.py`, prompt `labels/prompts/extract-v1.md`): fixed output structure, conditions
+  only from the vocabulary, "OTHER" allowed. One call per label, no tools, and no access to the reference set.
+- **C. LLM with checks:** the same output after the SHACL gate, nothing repaired, so B minus C is the effect of the gate.
+- Two models, a large and a small one: a gate can only show its worth where a reader makes mistakes.
 - The quote check needs no model: each quote must appear word for word in the label.
 - Provenance (PROV-O) records the model, the prompt version and the label version.
 

@@ -6,11 +6,15 @@ The first 29 labels were known while the patterns, the SHACL rules and the guide
 ## Order of work
 
 1. Reader A2 frozen (commit 41617f7), then the labels drawn. *Done.*
-2. The prompt of the LLM readers written and frozen without looking at these texts.
+2. The prompt of the LLM readers written and frozen without looking at these texts. *Written: `../prompts/extract-v1.md`;
+   its commit is the freeze.*
 3. `reference.xlsx` filled in by one person, **without help from a language model**, before any reader runs on the labels.
 4. Every reader runs on the labels, and the results are reported as they are. Nothing is tuned afterwards.
 
 Steps 2 and 3 do not depend on each other.
+
+`.venv/bin/python scripts/label_sets.py heldout` checks the sheet for form (short names, ages, exact quotes, labels without a
+row). It prints row numbers, never label text. The readers refuse to start before every label has a row.
 
 ## How to annotate
 
