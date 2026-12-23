@@ -132,5 +132,7 @@ before they enter the graph. A hand-checked reference set then shows what still 
 1. Done 2026-12-23: `labels/reference.xlsx`, 73 rows (how it was made: `labels/GUIDELINES.md`).
 2. Done 2026-12-23: ontology, vocabulary, SHACL rules with broken examples (`scripts/build_label_graph.py`).
 3. Done 2026-12-23: reader A and the scorer (`scripts/score_labels.py`, results in `labels/scores.json`).
-   Open: held-out labels, then readers B and C.
-4. Measure, then write.
+4. Second test set, 15 labels that nobody prepared for: drawn 2026-12-23 by a fixed rule (`labels/heldout/README.md`).
+   Open: annotation by hand, without help from a language model.
+5. Readers B and C: write and freeze the prompt without looking at the second set, then run every reader on both sets.
+6. Measure, then write.

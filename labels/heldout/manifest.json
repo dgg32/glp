@@ -1,0 +1,201 @@
+{
+ "2b70cf0c-45be-428f-b396-5001ed4e30fc": {
+  "label": "H01",
+  "products": [
+   "amiloride hydrochloride"
+  ],
+  "substances": [
+   "amiloride hydrochloride"
+  ],
+  "group": "heart failure",
+  "version": "7",
+  "effective_time": "20230505",
+  "sha256": "461142c85e39b07c0cdb1616bdf14854c1bf0a275cb90eb687cf42c1da117e07"
+ },
+ "7f0ad5d2-3509-4057-904c-d27993de7408": {
+  "label": "H02",
+  "products": [
+   "Bexagliflozin"
+  ],
+  "substances": [
+   "bexagliflozin"
+  ],
+  "group": "diabetes",
+  "version": "6",
+  "effective_time": "20260623",
+  "sha256": "f20e59dd156551a8041676ebeee590b9312e3da9cf61a7c4c2d2ac22fd127867"
+ },
+ "e42ba916-16b9-4d1c-8d09-9d2fbb1b6c20": {
+  "label": "H03",
+  "products": [
+   "CYCLOSET"
+  ],
+  "substances": [
+   "bromocriptine mesylate"
+  ],
+  "group": "diabetes",
+  "version": "7",
+  "effective_time": "20260112",
+  "sha256": "01385c34153d32a63c96cc322911052562708d7b9c5c51c66882bc031759083f"
+ },
+ "d91152c4-66ba-466f-b4f9-0da628d42b1d": {
+  "label": "H04",
+  "products": [
+   "ATACAND HCT"
+  ],
+  "substances": [
+   "candesartan cilexetil",
+   "hydrochlorothiazide"
+  ],
+  "group": "cardiovascular",
+  "version": "4",
+  "effective_time": "20251222",
+  "sha256": "ed8dc21c152ab499d2cf96b2460a4de7ef436a6194a705cb8bc68a4493bb5f46"
+ },
+ "45028573-13c4-4c8b-ae62-6c75bba97c81": {
+  "label": "H05",
+  "products": [
+   "Sensipar"
+  ],
+  "substances": [
+   "cinacalcet hydrochloride"
+  ],
+  "group": "kidney",
+  "version": "136",
+  "effective_time": "20251207",
+  "sha256": "78cb7e52223f664b76544753741fa4c167b52a89727828c4ee2cb15a1c7c7dbc"
+ },
+ "826de1dc-378e-4c90-86d1-e33f7a4248cd": {
+  "label": "H06",
+  "products": [
+   "QLONILIK"
+  ],
+  "substances": [
+   "clonidine hydrochloride"
+  ],
+  "group": "cardiovascular",
+  "version": "2",
+  "effective_time": "20261120",
+  "sha256": "5af8509ff431f8a89b32ca34d067c6ad7f3fcf977cb9204b78f029b1bc0e0fe2"
+ },
+ "bfdf7447-62e4-48ca-b903-11cb3b211064": {
+  "label": "H07",
+  "products": [
+   "Ferric Carboxymaltose"
+  ],
+  "substances": [
+   "ferric carboxymaltose"
+  ],
+  "group": "heart failure",
+  "version": "2",
+  "effective_time": "20260902",
+  "sha256": "ebd8240f03f923fb73e689598d17b1bd50c8ce07bffda88e8aa36a66a33f94fb"
+ },
+ "78c511a3-bc29-4e67-84b1-b966d1391cbf": {
+  "label": "H08",
+  "products": [
+   "LEROCHOL"
+  ],
+  "substances": [
+   "lerodalcibep"
+  ],
+  "group": "cardiovascular",
+  "version": "1",
+  "effective_time": "20260812",
+  "sha256": "4034f6a3be8da1db1c5346f439965fd595633819bd96cb1e94bbad7e2f225797"
+ },
+ "22c56f2a-f73c-60e7-e054-00144ff88e88": {
+  "label": "H09",
+  "products": [
+   "Mircera"
+  ],
+  "substances": [
+   "methoxy polyethylene glycol-epoetin beta"
+  ],
+  "group": "kidney",
+  "version": "10",
+  "effective_time": "20260814",
+  "sha256": "84b96975686c6d7b8305f2300c9b17e72aa5bb642dc33bbfceefdc1c5de8f3a6"
+ },
+ "876bd763-13fa-481e-b579-c2fc44dbf3c2": {
+  "label": "H10",
+  "products": [
+   "phentermine and topiramate"
+  ],
+  "substances": [
+   "phentermine hydrochloride",
+   "topiramate"
+  ],
+  "group": "weight and liver",
+  "version": "4",
+  "effective_time": "20260518",
+  "sha256": "5aac24ecb79c59be6fc1bd42cd959f990e13645172810fed972b4cb02c31c112"
+ },
+ "e67ea09f-a840-439c-86c8-f98585f978b2": {
+  "label": "H11",
+  "products": [
+   "REZDIFFRA"
+  ],
+  "substances": [
+   "resmetirom"
+  ],
+  "group": "weight and liver",
+  "version": "4",
+  "effective_time": "20260729",
+  "sha256": "999befc4a5c89d68da0b20039be682e2626a245fea2e5a3717708c60a3e4a64a"
+ },
+ "70c3ccf7-4df0-4c75-ba07-fede9970c8d9": {
+  "label": "H12",
+  "products": [
+   "Imcivree"
+  ],
+  "substances": [
+   "setmelanotide"
+  ],
+  "group": "weight and liver",
+  "version": "15",
+  "effective_time": "20261118",
+  "sha256": "e22eb3b390c9c9c2bc07f78a5d5114d84f19c8f9ed291676bae55c3407da0892"
+ },
+ "1a46614e-05f6-421a-b6f4-d6f8760d643a": {
+  "label": "H13",
+  "products": [
+   "INPEFA"
+  ],
+  "substances": [
+   "sotagliflozin"
+  ],
+  "group": "diabetes",
+  "version": "13",
+  "effective_time": "20261113",
+  "sha256": "d5c5cb8892a7890bd5d5c00718aad151758421141528b603b629ba96a3dd9d50"
+ },
+ "c57e279c-0f1b-4238-81b7-4e0dc0cc60c5": {
+  "label": "H14",
+  "products": [
+   "XPHOZAH 10 mg",
+   "XPHOZAH 20 mg",
+   "XPHOZAH 30 mg"
+  ],
+  "substances": [
+   "tenapanor hydrochloride"
+  ],
+  "group": "kidney",
+  "version": "17",
+  "effective_time": "20250627",
+  "sha256": "89b65b818b86c6f4378d212db23cdcd85126d958873d37c7fa283e4c6f7d3f16"
+ },
+ "17056d73-1b1b-4bf2-9c07-b7a9367f0d6d": {
+  "label": "H15",
+  "products": [
+   "VERQUVO"
+  ],
+  "substances": [
+   "vericiguat"
+  ],
+  "group": "heart failure",
+  "version": "13",
+  "effective_time": "20260121",
+  "sha256": "a4eac8a69b1194e2185b975c321eff681d4808db48f9ca7a2e1b82f7ccfd3dbb"
+ }
+}
