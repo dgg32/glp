@@ -1,4 +1,4 @@
-"""Both test sets of article 5 go through the same gate, the annotation check, and no reader sees the second set early.
+"""The test sets of article 5 go through the same gate, the annotation check, and no reader sees a held-out set early.
 
 Usage: .venv/bin/python -m pytest tests/test_label_sets.py    (after scripts/draw_heldout_labels.py)
 """
@@ -50,9 +50,12 @@ def test_the_annotation_check_finds_errors_of_form():
 
 
 def test_the_prompt_quotes_no_label():
-    """No run of eight words of either set occurs in the prompt."""
+    """No run of eight words of any set occurs in a prompt."""
     words = lambda t: ["".join(c for c in w if c.isalnum()).lower() for w in t.split()]
     runs = lambda t: {tuple(w[i:i + 8]) for w in [words(t)] for i in range(len(w) - 7)}
-    prompt = runs(L.PROMPT.read_text())
-    for data in (label_sets.load("first"), SECOND):
-        assert not [l for l, t in data.texts.items() if prompt & runs(t)]
+    prompts = {name: runs(path.read_text()) for name, path in L.PROMPTS.items()}
+    assert prompts
+    for name in label_sets.SETS:
+        if (label_sets.LABELS / ("" if name == "first" else name) / "manifest.json").exists():
+            texts = label_sets.load(name).texts
+            assert not [(p, l) for p, words_ in prompts.items() for l, t in texts.items() if words_ & runs(t)]

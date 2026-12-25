@@ -1,4 +1,4 @@
-"""Draw the second, unseen test set of article 5: 15 FDA labels that no pattern or prompt was written for.
+"""Draw an unseen test set of article 5: 15 FDA labels that no pattern or prompt was written for.
 
 The rule was fixed on 2026-12-23, before the draw, and after reader A2 was frozen (commit 41617f7):
 
@@ -9,18 +9,24 @@ The rule was fixed on 2026-12-23, before the draw, and after reader A2 was froze
   4. one label per combination of active substances: the one with the latest effective date
   5. three labels per group, in the order of sha256(SEED + set id); a label drawn for one group is not drawn again
 
-There is one draw. Labels are not replaced because they look difficult, odd or irrelevant: a label may name a term only
+The second round (heldout2, rule fixed on 2026-12-25 before its draw, with the clarified guidelines and prompt extract-v2)
+uses the same rule with a new seed, on the openFDA answers cached for the first round, and also leaves out every label that
+shares an active substance with the first round.
+
+There is one draw per round. Labels are not replaced because they look difficult, odd or irrelevant: a label may name a term only
 as an outcome or in a limitation. This script never prints label texts, only counts and product names.
 
-Outputs: labels/heldout/manifest.json (fixed: a second run must give the same labels and texts, from the cache in
+Outputs, for heldout2 likewise: labels/heldout/manifest.json (fixed: a second run must give the same labels and texts, from the cache in
 data/raw/openfda-heldout/), data/clean/fda_heldout_texts.json (git-ignored) and, only if it does not exist yet,
 the empty sheet labels/heldout/reference.xlsx.
-Usage: .venv/bin/python scripts/draw_heldout_labels.py
+Usage: .venv/bin/python scripts/draw_heldout_labels.py [heldout|heldout2]
 """
 import csv
 import hashlib
 import json
+import sys
 import urllib.parse
+from collections import namedtuple
 
 import openpyxl
 from openpyxl.styles import Alignment, Font
@@ -29,12 +35,21 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from build_skos import RAW, ROOT, cached_json
 from fetch_labels import API, clean, differences
 
-SEED, PER_GROUP, PAGE = "glp-heldout-2026-12-23", 3, 500
+PER_GROUP, PAGE = 3, 500
 GROUPS = {"diabetes": ["diabetes mellitus"], "heart failure": ["heart failure"], "kidney": ["chronic kidney disease"],
           "weight and liver": ["obesity", "overweight", "steatohepatitis"],
           "cardiovascular": ["cardiovascular disease", "cardiovascular risk", "cardiovascular events"]}
-FOLDER = ROOT / "labels" / "heldout"
-MANIFEST, SHEET, OUT = FOLDER / "manifest.json", FOLDER / "reference.xlsx", ROOT / "data" / "clean" / "fda_heldout_texts.json"
+Round = namedtuple("Round", "seed letter manifest sheet out earlier")
+
+
+def make_round(name, seed, letter, earlier=()):
+    folder = ROOT / "labels" / name
+    return Round(seed, letter, folder / "manifest.json", folder / "reference.xlsx",
+                 ROOT / "data" / "clean" / f"fda_{name}_texts.json", earlier)
+
+
+ROUNDS = {"heldout": make_round("heldout", "glp-heldout-2026-12-23", "H")}
+ROUNDS["heldout2"] = make_round("heldout2", "glp-heldout2-2026-12-25", "K", (ROUNDS["heldout"].manifest,))
 
 
 def candidates(group, terms):
@@ -59,8 +74,9 @@ def known_substances():
     return names, {b.lower() for b in brands}
 
 
-def draw():
+def draw(round_):
     names, brands = known_substances()
+    used = {s for path in round_.earlier for m in json.loads(path.read_text()).values() for s in m["substances"]}
     drawn, taken = [], set()
     for group, terms in GROUPS.items():
         found, latest = candidates(group, terms), {}
@@ -68,12 +84,12 @@ def draw():
             substances = tuple(sorted({s.lower() for s in label["openfda"].get("substance_name", [])}))
             text = clean(label.get("indications_and_usage", []))
             if not substances or not 40 <= len(text) <= 3000 or any(n in s for n in names for s in substances) \
-                    or {b.lower() for b in label["openfda"].get("brand_name", [])} & brands:
+                    or used & set(substances) or {b.lower() for b in label["openfda"].get("brand_name", [])} & brands:
                 continue
             if substances not in latest or (label["effective_time"], label["set_id"]) > \
                     (latest[substances]["effective_time"], latest[substances]["set_id"]):
                 latest[substances] = label
-        order = sorted(latest.items(), key=lambda x: hashlib.sha256((SEED + x[1]["set_id"]).encode()).hexdigest())
+        order = sorted(latest.items(), key=lambda x: hashlib.sha256((round_.seed + x[1]["set_id"]).encode()).hexdigest())
         chosen = [(s, l) for s, l in order if s not in taken][:PER_GROUP]
         taken |= {s for s, _ in chosen}
         drawn += [(group, s, l) for s, l in chosen]
@@ -81,7 +97,7 @@ def draw():
     return drawn
 
 
-def write_sheet(texts):
+def write_sheet(texts, sheet):
     """The same two sheets as labels/reference.xlsx, empty."""
     source = openpyxl.load_workbook(ROOT / "labels" / "reference.xlsx")
     wb = openpyxl.Workbook()
@@ -108,27 +124,28 @@ def write_sheet(texts):
         dv = DataValidation(type="list", formula1=f'"{",".join(values)}"', allow_blank=True)
         dv.add(f"{col}2:{col}300")
         ref.add_data_validation(dv)
-    wb.save(SHEET)
+    wb.save(sheet)
 
 
 def main():
-    FOLDER.mkdir(parents=True, exist_ok=True)
+    round_ = ROUNDS[sys.argv[1] if len(sys.argv) > 1 else "heldout2"]
+    round_.manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest, texts = {}, []
-    for n, (group, substances, label) in enumerate(sorted(draw(), key=lambda x: x[1]), 1):
+    for n, (group, substances, label) in enumerate(sorted(draw(round_), key=lambda x: x[1]), 1):
         text = clean(label["indications_and_usage"])
         manifest[label["set_id"]] = {
-            "label": f"H{n:02d}", "products": sorted({b for b in label["openfda"].get("brand_name", [])}),
+            "label": f"{round_.letter}{n:02d}", "products": sorted({b for b in label["openfda"].get("brand_name", [])}),
             "substances": list(substances), "group": group, "version": label["version"],
             "effective_time": label["effective_time"], "sha256": hashlib.sha256(text.encode()).hexdigest()}
         texts.append({**manifest[label["set_id"]], "set_id": label["set_id"], "text": text})
-    if MANIFEST.exists():
-        if changed := differences(json.loads(MANIFEST.read_text()), manifest):
-            raise SystemExit(f"the draw differs from labels/heldout/manifest.json: {changed}")
+    if round_.manifest.exists():
+        if changed := differences(json.loads(round_.manifest.read_text()), manifest):
+            raise SystemExit(f"the draw differs from {round_.manifest}: {changed}")
     else:
-        MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
-    OUT.write_text(json.dumps(texts, indent=1, ensure_ascii=False) + "\n")
-    if not SHEET.exists():
-        write_sheet(texts)
+        round_.manifest.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+    round_.out.write_text(json.dumps(texts, indent=1, ensure_ascii=False) + "\n")
+    if not round_.sheet.exists():
+        write_sheet(texts, round_.sheet)
     for t in texts:
         print(f"{t['label']}  {t['group']:18}{', '.join(t['products'])[:50]:52}{len(t['text']):5} characters")
 

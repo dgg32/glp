@@ -156,6 +156,18 @@ before they enter the graph. A hand-checked reference set then shows what still 
     Statements on which everybody agrees were not judged.
   - Open: H13. Its list can be read as alternatives (the verdict) or as one group (all six runs). It needs a second reader:
     with the other reading, Opus reaches 0.82 and Haiku 0.72 to 0.77 instead of 0.74 and 0.65 to 0.69.
+- **The second set became a pilot round (2026-12-25).** After the verdicts Claude read the texts and compared them with
+  annotation and verdicts, at the annotator's request. It found remaining errors in both: a second indication overlooked
+  (H05), a stage counted as a disease (H11), a group split into its parts (H13), a second disease missing (H01), a background
+  sentence taken for an indication (H04). About half of the statements of Opus judged wrong would then be right.
+  - So the scores after the verdicts must not be used as results. Claude's reading is no reference either: it is the same
+    model as one of the readers.
+  - The annotation guidelines were the weak point, more than the models. Rules 12 to 21 and prompt extract-v2 close the gaps.
+  - What holds under every version of the reference: the gate stopped none of Opus's wrong statements.
+- **Final round** (`labels/heldout2/README.md`): 15 new labels, annotated alone, one run of every reader, no correction
+  afterwards. The article reports it as the main result and the pilot round as the way there. (TBD)
+- Check of extract-v2 on the known first set, one run each, before it was frozen: F1 1.00 for both models (Haiku 0.97 after
+  the gate, which stopped four right statements for inexact quotes).
 - Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
   entered as a condition, has the right form and passes.
 
@@ -188,7 +200,6 @@ before they enter the graph. A hand-checked reference set then shows what still 
 1. Done 2026-12-23: `labels/reference.xlsx`, 73 rows (how it was made: `labels/GUIDELINES.md`).
 2. Done 2026-12-23: ontology, vocabulary, SHACL rules with broken examples (`scripts/build_label_graph.py`).
 3. Done 2026-12-23: reader A and the scorer (`scripts/score_labels.py`, results in `labels/scores.json`).
-4. Second test set, 15 labels that nobody prepared for: drawn 2026-12-23 by a fixed rule (`labels/heldout/README.md`).
-   Open: annotation by hand, without help from a language model.
-5. Readers B and C: write and freeze the prompt without looking at the second set, then run every reader on both sets.
+4. Done 2026-12-25: second test set annotated and run, now the pilot round (`labels/heldout/README.md`).
+5. Open: final round, `labels/heldout2/`: annotation alone, commit, one run of every reader.
 6. Measure, then write.

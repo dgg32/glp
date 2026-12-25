@@ -12,7 +12,7 @@ the ingredient hid it. labels/scores.json holds the result after that.
 
 Output: labels/runs/<reader>.json, a list of {label, product, conditions, aim, min_age, component, quote}, the format
 that scripts/score_labels.py reads for every reader.
-Usage: .venv/bin/python scripts/read_labels_pattern.py [--set first|heldout]
+Usage: .venv/bin/python scripts/read_labels_pattern.py [--set first|heldout|heldout2]
 """
 import argparse
 import csv

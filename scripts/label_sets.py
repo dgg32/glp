@@ -1,11 +1,13 @@
-"""The two test sets of article 5 in one form, so that every reader and the scorer treat them alike.
+"""The test sets of article 5 in one form, so that every reader and the scorer treat them alike.
 
   first    labels/          29 labels, known while patterns, rules and prompt were written
-  heldout  labels/heldout/  15 labels that nobody read before the readers were frozen
+  heldout  labels/heldout/  15 labels that nobody read before the readers were frozen; since 2026-12-25 the pilot round
+  heldout2 labels/heldout2/ 15 more, drawn after the rules were clarified and prompt extract-v2 was frozen; the final round
 
 Run as a script, it checks the form of an annotation sheet: short names, ages, and whether every quote occurs in its label.
+A sheet without problems of form also goes through the SHACL gate that every reader has to pass (labels/shapes.ttl).
 It prints row numbers and columns only, no label text and no opinion about the content.
-Usage: .venv/bin/python scripts/label_sets.py [first|heldout]
+Usage: .venv/bin/python scripts/label_sets.py [first|heldout|heldout2]
 """
 import csv
 import json
@@ -20,7 +22,7 @@ from rdflib.namespace import DCTERMS, RDFS, SKOS, XSD
 import build_label_graph as B
 
 ROOT, LABELS = B.ROOT, B.LABELS
-SETS = ("first", "heldout")
+SETS = ("first", "heldout", "heldout2")
 SALTS = re.compile(r"\s+(hydrochloride|mesylate|sodium|potassium|calcium|acetate|phosphate|sulfate|tartrate|maleate|"
                    r"succinate|cilexetil|monohydrate|anhydrous)\b", re.I)
 
@@ -28,12 +30,12 @@ SALTS = re.compile(r"\s+(hydrochloride|mesylate|sodium|potassium|calcium|acetate
 class LabelSet:
     def __init__(self, name):
         first = name == "first"
-        self.name, self.folder = name, LABELS if first else LABELS / "heldout"
+        self.name, self.folder = name, LABELS if first else LABELS / name
         self.runs, self.sheet = self.folder / "runs", self.folder / "reference.xlsx"
         self.scores = self.folder / "scores.json"
         self.manifest = json.loads((self.folder / "manifest.json").read_text())
         self.by_number = {m["label"]: (s, m) for s, m in self.manifest.items()}
-        file = ROOT / "data" / "clean" / ("fda_label_texts.json" if first else "fda_heldout_texts.json")
+        file = ROOT / "data" / "clean" / ("fda_label_texts.json" if first else f"fda_{name}_texts.json")
         self.texts = {self.manifest[t["set_id"]]["label"]: B.squeeze(t["text"]) for t in json.loads(file.read_text())}
 
     def reference(self):
@@ -61,7 +63,7 @@ class LabelSet:
 
     def ingredients(self):
         """label -> names of its active substances, without salts"""
-        if self.name == "heldout":
+        if self.name != "first":
             return {m["label"]: [SALTS.sub("", s) for s in m["substances"]] for m in self.manifest.values()}
         g = Graph().parse(ROOT / "data" / "rdf" / "products.ttl").parse(ROOT / "vocab" / "substance.ttl")
         products = B.base_products()
@@ -133,12 +135,18 @@ def check_sheet(rows, texts):
 
 
 def main():
-    data = load(sys.argv[1] if len(sys.argv) > 1 else "heldout")
+    data = load(sys.argv[1] if len(sys.argv) > 1 else "heldout2")
     header, *rows = openpyxl.load_workbook(data.sheet, read_only=True, data_only=True)["Reference"].iter_rows(
         max_col=9, values_only=True)
     rows = [(n, dict(zip(header, r))) for n, r in enumerate(rows, 2) if any(v is not None for v in r)]
     problems = check_sheet(rows, data.texts)
     print("\n".join(problems) or "no problems of form", f"({len(rows)} rows)", sep="\n")
+    if not problems:
+        import score_labels  # here, because it imports this module
+        for i, rules in sorted(score_labels.gate(data.reference(), data).items()):
+            print(f"row {rows[i][0]}: look again, the SHACL gate objects ({', '.join(sorted(rules))}, see labels/shapes.ttl)"
+                  + (". Q4: the quote does not state the minimum age; fine for ages under one year and for \"1 year\""
+                     if "Q4" in rules else ""))
 
 
 if __name__ == "__main__":

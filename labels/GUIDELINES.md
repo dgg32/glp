@@ -51,6 +51,40 @@ risk or several risk factors, without established disease), `DiabeticNephropathy
 11. **Thresholds and other restrictions** ("albuminuria greater than 300 mg/day", "at least one weight-related comorbid
     condition") have no column. They stay in the quote and may be noted in the remark.
 
+## Rules added on 2026-12-25, after the pilot round
+
+The first set was annotated with rules 1 to 11. The pilot round (`heldout/`) showed where they left room. Rules 12 to 21 are
+for `heldout2/`; the prompt `prompts/extract-v2.md` says the same to the language models.
+
+12. **Every indication gets a row.** Go through all numbered sections, bullets and "or" of the full text. What follows
+    "indicated" counts. Background sentences do not, such as "lowering blood pressure reduces the risk of stroke" after an
+    indication for high blood pressure.
+13. **Diseases that are not in the list**: `OTHER`, the name in the remark. Several of them with the same aim, age and
+    further conditions go into one row, all names in the remark, whether the patient needs one of them or all. `OTHER` is
+    never entered twice in a row.
+14. **A listed disease together with another one**, "gout due to CKD" or "gout in patients with CKD": condition CKD,
+    also_required `OTHER`, remark "gout". The patient has both. A cause that is no disease (a medicine, an injury) stays in
+    the quote.
+15. **Stages, severity and subtypes** of a listed disease stay in the quote: "severe CKD", "CKD on dialysis", "heart failure
+    with reduced ejection fraction", a genetic or otherwise named form of obesity without a separate disease as its cause.
+    Fibrosis stages in MASH count as a stage. A subtype with a short name of its own gets that name.
+16. **What belongs to CVD**: coronary artery disease, angina, acute coronary syndrome, an earlier heart attack or stroke,
+    peripheral artery disease. Not CVD but `OTHER`: high blood pressure, atrial fibrillation and other arrhythmias, pulmonary
+    hypertension, venous thrombosis, high cholesterol. Heart failure is `HeartFailure`.
+17. **What belongs to CKD**: only what the label calls chronic kidney disease or kidney failure, or dialysis. A kidney disease
+    with another name is `OTHER`, kidney disease caused by diabetes is `DiabeticNephropathy`. "CKD associated with type 2
+    diabetes" is CKD + T2DM.
+18. **Aim**: `risk reduction` if the indication itself is to reduce a risk or to prevent something; `glycemic control` and
+    `weight reduction` as before; `treatment` for everything else, e.g. to lower blood pressure or cholesterol. What is
+    prevented is an outcome, not a condition.
+19. **A laboratory value or a symptom** that the drug changes ("to reduce serum phosphorus") is no condition. If the label
+    names the disease ("hyperphosphatemia"), it is one.
+20. **"A or B, C, and D"**: alternatives, one row each, unless the text ties B, C and D together, e.g. by a last item that
+    refers back to the others ("and other risk factors") or by one section number or bullet for the whole group. Then A is
+    one row and B + C + D another.
+21. **Ages under one year** ("1 month and older"): min_age `0`, the exact age in the remark. An age that the label does not
+    state stays empty: `18` needs the word "adults" or the number.
+
 ## Example (invented drug)
 
 "EXAMPLEX is indicated to reduce the risk of stroke in adults with type 2 diabetes mellitus and established

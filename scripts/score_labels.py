@@ -12,7 +12,7 @@ Three levels, from lenient to strict:
 The gate is labels/shapes.ttl. "gated" scores only what passes it; the error table says how many wrong statements it
 stopped, by which rule, and how many correct ones.
 
-Usage: .venv/bin/python scripts/score_labels.py [run ...] [--set first|heldout]
+Usage: .venv/bin/python scripts/score_labels.py [run ...] [--set first|heldout|heldout2]
 (default: every run of the set; then scores.json is written as well)
 """
 import argparse
