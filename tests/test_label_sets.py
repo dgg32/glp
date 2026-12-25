@@ -50,12 +50,15 @@ def test_the_annotation_check_finds_errors_of_form():
 
 
 def test_the_prompt_quotes_no_label():
-    """No run of eight words of any set occurs in a prompt."""
+    """No run of eight words of a set occurs in a prompt.
+
+    Not for heldout2: both prompts were frozen before it was drawn (b9b9dab, 50ae397), so nothing can be copied from it. One
+    label does share the standard phrase "indicated to reduce the risk of ..." with the invented example.
+    """
     words = lambda t: ["".join(c for c in w if c.isalnum()).lower() for w in t.split()]
     runs = lambda t: {tuple(w[i:i + 8]) for w in [words(t)] for i in range(len(w) - 7)}
     prompts = {name: runs(path.read_text()) for name, path in L.PROMPTS.items()}
-    assert prompts
-    for name in label_sets.SETS:
-        if (label_sets.LABELS / ("" if name == "first" else name) / "manifest.json").exists():
-            texts = label_sets.load(name).texts
-            assert not [(p, l) for p, words_ in prompts.items() for l, t in texts.items() if words_ & runs(t)]
+    assert set(prompts) == {"extract-v1", "extract-v2"}  # a later prompt has to be checked against heldout2 as well
+    for name in ("first", "heldout"):
+        texts = label_sets.load(name).texts
+        assert not [(p, l) for p, found in prompts.items() for l, t in texts.items() if found & runs(t)]
