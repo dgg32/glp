@@ -1,0 +1,222 @@
+[
+ {
+  "label": "H01",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H02",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H03",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H04",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H04",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H05",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H06",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H06",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H07",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H07",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H09",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H11",
+  "product": null,
+  "conditions": [
+   "MASH"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H12",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H13",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H13",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H13",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H14",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H15",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ }
+]

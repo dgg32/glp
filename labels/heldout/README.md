@@ -34,3 +34,11 @@ These drugs treat more diseases than the first set. Four additions, written befo
    min_age empty.
 
 Different strengths of one product (XPHOZAH 10, 20, 30 mg) are one product: leave the column product empty.
+
+## What happened (2026-12-25)
+
+- Commit 955d677: the annotation, before any run (25 rows). It is kept as `reference_v1.xlsx`, its scores as `scores_v1.json`.
+- Every reader ran once as planned (`runs/`; the language models three times each).
+- After the runs the annotator corrected the sheet, because `also_required` was empty in every row, against addition 2 above.
+  `reference.xlsx` (26 rows) and `scores.json` are this second version. **It is not blind**: Claude had reported the empty
+  column and that the models mostly differed by a further condition. The article reports both versions.

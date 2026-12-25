@@ -1,0 +1,57 @@
+[
+ {
+  "label": "H02",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H03",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H12",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "H13",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ }
+]

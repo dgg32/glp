@@ -1,0 +1,101 @@
+[
+ {
+  "label": "H02",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE Bexagliflozin is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "H03",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE CYCLOSET is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus."
+ },
+ {
+  "label": "H05",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "( 1.3 ) 1.1 Secondary Hyperparathyroidism Sensipar is indicated for the treatment of secondary hyperparathyroidism (HPT) in adult patients with chronic kidney disease (CKD) on dialysis [see Clinical Studies ( 14.1 )]."
+ },
+ {
+  "label": "H07",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "Iron deficiency in adult patients with heart failure and New York Heart Association class II/III to improve exercise capacity."
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": null,
+  "quote": "Adults and pediatric patients aged 12 years and older with obesity Adults with overweight in the presence of at least one weight-related comorbid condition"
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": null,
+  "quote": "Adults and pediatric patients aged 12 years and older with obesity Adults with overweight in the presence of at least one weight-related comorbid condition"
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": "phentermine",
+  "quote": "Adults and pediatric patients aged 12 years and older with obesity ( 1 )."
+ },
+ {
+  "label": "H10",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": "phentermine",
+  "quote": "Adults with overweight in the presence of at least one weight-related comorbid condition ( 1 )."
+ },
+ {
+  "label": "H11",
+  "product": null,
+  "conditions": [
+   "MASH"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE REZDIFFRA ® is indicated in conjunction with diet and exercise for the treatment of adults with noncirrhotic metabolic dysfunction-associated steatohepatitis (MASH), formerly known as nonalcoholic steatohepatitis (NASH), with moderate to advanced liver fibrosis (consistent with stages F2 to F3 fibrosis)."
+ }
+]

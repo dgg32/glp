@@ -1,0 +1,350 @@
+[
+ {
+  "label": "H01",
+  "conditions": [
+   "HeartFailure",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "indicated as adjunctive treatment with thiazide diuretics or other kaliuretic-diuretic agents in congestive heart failure or hypertension to: a. help restore normal serum potassium levels in patients who develop hypokalemia on the kaliuretic diuretic b. prevent development of hypokalemia in patients who would be exposed to particular risk if hypokalemia were to develop, e.g., digitalized patients or patients with significant cardiac arrhythmias",
+  "remark": "hypokalemia (restoration of normal serum potassium in patients who develop hypokalemia on a kaliuretic diuretic)"
+ },
+ {
+  "label": "H01",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "indicated as adjunctive treatment with thiazide diuretics or other kaliuretic-diuretic agents in congestive heart failure or hypertension to: a. help restore normal serum potassium levels in patients who develop hypokalemia on the kaliuretic diuretic b. prevent development of hypokalemia in patients who would be exposed to particular risk if hypokalemia were to develop, e.g., digitalized patients or patients with significant cardiac arrhythmias",
+  "remark": "hypertension; hypokalemia (restoration of normal serum potassium in patients who develop hypokalemia on a kaliuretic diuretic)"
+ },
+ {
+  "label": "H01",
+  "conditions": [
+   "HeartFailure",
+   "OTHER"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "indicated as adjunctive treatment with thiazide diuretics or other kaliuretic-diuretic agents in congestive heart failure or hypertension to: a. help restore normal serum potassium levels in patients who develop hypokalemia on the kaliuretic diuretic b. prevent development of hypokalemia in patients who would be exposed to particular risk if hypokalemia were to develop, e.g., digitalized patients or patients with significant cardiac arrhythmias",
+  "remark": "hypokalemia prevention; at-risk examples given with e.g.: digitalized patients, patients with significant cardiac arrhythmias. Doubt: the at-risk groups are examples, so they are not listed as required conditions"
+ },
+ {
+  "label": "H01",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "indicated as adjunctive treatment with thiazide diuretics or other kaliuretic-diuretic agents in congestive heart failure or hypertension to: a. help restore normal serum potassium levels in patients who develop hypokalemia on the kaliuretic diuretic b. prevent development of hypokalemia in patients who would be exposed to particular risk if hypokalemia were to develop, e.g., digitalized patients or patients with significant cardiac arrhythmias",
+  "remark": "hypertension; hypokalemia prevention; at-risk examples given with e.g.: digitalized patients, patients with significant cardiac arrhythmias. Doubt: the at-risk groups are examples, so they are not listed as required conditions"
+ },
+ {
+  "label": "H02",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Bexagliflozin is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus",
+  "remark": null
+ },
+ {
+  "label": "H03",
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "CYCLOSET is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus",
+  "remark": null
+ },
+ {
+  "label": "H04",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "ATACAND HCT is indicated for the treatment of hypertension, to lower blood pressure",
+  "remark": "hypertension. The label also states the product is not indicated for initial therapy; this is a limitation, not a patient condition, so it is not added as a condition."
+ },
+ {
+  "label": "H05",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Sensipar is indicated for the treatment of secondary hyperparathyroidism (HPT) in adult patients with chronic kidney disease (CKD) on dialysis",
+  "remark": "secondary hyperparathyroidism"
+ },
+ {
+  "label": "H05",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Sensipar is indicated for the treatment of hypercalcemia in adult patients with Parathyroid Carcinoma",
+  "remark": "hypercalcemia in parathyroid carcinoma"
+ },
+ {
+  "label": "H05",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Sensipar is indicated for the treatment of hypercalcemia in adult patients with primary HPT for whom parathyroidectomy would be indicated on the basis of serum calcium levels, but who are unable to undergo parathyroidectomy",
+  "remark": "hypercalcemia in primary hyperparathyroidism; patients unable to undergo parathyroidectomy"
+ },
+ {
+  "label": "H06",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "indicated for the treatment of hypertension, to lower blood pressure in adults",
+  "remark": "hypertension"
+ },
+ {
+  "label": "H07",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 1,
+  "component": null,
+  "product": null,
+  "quote": "Iron deficiency anemia (IDA) in: adult and pediatric patients 1 year of age and older who have either intolerance or an unsatisfactory response to oral iron.",
+  "remark": "iron deficiency anemia"
+ },
+ {
+  "label": "H07",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "adult patients who have non-dialysis dependent chronic kidney disease",
+  "remark": "iron deficiency anemia"
+ },
+ {
+  "label": "H07",
+  "conditions": [
+   "HeartFailure",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "iron deficiency in adult patients with heart failure and New York Heart Association class II/III to improve exercise capacity",
+  "remark": "iron deficiency"
+ },
+ {
+  "label": "H08",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "LEROCHOL ® is indicated as an adjunct to diet and exercise to reduce low-density lipoprotein cholesterol (LDL-C) in adults with hypercholesterolemia, including heterozygous familial hypercholesterolemia (HeFH).",
+  "remark": "hypercholesterolemia; heterozygous familial hypercholesterolemia (HeFH)"
+ },
+ {
+  "label": "H08",
+  "conditions": [
+   "CVRisk"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Cardiovascular outcomes trials have demonstrated that reducing LDL-C lowers the risk for major adverse cardiovascular events (MACE) in adults at increased risk when treated with statins or monoclonal antibody proprotein convertase subtilisin kexin type 9 (PCSK9) inhibitors as an add-on to statin therapy.",
+  "remark": "Doubt: this passage describes class evidence for LDL-C lowering with statins or monoclonal antibody PCSK9 inhibitors. It does not state that LEROCHOL itself reduces MACE, so it may not be an indication of LEROCHOL."
+ },
+ {
+  "label": "H09",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Mircera is indicated for the treatment of anemia associated with chronic kidney disease (CKD) in: adult patients on dialysis and adult patients not on dialysis.",
+  "remark": "anemia"
+ },
+ {
+  "label": "H09",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 0,
+  "component": null,
+  "product": null,
+  "quote": "pediatric patients 3 months to 17 years of age on dialysis or not on dialysis who are converting from another ESA after their hemoglobin level was stabilized with an ESA",
+  "remark": "anemia"
+ },
+ {
+  "label": "H10",
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": null,
+  "product": null,
+  "quote": "indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in: Adults and pediatric patients aged 12 years and older with obesity",
+  "remark": null
+ },
+ {
+  "label": "H10",
+  "conditions": [
+   "Overweight",
+   "OTHER"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in: Adults with overweight in the presence of at least one weight-related comorbid condition",
+  "remark": "at least one weight-related comorbid condition (not named in the label)"
+ },
+ {
+  "label": "H11",
+  "conditions": [
+   "MASH"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "indicated in conjunction with diet and exercise for the treatment of adults with noncirrhotic metabolic dysfunction-associated steatohepatitis (MASH), formerly known as nonalcoholic steatohepatitis (NASH), with moderate to advanced liver fibrosis (consistent with stages F2 to F3 fibrosis)",
+  "remark": null
+ },
+ {
+  "label": "H12",
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 4,
+  "component": null,
+  "product": null,
+  "quote": "IMCIVREE is indicated to reduce excess body weight and maintain weight reduction long term in adults and pediatric patients aged [ see Dosage and Administration (2.1) ]: 4 years and older with acquired hypothalamic obesity (HO)",
+  "remark": "acquired hypothalamic obesity"
+ },
+ {
+  "label": "H12",
+  "conditions": [
+   "OTHER",
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 2,
+  "component": null,
+  "product": null,
+  "quote": "IMCIVREE is indicated to reduce excess body weight and maintain weight reduction long term in adults and pediatric patients aged [ see Dosage and Administration (2.1) ]: 2 years and older with syndromic or monogenic obesity due to: o Bardet-Biedl syndrome (BBS)",
+  "remark": "Bardet-Biedl syndrome"
+ },
+ {
+  "label": "H12",
+  "conditions": [
+   "OTHER",
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 2,
+  "component": null,
+  "product": null,
+  "quote": "2 years and older with syndromic or monogenic obesity due to: o Pro-opiomelanocortin (POMC), proprotein convertase subtilisin/kexin type 1 (PCSK1), or leptin receptor (LEPR) deficiency confirmed by genetic testing demonstrating variants in POMC, PCSK1, or LEPR genes that are interpreted as pathogenic, likely pathogenic, or of uncertain significance (VUS)",
+  "remark": "POMC, PCSK1, or LEPR deficiency confirmed by genetic testing with variants interpreted as pathogenic, likely pathogenic, or of uncertain significance (VUS)"
+ },
+ {
+  "label": "H13",
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "indicated to reduce the risk of cardiovascular death, hospitalization for heart failure, and urgent heart failure visit in adults with: heart failure or type 2 diabetes mellitus, chronic kidney disease, and other cardiovascular risk factors",
+  "remark": null
+ },
+ {
+  "label": "H13",
+  "conditions": [
+   "T2DM",
+   "CKD",
+   "CVRisk"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "indicated to reduce the risk of cardiovascular death, hospitalization for heart failure, and urgent heart failure visit in adults with: heart failure or type 2 diabetes mellitus, chronic kidney disease, and other cardiovascular risk factors",
+  "remark": "The label's list is ambiguous: it is read here as one patient group with type 2 diabetes mellitus, chronic kidney disease and other cardiovascular risk factors together, separate from heart failure. If the list is read as alternatives, each of these would be a separate statement."
+ },
+ {
+  "label": "H14",
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "XPHOZAH is indicated to reduce serum phosphorus in adults with chronic kidney disease (CKD) on dialysis as add-on therapy in patients who have an inadequate response to phosphate binders or who are intolerant of any dose of phosphate binder therapy",
+  "remark": null
+ },
+ {
+  "label": "H15",
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "is indicated to reduce the risk of cardiovascular death and heart failure (HF) hospitalization following a hospitalization for heart failure or need for outpatient IV diuretics, in adults with symptomatic chronic HF and ejection fraction less than 45%",
+  "remark": null
+ }
+]

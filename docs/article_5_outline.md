@@ -119,6 +119,26 @@ before they enter the graph. A hand-checked reference set then shows what still 
     joined twice. Three of the four statements were right, so here the gate costs recall and gains nothing. It stopped none of
     the 219 statements of Opus.
   - These labels are too easy and too well known to separate the readers. The second set has to decide.
+- **Second set, 2026-12-25** (prompt and A2 unchanged; first annotation committed at 955d677 before any run). F1 on whole
+  statements, against two versions of the reference:
+
+  | Reader | v1, alone | v1, after the gate | v2, alone | v2, after the gate |
+  |---|---|---|---|---|
+  | A2 (patterns) | 0.35 | 0.35 | 0.23 | 0.23 |
+  | Claude Opus 5.6 | 0.58, 0.54, 0.54 | 0.56, 0.52, 0.52 | 0.65, 0.69, 0.69 | 0.60, 0.64, 0.64 |
+  | Claude Haiku 5.5 | 0.55, 0.51, 0.56 | 0.56, 0.52, 0.51 | 0.61, 0.58, 0.63 | 0.55, 0.55, 0.62 |
+
+  - **v2 was made after the runs, so it is not blind.** v1 (`reference_v1.xlsx`, 25 rows) had `also_required` empty in every
+    row, against addition 2 of `labels/heldout/README.md`. Claude reported this, and that the models mostly differed by a
+    further condition, but not in which labels or rows, and explained the rule with
+    invented examples. The annotator then went through the labels again: six rows got a
+    second condition, one row was added (26 rows). The runs are the same; only the scoring was repeated. Report both.
+  - A2 fell from 1.00 on the first set to 0.35 or 0.23: patterns written for known texts do not carry over.
+  - On condition names alone the models reach 0.90 to 0.94 (v2). The difficulty is which conditions belong together.
+  - With v2, all six runs still share deviations in H01, H04, H05, H10, H11 and H13. Open: whether the reader, the reference
+    or an unclear rule is the cause. H10 has the form of rule 11 (comorbid condition), as Wegovy in the first set.
+  - Gate with v2, three runs together: it stopped 8 of Haiku's 34 wrong statements and 7 right ones, 0 of Opus's 22 wrong
+    ones and 6 right ones. It raised the F1 of no run.
 - Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
   entered as a condition, has the right form and passes.
 

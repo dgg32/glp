@@ -1,0 +1,144 @@
+{
+ "model": "claude-opus-5-6",
+ "prompt": "extract-v1.md",
+ "prompt_sha256": "b06d10a70f9a6c69f5848238317096f01d8ccf2fb6dbc4e44a464e8e97e28907",
+ "at": "2026-12-25T04:25:27+00:00",
+ "cost_usd": 0.2082,
+ "labels": {
+  "H01": {
+   "cost_usd": 0.032441500000000005,
+   "seconds": 10.6,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H02": {
+   "cost_usd": 0.008793800000000001,
+   "seconds": 2.4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H03": {
+   "cost_usd": 0.0088643,
+   "seconds": 2.4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H04": {
+   "cost_usd": 0.0086558,
+   "seconds": 2.4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H05": {
+   "cost_usd": 0.014373700000000001,
+   "seconds": 4.1,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H06": {
+   "cost_usd": 0.0085772,
+   "seconds": 2.4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H07": {
+   "cost_usd": 0.013915199999999999,
+   "seconds": 4.4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H08": {
+   "cost_usd": 0.0100728,
+   "seconds": 2.7,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H09": {
+   "cost_usd": 0.0167068,
+   "seconds": 5.7,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H10": {
+   "cost_usd": 0.0155742,
+   "seconds": 4.7,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H11": {
+   "cost_usd": 0.0101181,
+   "seconds": 2.8,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H12": {
+   "cost_usd": 0.026964400000000003,
+   "seconds": 8.7,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H13": {
+   "cost_usd": 0.0118839,
+   "seconds": 3.5,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H14": {
+   "cost_usd": 0.011615600000000002,
+   "seconds": 3.4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  },
+  "H15": {
+   "cost_usd": 0.0096055,
+   "seconds": 2.6,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "attempts": 1
+  }
+ }
+}
