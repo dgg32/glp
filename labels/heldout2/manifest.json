@@ -1,0 +1,199 @@
+{
+ "dfe7a2ee-612c-4aba-834a-d68e6b59a0a6": {
+  "label": "K01",
+  "products": [
+   "TRYVIO"
+  ],
+  "substances": [
+   "aprocitentan"
+  ],
+  "group": "cardiovascular",
+  "version": "9",
+  "effective_time": "20261209",
+  "sha256": "1143735da91a4dbb0dc8ce89decf6d1c333f330e412a7286d8acdaf793748042"
+ },
+ "88d06d89-a3da-40b4-b273-8f4f7d56c4c9": {
+  "label": "K02",
+  "products": [
+   "Nexletol"
+  ],
+  "substances": [
+   "bempedoic acid"
+  ],
+  "group": "cardiovascular",
+  "version": "20",
+  "effective_time": "20260625",
+  "sha256": "8b1e4024289be4ef2566538fc5c649b0ed5002f45ac50b037b5fc4cfdaf66622"
+ },
+ "3fa2108c-0300-47b8-9d34-f762af7c93c6": {
+  "label": "K03",
+  "products": [
+   "Nexlizet"
+  ],
+  "substances": [
+   "bempedoic acid",
+   "ezetimibe"
+  ],
+  "group": "cardiovascular",
+  "version": "23",
+  "effective_time": "20260625",
+  "sha256": "e1fb2470295fc43b719267df0bcd6d9639bbd426cda351d145afe177d8e575b0"
+ },
+ "485ff360-32c8-11df-928b-0002a5d5c51b": {
+  "label": "K04",
+  "products": [
+   "Contrave Extended-Release"
+  ],
+  "substances": [
+   "bupropion hydrochloride",
+   "naltrexone hydrochloride"
+  ],
+  "group": "weight and liver",
+  "version": "27",
+  "effective_time": "20251110",
+  "sha256": "952a4ec4af9686ab799932e69b0bab2e1541da0e363877ff95c632c13fb0cc35"
+ },
+ "dae7d51e-c117-4c8a-b018-45b01ae46100": {
+  "label": "K05",
+  "products": [
+   "Colestipol Hydrochloride"
+  ],
+  "substances": [
+   "colestipol hydrochloride"
+  ],
+  "group": "diabetes",
+  "version": "12",
+  "effective_time": "20250513",
+  "sha256": "afa234f3041acf4695f161a19bd8747e1952e5e4e99dc83168e8b573f3519ba0"
+ },
+ "d82aa06e-5a33-4844-99b7-4701313455a4": {
+  "label": "K06",
+  "products": [
+   "Jesduvroq"
+  ],
+  "substances": [
+   "daprodustat"
+  ],
+  "group": "kidney",
+  "version": "5",
+  "effective_time": "20230830",
+  "sha256": "ff980063d4d9af20803fbdf2e91459f1ba1be363f303ebebe0ca446e3c7b241c"
+ },
+ "cd270093-c6a8-4596-a4ab-e6aa0a2c8a0c": {
+  "label": "K07",
+  "products": [
+   "PARSABIV"
+  ],
+  "substances": [
+   "etelcalcetide hydrochloride"
+  ],
+  "group": "kidney",
+  "version": "15",
+  "effective_time": "20260308",
+  "sha256": "c4bec5e744236d2c632e5cb09b956989e94283dc38d3097572f4878672581f7f"
+ },
+ "08a44bdd-028d-41af-9d4e-70971b0bcc4e": {
+  "label": "K08",
+  "products": [
+   "Furosemide"
+  ],
+  "substances": [
+   "furosemide"
+  ],
+  "group": "heart failure",
+  "version": "5",
+  "effective_time": "20261203",
+  "sha256": "0def4098ba9397a56050cea67e2d09d8e4e38ae2f77d8a40ebb6942f75217bbd"
+ },
+ "63c068cd-9370-460f-829b-70e8c7ebe91e": {
+  "label": "K09",
+  "products": [
+   "Mifepristone"
+  ],
+  "substances": [
+   "mifepristone"
+  ],
+  "group": "diabetes",
+  "version": "3",
+  "effective_time": "20250925",
+  "sha256": "e9134f0b3a71f5a0cbcebf2ed38f1c21b580468a28c9866ea79c4943ec968a53"
+ },
+ "8b8ad213-1dc8-454e-a524-075685c0e1a8": {
+  "label": "K10",
+  "products": [
+   "Bystolic"
+  ],
+  "substances": [
+   "nebivolol hydrochloride"
+  ],
+  "group": "heart failure",
+  "version": "32",
+  "effective_time": "20240801",
+  "sha256": "95791ea8d78028c952fded241a04caf99a2be459164be48812d4fbee961061fe"
+ },
+ "457a026c-ebce-4701-9deb-2d7652759a99": {
+  "label": "K11",
+  "products": [
+   "Nitroglycerin In Dextrose"
+  ],
+  "substances": [
+   "nitroglycerin"
+  ],
+  "group": "heart failure",
+  "version": "14",
+  "effective_time": "20160822",
+  "sha256": "1195cefeeb139c91aa91ac0f0e6f7f9071124532d3a39cfe3f8e1ae9b3f28be2"
+ },
+ "8ac446c5-feba-474f-a103-23facb9b5c62": {
+  "label": "K12",
+  "products": [
+   "FOUNDAYO"
+  ],
+  "substances": [
+   "orforglipron calcium"
+  ],
+  "group": "weight and liver",
+  "version": "10",
+  "effective_time": "20260729",
+  "sha256": "8f4765cf167db6f55580610a7eec111a3a33aaa1343b28379c98c67b7c7b66e4"
+ },
+ "f81dfaeb-46d5-47ce-9ef6-19259f5ac61c": {
+  "label": "K13",
+  "products": [
+   "ORLISTAT"
+  ],
+  "substances": [
+   "orlistat"
+  ],
+  "group": "weight and liver",
+  "version": "8",
+  "effective_time": "20260930",
+  "sha256": "1b6398c73f7c0d651c69cef3a6e2e6cefcf9dc14e8ff8ebebf42dc448629d6a7"
+ },
+ "aadd18e0-3752-11e4-8510-0800200c9a66": {
+  "label": "K14",
+  "products": [
+   "Auryxia"
+  ],
+  "substances": [
+   "tetraferric tricitrate decahydrate"
+  ],
+  "group": "kidney",
+  "version": "28",
+  "effective_time": "20261029",
+  "sha256": "1336a25944d0f9ac194ce704a56b7c6c4271ed5e8dcdc8b5be941e2f4489bd25"
+ },
+ "f7b3f443-e83d-4bf2-0e96-023448fed9a8": {
+  "label": "K15",
+  "products": [
+   "BRILINTA"
+  ],
+  "substances": [
+   "ticagrelor"
+  ],
+  "group": "diabetes",
+  "version": "56",
+  "effective_time": "20260507",
+  "sha256": "d4604a197be64fe98f4e8efc28452f449f2f101a985099fe004b2ee871ec293f"
+ }
+}
