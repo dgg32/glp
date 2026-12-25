@@ -1,4 +1,4 @@
-<!-- PARKED 2026-12-22: possible follow-up to article 5, waiting for PMDA's answer on the licence. Article 5 now uses
+<!-- PARKED 2026-12-22: possible follow-up to article 5. PMDA confirmed the licence on 2026-12-25 (see Decisions). Article 5 uses
 FDA labels (docs/article_5_outline.md). Nothing is built yet: every result marked TBD has to be measured. Facts about the
 sources were checked on 2026-12-22 (links in "Sources and reuse terms"). Style: no "you", no question-and-answer
 framing, no "I", short sentences bridged with transitions, no "about me" framing, do not name the drug_atc graph.
@@ -99,12 +99,17 @@ enter the graph. A hand-checked reference set then shows what still gets through
 
 | Source | Terms | Consequence |
 |---|---|---|
-| [PMDA website](https://www.pmda.go.jp/0048.html), approval lists included | Public Data License 1.0 unless noted otherwise: reuse and commercial use allowed, source must be named, edits must be stated. No other notice found on the two list pages checked (FY2020, FY2023). | Quotes and derived data can be published with attribution. |
+| [PMDA website](https://www.pmda.go.jp/0048.html), approval lists included | Public Data License 1.0 unless noted otherwise: reuse and commercial use allowed, source must be named, edits must be stated. PMDA confirmed on 2026-12-25 that this holds for the yearly approval lists. | Quotes and derived data can be published with attribution. |
 | [Package inserts](https://www.pmda.go.jp/searchhelp_005.html) | Copyright of the marketing authorization holders. No copying, reposting or distribution without permission, except for use in one's own hospital or pharmacy. For research use, PMDA asks users to obtain permission. | Not used as a data source, and no insert text in the repo. |
 | Downloads from PMDA | Keep to the necessary minimum. Automated crawling is not allowed. | Download the yearly files by hand and record their hashes. |
 | [Public Data License 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) | Third-party rights inside the content remain the user's responsibility. | Quote only the indication text of each row. |
 
-Attribution line: 出典：「新医薬品の承認品目一覧」（独立行政法人医薬品医療機器総合機構（PMDA））（URL）を加工して作成
+Attribution, with the URL of the page used (the site policy wants the note on editing in addition to the source):
+
+- 出典：「新医薬品の承認品目一覧」（独立行政法人医薬品医療機器総合機構（PMDA））（URL）
+- 「新医薬品の承認品目一覧」（独立行政法人医薬品医療機器総合機構（PMDA））（URL）を加工して作成
+
+Edited data must not look as if PMDA had made it.
 
 ## Limits to state in the article
 
@@ -122,5 +127,7 @@ Attribution line: 出典：「新医薬品の承認品目一覧」（独立行�
 ## Decisions
 
 - Scope: Japan only (decided 2026-12-22).
-- PMDA (kouhou[at]pmda.go.jp) is asked to confirm the licence for the approval lists. Email sent 2026-12-22, answer
-  pending. The whole article depends on it.
+- PMDA (kouhou[at]pmda.go.jp) was asked on 2026-12-22 to confirm the licence for the approval lists. Its public
+  relations section answered on 2026-12-25: the yearly attached tables (別表) may be used under the Public Data License 1.0
+  and the PMDA site policy, with the source named as in section 1.1 of that policy. The licence no longer blocks the
+  article. The answer covers the approval lists only, not the package inserts.

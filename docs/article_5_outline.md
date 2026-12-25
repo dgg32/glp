@@ -135,10 +135,27 @@ before they enter the graph. A hand-checked reference set then shows what still 
     second condition, one row was added (26 rows). The runs are the same; only the scoring was repeated. Report both.
   - A2 fell from 1.00 on the first set to 0.35 or 0.23: patterns written for known texts do not carry over.
   - On condition names alone the models reach 0.90 to 0.94 (v2). The difficulty is which conditions belong together.
-  - With v2, all six runs still share deviations in H01, H04, H05, H10, H11 and H13. Open: whether the reader, the reference
-    or an unclear rule is the cause. H10 has the form of rule 11 (comorbid condition), as Wegovy in the first set.
   - Gate with v2, three runs together: it stopped 8 of Haiku's 34 wrong statements and 7 right ones, 0 of Opus's 22 wrong
     ones and 6 right ones. It raised the F1 of no run.
+- **Judged disputes, 2026-12-25** (`labels/heldout/review.xlsx`, `scripts/score_review.py`). The annotator judged the 27
+  statements that only the reference or only some model run has, without being told the origin.
+  - Of the 13 disputed statements in v2, 8 are right and 5 wrong. Two right ones were missing. A hand-made reference has errors too.
+  - Against the judged reference (23 statements), F1 on whole statements, alone and after the gate: Opus 0.74, 0.74, 0.74
+    and 0.68, 0.68, 0.68; Haiku 0.69, 0.65, 0.67 and 0.64, 0.64, 0.67; A2 0.19. **These scores favour the models**, because
+    their output helped to make this reference. They stand beside v1 and v2, never in their place.
+  - Table 2, all three runs together:
+
+    | | Statements | Wrong | Stopped by the gate | Right ones stopped |
+    |---|---|---|---|---|
+    | Claude Opus 5.6 | 75 | 21 | 0 | 6 |
+    | Claude Haiku 5.5 | 84 | 32 | 8 | 7 |
+
+  - Most frequent error: a required condition is missing (with or without a wrong age, 16 of Haiku's 32, 13 of Opus's 21).
+  - Limits: the blinding was weak. The annotator asked Claude general questions about the rules while judging. Claude then
+    pointed out verdicts in H09, H10 and H12 that did not fit the rules or each other, and seven were changed.
+    Statements on which everybody agrees were not judged.
+  - Open: H13. Its list can be read as alternatives (the verdict) or as one group (all six runs). It needs a second reader:
+    with the other reading, Opus reaches 0.82 and Haiku 0.72 to 0.77 instead of 0.74 and 0.65 to 0.69.
 - Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
   entered as a condition, has the right form and passes.
 

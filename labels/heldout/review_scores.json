@@ -1,0 +1,485 @@
+{
+ "judged_reference": 23,
+ "reference_v2": {
+  "statements": 26,
+  "judged": {
+   "right": 8,
+   "wrong": 5
+  },
+  "errors": {
+   "age": 1,
+   "condition missing + aim": 1,
+   "aim": 1,
+   "condition missing": 2
+  },
+  "missing": 2
+ },
+ "runs": {
+  "A2": {
+   "statements": 9,
+   "wrong": 6,
+   "wrong_stopped": 0,
+   "right_stopped": 0,
+   "errors": {
+    "condition missing": 3,
+    "ingredient": 2,
+    "age": 1
+   },
+   "errors_stopped": {},
+   "raw": {
+    "names": {
+     "found": 7,
+     "correct": 7,
+     "truth": 26,
+     "precision": 1.0,
+     "recall": 0.269,
+     "f1": 0.424
+    },
+    "patients": {
+     "found": 7,
+     "correct": 4,
+     "truth": 22,
+     "precision": 0.571,
+     "recall": 0.182,
+     "f1": 0.276
+    },
+    "full": {
+     "found": 9,
+     "correct": 3,
+     "truth": 23,
+     "precision": 0.333,
+     "recall": 0.13,
+     "f1": 0.188
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 7,
+     "correct": 7,
+     "truth": 26,
+     "precision": 1.0,
+     "recall": 0.269,
+     "f1": 0.424
+    },
+    "patients": {
+     "found": 7,
+     "correct": 4,
+     "truth": 22,
+     "precision": 0.571,
+     "recall": 0.182,
+     "f1": 0.276
+    },
+    "full": {
+     "found": 9,
+     "correct": 3,
+     "truth": 23,
+     "precision": 0.333,
+     "recall": 0.13,
+     "f1": 0.188
+    }
+   }
+  },
+  "haiku-1": {
+   "statements": 28,
+   "wrong": 10,
+   "wrong_stopped": 2,
+   "right_stopped": 4,
+   "errors": {
+    "condition missing": 3,
+    "aim": 2,
+    "condition too many": 2,
+    "other condition + aim": 1,
+    "age": 1,
+    "condition missing + age": 1
+   },
+   "errors_stopped": {
+    "age": 1,
+    "condition too many": 1
+   },
+   "raw": {
+    "names": {
+     "found": 27,
+     "correct": 25,
+     "truth": 26,
+     "precision": 0.926,
+     "recall": 0.962,
+     "f1": 0.943
+    },
+    "patients": {
+     "found": 23,
+     "correct": 17,
+     "truth": 22,
+     "precision": 0.739,
+     "recall": 0.773,
+     "f1": 0.756
+    },
+    "full": {
+     "found": 26,
+     "correct": 17,
+     "truth": 23,
+     "precision": 0.654,
+     "recall": 0.739,
+     "f1": 0.694
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 22,
+     "correct": 21,
+     "truth": 26,
+     "precision": 0.955,
+     "recall": 0.808,
+     "f1": 0.875
+    },
+    "patients": {
+     "found": 19,
+     "correct": 14,
+     "truth": 22,
+     "precision": 0.737,
+     "recall": 0.636,
+     "f1": 0.683
+    },
+    "full": {
+     "found": 21,
+     "correct": 14,
+     "truth": 23,
+     "precision": 0.667,
+     "recall": 0.609,
+     "f1": 0.636
+    }
+   }
+  },
+  "haiku-2": {
+   "statements": 28,
+   "wrong": 12,
+   "wrong_stopped": 4,
+   "right_stopped": 2,
+   "errors": {
+    "condition missing": 5,
+    "aim": 2,
+    "condition too many": 2,
+    "other condition + aim": 1,
+    "age": 1,
+    "condition missing + age": 1
+   },
+   "errors_stopped": {
+    "condition too many": 1,
+    "condition missing + age": 1,
+    "condition missing": 2
+   },
+   "raw": {
+    "names": {
+     "found": 26,
+     "correct": 24,
+     "truth": 26,
+     "precision": 0.923,
+     "recall": 0.923,
+     "f1": 0.923
+    },
+    "patients": {
+     "found": 22,
+     "correct": 16,
+     "truth": 22,
+     "precision": 0.727,
+     "recall": 0.727,
+     "f1": 0.727
+    },
+    "full": {
+     "found": 26,
+     "correct": 16,
+     "truth": 23,
+     "precision": 0.615,
+     "recall": 0.696,
+     "f1": 0.653
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 23,
+     "correct": 22,
+     "truth": 26,
+     "precision": 0.957,
+     "recall": 0.846,
+     "f1": 0.898
+    },
+    "patients": {
+     "found": 19,
+     "correct": 15,
+     "truth": 22,
+     "precision": 0.789,
+     "recall": 0.682,
+     "f1": 0.732
+    },
+    "full": {
+     "found": 21,
+     "correct": 14,
+     "truth": 23,
+     "precision": 0.667,
+     "recall": 0.609,
+     "f1": 0.636
+    }
+   }
+  },
+  "haiku-3": {
+   "statements": 28,
+   "wrong": 10,
+   "wrong_stopped": 2,
+   "right_stopped": 1,
+   "errors": {
+    "condition missing": 5,
+    "condition too many": 2,
+    "other condition + aim": 1,
+    "condition missing + age": 1,
+    "age": 1
+   },
+   "errors_stopped": {
+    "condition missing + age": 1,
+    "condition missing": 1
+   },
+   "raw": {
+    "names": {
+     "found": 26,
+     "correct": 24,
+     "truth": 26,
+     "precision": 0.923,
+     "recall": 0.923,
+     "f1": 0.923
+    },
+    "patients": {
+     "found": 23,
+     "correct": 16,
+     "truth": 22,
+     "precision": 0.696,
+     "recall": 0.727,
+     "f1": 0.711
+    },
+    "full": {
+     "found": 25,
+     "correct": 16,
+     "truth": 23,
+     "precision": 0.64,
+     "recall": 0.696,
+     "f1": 0.667
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 25,
+     "correct": 23,
+     "truth": 26,
+     "precision": 0.92,
+     "recall": 0.885,
+     "f1": 0.902
+    },
+    "patients": {
+     "found": 21,
+     "correct": 15,
+     "truth": 22,
+     "precision": 0.714,
+     "recall": 0.682,
+     "f1": 0.698
+    },
+    "full": {
+     "found": 22,
+     "correct": 15,
+     "truth": 23,
+     "precision": 0.682,
+     "recall": 0.652,
+     "f1": 0.667
+    }
+   }
+  },
+  "opus-1": {
+   "statements": 25,
+   "wrong": 7,
+   "wrong_stopped": 0,
+   "right_stopped": 2,
+   "errors": {
+    "condition missing": 4,
+    "condition too many": 2,
+    "condition missing + age": 1
+   },
+   "errors_stopped": {},
+   "raw": {
+    "names": {
+     "found": 26,
+     "correct": 25,
+     "truth": 26,
+     "precision": 0.962,
+     "recall": 0.962,
+     "f1": 0.962
+    },
+    "patients": {
+     "found": 23,
+     "correct": 17,
+     "truth": 22,
+     "precision": 0.739,
+     "recall": 0.773,
+     "f1": 0.756
+    },
+    "full": {
+     "found": 23,
+     "correct": 17,
+     "truth": 23,
+     "precision": 0.739,
+     "recall": 0.739,
+     "f1": 0.739
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 24,
+     "correct": 23,
+     "truth": 26,
+     "precision": 0.958,
+     "recall": 0.885,
+     "f1": 0.92
+    },
+    "patients": {
+     "found": 21,
+     "correct": 15,
+     "truth": 22,
+     "precision": 0.714,
+     "recall": 0.682,
+     "f1": 0.698
+    },
+    "full": {
+     "found": 21,
+     "correct": 15,
+     "truth": 23,
+     "precision": 0.714,
+     "recall": 0.652,
+     "f1": 0.682
+    }
+   }
+  },
+  "opus-2": {
+   "statements": 25,
+   "wrong": 7,
+   "wrong_stopped": 0,
+   "right_stopped": 2,
+   "errors": {
+    "condition missing": 4,
+    "condition too many": 2,
+    "age": 1
+   },
+   "errors_stopped": {},
+   "raw": {
+    "names": {
+     "found": 26,
+     "correct": 25,
+     "truth": 26,
+     "precision": 0.962,
+     "recall": 0.962,
+     "f1": 0.962
+    },
+    "patients": {
+     "found": 22,
+     "correct": 17,
+     "truth": 22,
+     "precision": 0.773,
+     "recall": 0.773,
+     "f1": 0.773
+    },
+    "full": {
+     "found": 23,
+     "correct": 17,
+     "truth": 23,
+     "precision": 0.739,
+     "recall": 0.739,
+     "f1": 0.739
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 24,
+     "correct": 23,
+     "truth": 26,
+     "precision": 0.958,
+     "recall": 0.885,
+     "f1": 0.92
+    },
+    "patients": {
+     "found": 20,
+     "correct": 15,
+     "truth": 22,
+     "precision": 0.75,
+     "recall": 0.682,
+     "f1": 0.714
+    },
+    "full": {
+     "found": 21,
+     "correct": 15,
+     "truth": 23,
+     "precision": 0.714,
+     "recall": 0.652,
+     "f1": 0.682
+    }
+   }
+  },
+  "opus-3": {
+   "statements": 25,
+   "wrong": 7,
+   "wrong_stopped": 0,
+   "right_stopped": 2,
+   "errors": {
+    "condition missing": 4,
+    "condition too many": 2,
+    "age": 1
+   },
+   "errors_stopped": {},
+   "raw": {
+    "names": {
+     "found": 26,
+     "correct": 25,
+     "truth": 26,
+     "precision": 0.962,
+     "recall": 0.962,
+     "f1": 0.962
+    },
+    "patients": {
+     "found": 22,
+     "correct": 17,
+     "truth": 22,
+     "precision": 0.773,
+     "recall": 0.773,
+     "f1": 0.773
+    },
+    "full": {
+     "found": 23,
+     "correct": 17,
+     "truth": 23,
+     "precision": 0.739,
+     "recall": 0.739,
+     "f1": 0.739
+    }
+   },
+   "gated": {
+    "names": {
+     "found": 24,
+     "correct": 23,
+     "truth": 26,
+     "precision": 0.958,
+     "recall": 0.885,
+     "f1": 0.92
+    },
+    "patients": {
+     "found": 20,
+     "correct": 15,
+     "truth": 22,
+     "precision": 0.75,
+     "recall": 0.682,
+     "f1": 0.714
+    },
+    "full": {
+     "found": 21,
+     "correct": 15,
+     "truth": 23,
+     "precision": 0.714,
+     "recall": 0.652,
+     "f1": 0.682
+    }
+   }
+  }
+ }
+}
