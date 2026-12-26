@@ -38,10 +38,10 @@ the SHACL rules that the readers have to pass as well. It prints row numbers, ne
 
 - Commit 5bf15e9: the annotation (25 rows), before any run. Before that, Claude checked its form only (row numbers, an inexact
   and an empty quote). The annotator fixed both and added one row.
-- **Not quite as planned in step 3**: after the draw, and before handing in the sheet, the annotator asked Claude five general
-  questions: CVRisk or CVD, the rows of H10 (answered with H13 as well), `OTHER` twice in a row, whether a myocardial infarction
+- **Questions before the annotation**: after the draw, but before opening the label texts (as the annotator confirmed on
+  2026-12-26), the annotator asked Claude five general questions: CVRisk or CVD, the rows of H10 (answered with H13 as well), `OTHER` twice in a row, whether a myocardial infarction
   is CVD, and two names of CKD. The answers used the frozen rules, invented examples and earlier labels, no text of this set.
-  CVD and CKD do occur in it.
+  CVD and CKD do occur in it. The annotation itself was done alone, as step 3 asks.
 - Every reader ran once (`runs/`; the language models three times per prompt). Scores: `scores.json`.
 - The reference stays as it is. Doubts found afterwards, by Claude, which is the same model as one of the readers:
   - **K15**: the reference has the indications for acute coronary syndrome or an earlier infarction and for stent thrombosis. The

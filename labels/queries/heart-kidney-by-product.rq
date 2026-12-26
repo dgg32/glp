@@ -1,0 +1,30 @@
+# Every SGLT2 and GLP-1 product with its Connecticut claims (Medicare Part D 2024) and what its label says about heart
+# failure and kidney disease:
+#   alone      the disease is enough                    with T2DM  only for patients who also have type 2 diabetes
+#   no         the label has no such indication         no label   no statements in the graph (mostly generics)
+PREFIX dm:   <https://dgg32.github.io/glp/ontology#>
+PREFIX lbl:  <https://dgg32.github.io/glp/labels/ontology#>
+PREFIX cond: <https://dgg32.github.io/glp/labels/vocab/condition/>
+PREFIX dmtc: <https://dgg32.github.io/glp/vocab/therapeutic-class/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?product ?substances ?claims ?heartFailure ?kidneyDisease
+WHERE {
+  { SELECT ?p (SUM(?n) AS ?claims) WHERE { ?rx dm:forProduct ?p ; dm:totalClaims ?n } GROUP BY ?p }
+  { SELECT ?p (GROUP_CONCAT(?name; separator=" + ") AS ?substances)
+    WHERE { ?p dm:hasActiveSubstance/skos:prefLabel ?name . FILTER(lang(?name) = "en") } GROUP BY ?p }
+  ?p rdfs:label ?product .
+  FILTER EXISTS { VALUES ?cls { dmtc:SGLT2Inhibitor dmtc:GLP1ReceptorAgonist }
+                  ?p dm:hasActiveSubstance/dm:inTherapeuticClass/skos:broader* ?cls }
+  BIND(EXISTS { ?p lbl:hasIndicationStatement ?any } AS ?labelled)
+  BIND(EXISTS { ?p lbl:indicatedFor cond:HeartFailure } AS ?heartAlone)
+  BIND(EXISTS { ?p lbl:hasIndicationStatement/lbl:requiresCondition cond:HeartFailure } AS ?heart)
+  BIND(EXISTS { VALUES ?k { cond:CKD cond:DiabeticNephropathy } ?p lbl:indicatedFor ?k } AS ?kidneyAlone)
+  BIND(EXISTS { VALUES ?k { cond:CKD cond:DiabeticNephropathy }
+                ?p lbl:hasIndicationStatement/lbl:requiresCondition ?k } AS ?kidney)
+  BIND(IF(!?labelled, "no label", IF(?heartAlone, "alone", IF(?heart, "with T2DM", "no"))) AS ?heartFailure)
+  BIND(IF(!?labelled, "no label", IF(?kidneyAlone, "alone", IF(?kidney, "with T2DM", "no"))) AS ?kidneyDisease)
+}
+ORDER BY DESC(?claims)

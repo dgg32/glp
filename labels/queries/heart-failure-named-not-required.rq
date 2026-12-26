@@ -1,0 +1,20 @@
+# Products whose indications text names heart failure although no statement requires it of the patient. A search for
+# the words would list them as heart failure drugs.
+PREFIX dm:   <https://dgg32.github.io/glp/ontology#>
+PREFIX lbl:  <https://dgg32.github.io/glp/labels/ontology#>
+PREFIX cond: <https://dgg32.github.io/glp/labels/vocab/condition/>
+PREFIX dmtc: <https://dgg32.github.io/glp/vocab/therapeutic-class/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?product ?outcomeQuote
+WHERE {
+  ?p lbl:hasIndicationStatement ?s ; rdfs:label ?product .
+  ?s lbl:statedIn/lbl:indicationsText ?text .
+  FILTER(CONTAINS(LCASE(?text), "heart failure"))
+  FILTER NOT EXISTS { ?p lbl:hasIndicationStatement/lbl:requiresCondition cond:HeartFailure }
+  OPTIONAL { ?p lbl:hasIndicationStatement ?o . ?o lbl:quote ?outcomeQuote . FILTER(CONTAINS(LCASE(?outcomeQuote), "heart failure")) }
+}
+GROUP BY ?product ?outcomeQuote
+ORDER BY ?product

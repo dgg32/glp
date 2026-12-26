@@ -1,0 +1,36 @@
+# How much of each specialty's prescribing of all diabetes drugs goes to products with a heart failure or kidney
+# indication? (Connecticut, Medicare Part D 2024, primary specialty of the prescriber.)
+#   heartFailurePct, kidneyPct   products whose label has such an indication, whatever else it requires
+#   noDiabetesNeededPct          products that need no diabetes for one of them
+# kidneyPct includes Ozempic, whose kidney indication was approved on 2025-01-28, after these claims. Jardiance and Farxiga
+# (noDiabetesNeededPct) had both indications before 2024. Products without a label in the graph count only in claims.
+# The claims do not say why a drug was prescribed: a share is an opportunity, not a reason.
+# Specialties with fewer than 11 prescribers are left out.
+PREFIX dm:   <https://dgg32.github.io/glp/ontology#>
+PREFIX lbl:  <https://dgg32.github.io/glp/labels/ontology#>
+PREFIX cond: <https://dgg32.github.io/glp/labels/vocab/condition/>
+PREFIX dmtc: <https://dgg32.github.io/glp/vocab/therapeutic-class/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?specialty ?prescribers ?claims
+       (ROUND(1000 * ?hf / ?claims) / 10 AS ?heartFailurePct)
+       (ROUND(1000 * ?kd / ?claims) / 10 AS ?kidneyPct)
+       (ROUND(1000 * ?nd / ?claims) / 10 AS ?noDiabetesNeededPct)
+WHERE {
+  { SELECT ?specialty (COUNT(DISTINCT ?doc) AS ?prescribers) (SUM(?n) AS ?claims)
+           (SUM(?n * ?isHf) AS ?hf) (SUM(?n * ?isKd) AS ?kd) (SUM(?n * ?isNd) AS ?nd)
+    WHERE {
+      { SELECT ?p ?isHf ?isKd ?isNd WHERE {
+          ?p a dm:MedicinalProduct .
+          BIND(IF(EXISTS { ?p lbl:hasIndicationStatement/lbl:requiresCondition cond:HeartFailure }, 1, 0) AS ?isHf)
+          BIND(IF(EXISTS { VALUES ?k { cond:CKD cond:DiabeticNephropathy }
+                           ?p lbl:hasIndicationStatement/lbl:requiresCondition ?k }, 1, 0) AS ?isKd)
+          BIND(IF(EXISTS { VALUES ?k { cond:HeartFailure cond:CKD cond:DiabeticNephropathy }
+                           ?p lbl:indicatedFor ?k }, 1, 0) AS ?isNd) } }
+      ?rx dm:forProduct ?p ; dm:prescribedBy ?doc ; dm:totalClaims ?n .
+      ?doc dm:hasPrimarySpecialty/skos:prefLabel ?specialty . FILTER(lang(?specialty) = "en")
+    } GROUP BY ?specialty HAVING(COUNT(DISTINCT ?doc) >= 11) }
+}
+ORDER BY DESC(?claims)

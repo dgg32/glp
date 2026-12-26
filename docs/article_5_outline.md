@@ -188,7 +188,7 @@ before they enter the graph. A hand-checked reference set then shows what still 
     eye of one v2 run per model found the same diseases outside the three labels. (2) Statements that differ only in the
     quote count once, so two indications missing in the reference (K15) do not show. (3) Annotator and prompt v2 follow the same rules, which
     Claude helped to write: the score measures agreement with these rules, not medical truth. (4) The annotator asked Claude five general
-    questions after the draw (see the README). (5) 15 labels, one annotator: one statement moves F1 by about 0.02 to 0.04.
+    questions about the rules after the draw, before opening the texts (see the README). (5) 15 labels, one annotator: one statement moves F1 by about 0.02 to 0.04.
 - Check of extract-v2 on the known first set, one run each, before it was frozen: F1 1.00 for both models (Haiku 0.97 after
   the gate, which stopped four right statements for inexact quotes).
 - Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
@@ -196,9 +196,49 @@ before they enter the graph. A hand-checked reference set then shows what still 
 
 ## 6. What the graph can now answer
 
-- Which SGLT2 inhibitors and GLP-1 drugs are indicated for heart failure or kidney disease.
-- How much Connecticut prescribing goes to drugs with such an indication, by specialty (e.g. cardiology, nephrology).
-- Caveats: the claims are from 2024 and the labels from 2025 and 2026. Part D does not say why a drug was prescribed.
+Queries in `labels/queries/`, run by `scripts/query_label_graph.py`, answers in `labels/query-results.md`. They use the hand-made
+reference set, not model output. `tests/test_label_queries.py` recomputes them without SPARQL.
+
+- **Which products.** Of 23 SGLT2 and GLP-1 products, five are indicated for heart failure and eight for kidney disease.
+
+  | Product | Heart failure | Kidney disease |
+  |---|---|---|
+  | Jardiance, Farxiga | alone | alone |
+  | Synjardy, Synjardy XR, Xigduo XR | with type 2 diabetes | with type 2 diabetes |
+  | Ozempic | no | with type 2 diabetes |
+  | Invokana, Invokamet | no (only an outcome) | with type 2 diabetes (diabetic nephropathy) |
+
+- **The indication belongs to the product, not to the substance.** Jardiance, Synjardy, Glyxambi and Trijardy XR all contain
+  empagliflozin. Jardiance needs no diabetes, Synjardy needs it, Glyxambi and Trijardy XR have neither indication. A graph
+  that hangs indications on the substance gets this wrong.
+- **A search for the words "heart failure"** would add Invokana and Invokamet, where it is what the drug prevents.
+- **By specialty** (Connecticut 2024): share of all diabetes drug claims that goes to Jardiance or Farxiga, the products that
+  need no diabetes for one of the two diseases.
+
+  | Primary specialty | Claims | Share |
+  |---|---|---|
+  | Cardiovascular disease | 24,447 | 83% |
+  | Nephrology | 8,622 | 70% |
+  | Internal medicine | 395,818 | 15% |
+  | Family medicine | 158,348 | 15% |
+  | Endocrinology | 146,373 | 14% |
+  | All prescribers | 1,050,891 | 18% |
+
+  This fits the guess of article 1 that cardiologists and nephrologists prescribe SGLT2 inhibitors for more than blood sugar. It does
+  not prove it.
+- **Caveats.**
+  - Part D does not say why a drug was prescribed.
+  - The claims are from 2024, the labels from 2026. For Ozempic this matters: its kidney indication dates from 2025-01-28, after the
+    claims, and Ozempic is 13% of all claims. So the article should not use the kidney share (`kidneyPct`). Jardiance and
+    Farxiga had their indications before 2024: heart failure 2022 and 2020 (for Farxiga first with reduced ejection fraction), kidney
+    disease 2023-09-22 and 2021-04-30.
+  - The graph has no label for three of the 23 products (generic dapagliflozin and liraglutide, Bydureon BCise). Dapagliflozin has 1,857
+    claims, so the shares are slightly too low.
+  - A label graph for claims of a given year needs the label versions of that year. `lbl:effectiveDate` holds only the current one.
+- Sources for the dates: [Ozempic](https://www.kidney.org/news-stories/fda-approves-ozempic-type-2-diabetes-and-chronic-kidney-disease),
+  [Jardiance](https://ajmc.com/view/fda-grants-approval-for-empagliflozin-in-chronic-kidney-disease),
+  [Farxiga](https://www.astrazeneca.com/media-centre/press-releases/2021/farxiga-approved-in-the-us-for-ckd.html). The two heart failure
+  dates still need a primary source.
 
 ## Conclusion
 
@@ -225,4 +265,5 @@ before they enter the graph. A hand-checked reference set then shows what still 
 3. Done 2026-12-23: reader A and the scorer (`scripts/score_labels.py`, results in `labels/scores.json`).
 4. Done 2026-12-25: second test set annotated and run, now the pilot round (`labels/heldout/README.md`).
 5. Done 2026-12-26: final round (`labels/heldout2/`), annotated, committed, every reader run once.
-6. Next: section 6 (what the graph can now answer), then write.
+6. Done 2026-12-26: queries and answers for section 6.
+7. Next: write the article.

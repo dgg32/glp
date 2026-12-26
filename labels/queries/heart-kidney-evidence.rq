@@ -1,0 +1,26 @@
+# Which products are indicated for patients with heart failure or kidney disease, and in which words?
+# One row per statement. alsoRequired lists what else the patient must have: empty means the disease alone is enough.
+# Kidney disease = chronic kidney disease or diabetic nephropathy.
+PREFIX dm:   <https://dgg32.github.io/glp/ontology#>
+PREFIX lbl:  <https://dgg32.github.io/glp/labels/ontology#>
+PREFIX cond: <https://dgg32.github.io/glp/labels/vocab/condition/>
+PREFIX dmtc: <https://dgg32.github.io/glp/vocab/therapeutic-class/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?product ?condition ?alsoRequired ?minimumAge ?quote ?labelDate
+WHERE {
+  { SELECT ?statement ?c (GROUP_CONCAT(DISTINCT ?otherName; separator=" + ") AS ?alsoRequired)
+    WHERE {
+      VALUES ?c { cond:HeartFailure cond:CKD cond:DiabeticNephropathy }
+      ?statement a lbl:IndicationStatement ; lbl:requiresCondition ?c .
+      OPTIONAL { ?statement lbl:requiresCondition ?other . FILTER(?other != ?c)
+                 ?other skos:prefLabel ?otherName . FILTER(lang(?otherName) = "en") }
+    } GROUP BY ?statement ?c }
+  ?p lbl:hasIndicationStatement ?statement ; rdfs:label ?product .
+  ?statement lbl:quote ?quote ; lbl:statedIn/lbl:effectiveDate ?labelDate .
+  ?c skos:prefLabel ?condition . FILTER(lang(?condition) = "en")
+  OPTIONAL { ?statement lbl:minimumPatientAge ?minimumAge }
+}
+ORDER BY ?condition ?product
