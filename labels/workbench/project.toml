@@ -1,0 +1,75 @@
+# RDF Workbench project for the label graph of article 5, apart from the project of articles 1-4 (/project.toml).
+# Open with: make run PROJECT=/path/to/glp/labels/workbench (in the rdf_workbench checkout).
+# rejected-example.ttl is one real model statement that the gate rejects (rule Q2); switch it off in the Graphs tab and
+# the graph has no violations. Files under data/ are built locally: scripts/build_label_graph.py.
+
+[project]
+name = "FDA label indications (glp)"
+display_lang = "en"
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/base/diabetes-market"
+file = "../../ontology/diabetes-market.ttl"
+role = "ontology"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/base/therapeutic-class"
+file = "../../vocab/therapeutic-class.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/base/substance"
+file = "../../vocab/substance.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/base/products"
+file = "../../data/rdf/products.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/ontology"
+file = "../../labels/ontology.ttl"
+role = "ontology"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/vocabulary"
+file = "../../labels/vocabulary.ttl"
+role = "vocabulary"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/labels"
+file = "../../data/rdf-labels/labels.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/reference"
+file = "../../data/rdf-labels/reference.ttl"
+role = "data"
+enabled = true
+
+[[graph]]
+iri = "https://dgg32.github.io/glp/labels/graph/shapes"
+file = "../../labels/shapes.ttl"
+role = "shapes"
+enabled = true
+
+[[graph]]
+iri = "urn:glp:rejected-example"
+file = "../../labels/workbench/rejected-example.ttl"
+role = "data"
+enabled = true
+
+[validation]
+mode = "batch"
+use_inferred = false
+
+[reasoning]
+enabled = false

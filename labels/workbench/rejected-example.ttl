@@ -1,0 +1,14 @@
+@prefix aim: <https://dgg32.github.io/glp/labels/vocab/aim/> .
+@prefix cond: <https://dgg32.github.io/glp/labels/vocab/condition/> .
+@prefix lbl: <https://dgg32.github.io/glp/labels/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://dgg32.github.io/glp/data/product/janumet> lbl:hasIndicationStatement <https://dgg32.github.io/glp/labels/data/run/haiku-1/L07-1> .
+
+<https://dgg32.github.io/glp/labels/data/run/haiku-1/L07-1> a lbl:IndicationStatement ;
+    lbl:hasAim aim:glycemic-control ;
+    lbl:minimumPatientAge 18 ;
+    lbl:quote "JANUMET is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus" ;
+    lbl:requiresCondition cond:T2DM ;
+    lbl:statedIn <https://dgg32.github.io/glp/labels/data/label/d19c7ed0-ad5c-426e-b2df-722508f97d67> .
+

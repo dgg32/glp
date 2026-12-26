@@ -91,10 +91,12 @@ Code 2. The quote check as a SHACL rule (shortened).
 
 Each rule was tested with a deliberately broken example, so it is known to fire. One further example is wrong on purpose and still passes. It enters heart failure as the patient's condition where the label only names it as an outcome. The product exists, the quote is genuine and the structure is complete. Only the meaning is wrong, and no rule about form can see that.
 
-<!-- Figure 2: rdf_workbench, SHACL > Validation with tests/labels/broken-examples.ttl: one rejected statement (Q2). -->
+<!-- Figure 2: docs/article5-figure2.png. rdf_workbench with labels/workbench/project.toml, SHACL > Validation. -->
 ![](figure2.png)
 
-Figure 2. A rejected statement in rdf_workbench. Its quote does not occur in the label. Image by author.
+Figure 2. A real statement by Haiku, rejected in rdf_workbench. The model quoted "JANUMET is indicated", while the label says "JANUMET ® is indicated". Image by author.
+
+Figure 2 also shows how strict this rule is. The statement about Janumet is correct, and only the ® sign is missing from its quote. The gate rejects it all the same, because it compares characters and not meaning.
 
 ## 5. What gets through
 
@@ -187,8 +189,8 @@ The most valuable step, however, was neither the model nor the gate. It was writ
 
 The gate checks form, and people still have to check meaning. A good graph makes that check quick, because every statement carries the sentence it came from.
 
-<!-- To do before publishing:
-- Figures 1 and 2.
+<!-- Before publishing:
+- Upload docs/article5-figure1.png and docs/article5-figure2.png as Figures 1 and 2.
 - Section 5.3 "without a language model": confirmed by the annotator 2026-12-26 for the texts; rule questions are in section 7.
 - Prefixes in Code 1 are shortened (data:, ref:), as in article 4.
 -->
