@@ -1,0 +1,3139 @@
+{
+ "A0": {
+  "statements": 7,
+  "raw": {
+   "names": {
+    "found": 7,
+    "correct": 4,
+    "truth": 28,
+    "precision": 0.571,
+    "recall": 0.143,
+    "f1": 0.229
+   },
+   "patients": {
+    "found": 7,
+    "correct": 3,
+    "truth": 25,
+    "precision": 0.429,
+    "recall": 0.12,
+    "f1": 0.188
+   },
+   "full": {
+    "found": 7,
+    "correct": 0,
+    "truth": 25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "gated": {
+   "names": {
+    "found": 0,
+    "correct": 0,
+    "truth": 28,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "patients": {
+    "found": 0,
+    "correct": 0,
+    "truth": 25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "full": {
+    "found": 0,
+    "correct": 0,
+    "truth": 25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "errors": {
+   "wrong_statements": 7,
+   "wrong_stopped_by_gate": 7,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "Q1": 7,
+    "S4": 7
+   },
+   "wrong_fields": {
+    "aim+min_age": 3,
+    "conditions+aim": 3,
+    "conditions+aim+min_age": 1
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K01",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K02",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "K02",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K03",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    "bempedoic acid"
+   ],
+   [
+    "K03",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K06",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K07",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other",
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K10",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd",
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    12,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "A1": {
+  "statements": 17,
+  "raw": {
+   "names": {
+    "found": 17,
+    "correct": 12,
+    "truth": 28,
+    "precision": 0.706,
+    "recall": 0.429,
+    "f1": 0.533
+   },
+   "patients": {
+    "found": 17,
+    "correct": 8,
+    "truth": 25,
+    "precision": 0.471,
+    "recall": 0.32,
+    "f1": 0.381
+   },
+   "full": {
+    "found": 17,
+    "correct": 0,
+    "truth": 25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "gated": {
+   "names": {
+    "found": 0,
+    "correct": 0,
+    "truth": 28,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "patients": {
+    "found": 0,
+    "correct": 0,
+    "truth": 25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "full": {
+    "found": 0,
+    "correct": 0,
+    "truth": 25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "labels_fully_right": 0
+  },
+  "errors": {
+   "wrong_statements": 17,
+   "wrong_stopped_by_gate": 17,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "Q1": 17,
+    "S4": 17
+   },
+   "wrong_fields": {
+    "aim+min_age": 7,
+    "conditions+aim": 6,
+    "conditions+aim+min_age": 3,
+    "aim": 1
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "t1dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K06",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K07",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K10",
+    null,
+    [
+     "diabeticnephropathy"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K10",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "heartfailure"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "obesity"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    null,
+    null,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "t2dm"
+    ],
+    null,
+    null,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K01",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K02",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "K02",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K03",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    "bempedoic acid"
+   ],
+   [
+    "K03",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K06",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K07",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other",
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K10",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd",
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    12,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "A2": {
+  "statements": 10,
+  "raw": {
+   "names": {
+    "found": 10,
+    "correct": 10,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.357,
+    "f1": 0.526
+   },
+   "patients": {
+    "found": 10,
+    "correct": 8,
+    "truth": 25,
+    "precision": 0.8,
+    "recall": 0.32,
+    "f1": 0.457
+   },
+   "full": {
+    "found": 10,
+    "correct": 8,
+    "truth": 25,
+    "precision": 0.8,
+    "recall": 0.32,
+    "f1": 0.457
+   },
+   "labels_fully_right": 3
+  },
+  "gated": {
+   "names": {
+    "found": 10,
+    "correct": 10,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.357,
+    "f1": 0.526
+   },
+   "patients": {
+    "found": 10,
+    "correct": 8,
+    "truth": 25,
+    "precision": 0.8,
+    "recall": 0.32,
+    "f1": 0.457
+   },
+   "full": {
+    "found": 10,
+    "correct": 8,
+    "truth": 25,
+    "precision": 0.8,
+    "recall": 0.32,
+    "f1": 0.457
+   },
+   "labels_fully_right": 3
+  },
+  "errors": {
+   "wrong_statements": 2,
+   "wrong_stopped_by_gate": 0,
+   "correct_stopped_by_gate": 0,
+   "rules": {},
+   "wrong_fields": {
+    "conditions": 2
+   }
+  },
+  "wrong": [
+   [
+    "K06",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K07",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K01",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K02",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    null
+   ],
+   [
+    "K02",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K03",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    "bempedoic acid"
+   ],
+   [
+    "K03",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K06",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K07",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other",
+     "t2dm"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K10",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd",
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "haiku-v1-1": {
+  "statements": 33,
+  "raw": {
+   "names": {
+    "found": 32,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.812,
+    "recall": 0.929,
+    "f1": 0.867
+   },
+   "patients": {
+    "found": 26,
+    "correct": 16,
+    "truth": 25,
+    "precision": 0.615,
+    "recall": 0.64,
+    "f1": 0.627
+   },
+   "full": {
+    "found": 26,
+    "correct": 16,
+    "truth": 25,
+    "precision": 0.615,
+    "recall": 0.64,
+    "f1": 0.627
+   },
+   "labels_fully_right": 6
+  },
+  "gated": {
+   "names": {
+    "found": 32,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.812,
+    "recall": 0.929,
+    "f1": 0.867
+   },
+   "patients": {
+    "found": 25,
+    "correct": 16,
+    "truth": 25,
+    "precision": 0.64,
+    "recall": 0.64,
+    "f1": 0.64
+   },
+   "full": {
+    "found": 25,
+    "correct": 16,
+    "truth": 25,
+    "precision": 0.64,
+    "recall": 0.64,
+    "f1": 0.64
+   },
+   "labels_fully_right": 7
+  },
+  "errors": {
+   "wrong_statements": 10,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 10
+   }
+  },
+  "wrong": [
+   [
+    "K03",
+    null,
+    [
+     "cvrisk",
+     "other"
+    ],
+    "risk reduction",
+    18,
+    "bempedoic acid"
+   ],
+   [
+    "K04",
+    null,
+    [
+     "obesity",
+     "other"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "cvrisk",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity",
+     "other"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd",
+     "t2dm"
+    ],
+    "treatment",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K03",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    18,
+    "bempedoic acid"
+   ],
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd",
+     "other"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "haiku-v1-2": {
+  "statements": 34,
+  "raw": {
+   "names": {
+    "found": 31,
+    "correct": 27,
+    "truth": 28,
+    "precision": 0.871,
+    "recall": 0.964,
+    "f1": 0.915
+   },
+   "patients": {
+    "found": 25,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.72,
+    "recall": 0.72,
+    "f1": 0.72
+   },
+   "full": {
+    "found": 25,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.72,
+    "recall": 0.72,
+    "f1": 0.72
+   },
+   "labels_fully_right": 8
+  },
+  "gated": {
+   "names": {
+    "found": 31,
+    "correct": 27,
+    "truth": 28,
+    "precision": 0.871,
+    "recall": 0.964,
+    "f1": 0.915
+   },
+   "patients": {
+    "found": 24,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.75,
+    "recall": 0.72,
+    "f1": 0.735
+   },
+   "full": {
+    "found": 24,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.75,
+    "recall": 0.72,
+    "f1": 0.735
+   },
+   "labels_fully_right": 9
+  },
+  "errors": {
+   "wrong_statements": 7,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 6,
+    "conditions+aim": 1
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "obesity",
+     "other"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "cvrisk"
+    ],
+    "risk reduction",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity",
+     "other"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "haiku-v1-3": {
+  "statements": 34,
+  "raw": {
+   "names": {
+    "found": 31,
+    "correct": 27,
+    "truth": 28,
+    "precision": 0.871,
+    "recall": 0.964,
+    "f1": 0.915
+   },
+   "patients": {
+    "found": 25,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.72,
+    "recall": 0.72,
+    "f1": 0.72
+   },
+   "full": {
+    "found": 25,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.72,
+    "recall": 0.72,
+    "f1": 0.72
+   },
+   "labels_fully_right": 8
+  },
+  "gated": {
+   "names": {
+    "found": 31,
+    "correct": 27,
+    "truth": 28,
+    "precision": 0.871,
+    "recall": 0.964,
+    "f1": 0.915
+   },
+   "patients": {
+    "found": 24,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.75,
+    "recall": 0.72,
+    "f1": 0.735
+   },
+   "full": {
+    "found": 24,
+    "correct": 18,
+    "truth": 25,
+    "precision": 0.75,
+    "recall": 0.72,
+    "f1": 0.735
+   },
+   "labels_fully_right": 9
+  },
+  "errors": {
+   "wrong_statements": 7,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 7
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "obesity",
+     "other"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K05",
+    null,
+    [
+     "cvrisk",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity",
+     "other"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K04",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "obesity"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "haiku-v2-1": {
+  "statements": 32,
+  "raw": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 25,
+    "correct": 24,
+    "truth": 25,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96
+   },
+   "full": {
+    "found": 25,
+    "correct": 24,
+    "truth": 25,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96
+   },
+   "labels_fully_right": 13
+  },
+  "gated": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 24,
+    "correct": 24,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1": 0.98
+   },
+   "full": {
+    "found": 24,
+    "correct": 24,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1": 0.98
+   },
+   "labels_fully_right": 14
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 1
+   }
+  },
+  "wrong": [
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "haiku-v2-2": {
+  "statements": 32,
+  "raw": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 25,
+    "correct": 24,
+    "truth": 25,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96
+   },
+   "full": {
+    "found": 25,
+    "correct": 24,
+    "truth": 25,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96
+   },
+   "labels_fully_right": 13
+  },
+  "gated": {
+   "names": {
+    "found": 26,
+    "correct": 26,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.929,
+    "f1": 0.963
+   },
+   "patients": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "full": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "labels_fully_right": 13
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 1,
+   "rules": {
+    "Q2": 1,
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 1
+   }
+  },
+  "wrong": [
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "haiku-v2-3": {
+  "statements": 32,
+  "raw": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 25,
+    "correct": 24,
+    "truth": 25,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96
+   },
+   "full": {
+    "found": 25,
+    "correct": 24,
+    "truth": 25,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96
+   },
+   "labels_fully_right": 13
+  },
+  "gated": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 24,
+    "correct": 24,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1": 0.98
+   },
+   "full": {
+    "found": 24,
+    "correct": 24,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1": 0.98
+   },
+   "labels_fully_right": 14
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 1
+   }
+  },
+  "wrong": [
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "opus-v1-1": {
+  "statements": 28,
+  "raw": {
+   "names": {
+    "found": 29,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.897,
+    "recall": 0.929,
+    "f1": 0.912
+   },
+   "patients": {
+    "found": 23,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.739,
+    "recall": 0.68,
+    "f1": 0.708
+   },
+   "full": {
+    "found": 23,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.739,
+    "recall": 0.68,
+    "f1": 0.708
+   },
+   "labels_fully_right": 7
+  },
+  "gated": {
+   "names": {
+    "found": 29,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.897,
+    "recall": 0.929,
+    "f1": 0.912
+   },
+   "patients": {
+    "found": 22,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.773,
+    "recall": 0.68,
+    "f1": 0.723
+   },
+   "full": {
+    "found": 22,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.773,
+    "recall": 0.68,
+    "f1": 0.723
+   },
+   "labels_fully_right": 8
+  },
+  "errors": {
+   "wrong_statements": 6,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 6
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "heartfailure",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd",
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "opus-v1-2": {
+  "statements": 29,
+  "raw": {
+   "names": {
+    "found": 30,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.867,
+    "recall": 0.929,
+    "f1": 0.897
+   },
+   "patients": {
+    "found": 24,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.708,
+    "recall": 0.68,
+    "f1": 0.694
+   },
+   "full": {
+    "found": 24,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.708,
+    "recall": 0.68,
+    "f1": 0.694
+   },
+   "labels_fully_right": 7
+  },
+  "gated": {
+   "names": {
+    "found": 29,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.897,
+    "recall": 0.929,
+    "f1": 0.912
+   },
+   "patients": {
+    "found": 22,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.773,
+    "recall": 0.68,
+    "f1": 0.723
+   },
+   "full": {
+    "found": 22,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.773,
+    "recall": 0.68,
+    "f1": 0.723
+   },
+   "labels_fully_right": 8
+  },
+  "errors": {
+   "wrong_statements": 7,
+   "wrong_stopped_by_gate": 2,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S10": 1,
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 7
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "heartfailure",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "cvrisk"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd",
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "opus-v1-3": {
+  "statements": 28,
+  "raw": {
+   "names": {
+    "found": 29,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.897,
+    "recall": 0.929,
+    "f1": 0.912
+   },
+   "patients": {
+    "found": 23,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.739,
+    "recall": 0.68,
+    "f1": 0.708
+   },
+   "full": {
+    "found": 23,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.739,
+    "recall": 0.68,
+    "f1": 0.708
+   },
+   "labels_fully_right": 7
+  },
+  "gated": {
+   "names": {
+    "found": 29,
+    "correct": 26,
+    "truth": 28,
+    "precision": 0.897,
+    "recall": 0.929,
+    "f1": 0.912
+   },
+   "patients": {
+    "found": 22,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.773,
+    "recall": 0.68,
+    "f1": 0.723
+   },
+   "full": {
+    "found": 22,
+    "correct": 17,
+    "truth": 25,
+    "precision": 0.773,
+    "recall": 0.68,
+    "f1": 0.723
+   },
+   "labels_fully_right": 8
+  },
+  "errors": {
+   "wrong_statements": 6,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 6
+   }
+  },
+  "wrong": [
+   [
+    "K04",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "heartfailure",
+     "other"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "other",
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K04",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K08",
+    null,
+    [
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd",
+     "heartfailure"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K11",
+    null,
+    [
+     "cvd"
+    ],
+    "treatment",
+    null,
+    null
+   ],
+   [
+    "K12",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K13",
+    null,
+    [
+     "overweight"
+    ],
+    "weight reduction",
+    18,
+    null
+   ],
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "opus-v2-1": {
+  "statements": 32,
+  "raw": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 24,
+    "correct": 23,
+    "truth": 25,
+    "precision": 0.958,
+    "recall": 0.92,
+    "f1": 0.939
+   },
+   "full": {
+    "found": 24,
+    "correct": 23,
+    "truth": 25,
+    "precision": 0.958,
+    "recall": 0.92,
+    "f1": 0.939
+   },
+   "labels_fully_right": 12
+  },
+  "gated": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "full": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "labels_fully_right": 13
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 1
+   }
+  },
+  "wrong": [
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "opus-v2-2": {
+  "statements": 32,
+  "raw": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 24,
+    "correct": 23,
+    "truth": 25,
+    "precision": 0.958,
+    "recall": 0.92,
+    "f1": 0.939
+   },
+   "full": {
+    "found": 24,
+    "correct": 23,
+    "truth": 25,
+    "precision": 0.958,
+    "recall": 0.92,
+    "f1": 0.939
+   },
+   "labels_fully_right": 12
+  },
+  "gated": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "full": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "labels_fully_right": 13
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 1
+   }
+  },
+  "wrong": [
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ },
+ "opus-v2-3": {
+  "statements": 32,
+  "raw": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 24,
+    "correct": 23,
+    "truth": 25,
+    "precision": 0.958,
+    "recall": 0.92,
+    "f1": 0.939
+   },
+   "full": {
+    "found": 24,
+    "correct": 23,
+    "truth": 25,
+    "precision": 0.958,
+    "recall": 0.92,
+    "f1": 0.939
+   },
+   "labels_fully_right": 12
+  },
+  "gated": {
+   "names": {
+    "found": 27,
+    "correct": 27,
+    "truth": 28,
+    "precision": 1.0,
+    "recall": 0.964,
+    "f1": 0.982
+   },
+   "patients": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "full": {
+    "found": 23,
+    "correct": 23,
+    "truth": 25,
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.958
+   },
+   "labels_fully_right": 13
+  },
+  "errors": {
+   "wrong_statements": 1,
+   "wrong_stopped_by_gate": 1,
+   "correct_stopped_by_gate": 0,
+   "rules": {
+    "S9": 1
+   },
+   "wrong_fields": {
+    "conditions": 1
+   }
+  },
+  "wrong": [
+   [
+    "K09",
+    null,
+    [
+     "other"
+    ],
+    "glycemic control",
+    18,
+    null
+   ]
+  ],
+  "missed": [
+   [
+    "K14",
+    null,
+    [
+     "ckd"
+    ],
+    "treatment",
+    18,
+    null
+   ],
+   [
+    "K15",
+    null,
+    [
+     "cvd",
+     "other"
+    ],
+    "risk reduction",
+    null,
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "label": "K04",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K05",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K05",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K09",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K12",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K13",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K15",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ }
+]

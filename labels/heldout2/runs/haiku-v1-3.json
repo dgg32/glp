@@ -1,0 +1,422 @@
+[
+ {
+  "label": "K01",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "TRYVIO, in combination with other antihypertensive drugs, is indicated for the treatment of hypertension, to lower blood pressure (BP) in adult patients who are not adequately controlled on other drugs",
+  "remark": "hypertension"
+ },
+ {
+  "label": "K02",
+  "conditions": [
+   "CVRisk"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "to reduce the risk of major adverse cardiovascular events (cardiovascular death, myocardial infarction, stroke, or coronary revascularization) in adults at increased risk for these events who are unable to take recommended statin therapy (including those not taking a statin).",
+  "remark": "Patients must be unable to take recommended statin therapy, which may include those not taking a statin. No established cardiovascular disease is required by the label text."
+ },
+ {
+  "label": "K02",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "as an adjunct to diet and exercise, in combination with other low-density lipoprotein cholesterol (LDL-C) lowering therapies, or alone when concomitant LDL-C lowering therapy is not possible, to reduce LDL-C in adults with hypercholesterolemia, including heterozygous familial hypercholesterolemia (HeFH)",
+  "remark": "hypercholesterolemia, including heterozygous familial hypercholesterolemia (HeFH)"
+ },
+ {
+  "label": "K03",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "As an adjunct to diet and exercise to reduce low-density lipoprotein cholesterol (LDL-C) in adults with hypercholesterolemia, including heterozygous familial hypercholesterolemia (HeFH).",
+  "remark": "hypercholesterolemia, including heterozygous familial hypercholesterolemia (HeFH)"
+ },
+ {
+  "label": "K03",
+  "conditions": [
+   "CVRisk"
+  ],
+  "aim": "risk reduction",
+  "min_age": 18,
+  "component": "bempedoic acid",
+  "product": null,
+  "quote": "To reduce the risk of major adverse cardiovascular events (cardiovascular death, myocardial infarction, stroke, or coronary revascularization) in adults at increased risk for these events who are unable to take recommended statin therapy (including those not taking a statin).",
+  "remark": "Patients are unable to take recommended statin therapy (including those not taking a statin), which is a treatment-eligibility criterion rather than a disease."
+ },
+ {
+  "label": "K04",
+  "conditions": [
+   "Obesity",
+   "OTHER"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "CONTRAVE is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or overweight in the presence of at least one weight-related comorbid condition.",
+  "remark": "at least one weight-related comorbid condition"
+ },
+ {
+  "label": "K04",
+  "conditions": [
+   "Overweight",
+   "OTHER"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "CONTRAVE is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or overweight in the presence of at least one weight-related comorbid condition.",
+  "remark": "at least one weight-related comorbid condition"
+ },
+ {
+  "label": "K05",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "Colestipol hydrochloride tablets are indicated as adjunctive therapy to diet for the reduction of elevated serum total and LDL-C in patients with primary hypercholesterolemia (elevated LDL-C) who do not respond adequately to diet",
+  "remark": "primary hypercholesterolemia (elevated LDL-C)"
+ },
+ {
+  "label": "K05",
+  "conditions": [
+   "CVRisk",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "Therapy with lipid-altering agents should be a component of multiple risk factor intervention in those individuals at significantly increased risk for atherosclerotic vascular disease due to hypercholesterolemia",
+  "remark": "hypercholesterolemia. Doubt: this sentence is a recommendation on multiple risk factor intervention rather than a plain indication statement; it is included because it defines the patients for whom therapy is advised."
+ },
+ {
+  "label": "K06",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "indicated for the treatment of anemia due to chronic kidney disease (CKD) in adults who have been receiving dialysis for at least four months",
+  "remark": "anemia"
+ },
+ {
+  "label": "K07",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "PARSABIV is indicated for the treatment of secondary hyperparathyroidism (HPT) in adult patients with chronic kidney disease (CKD) on hemodialysis",
+  "remark": "secondary hyperparathyroidism"
+ },
+ {
+  "label": "K08",
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "Furosemide Injection is indicated in adults and pediatric patients for the treatment of edema associated with heart failure, cirrhosis of the liver, and renal disease, including the nephrotic syndrome",
+  "remark": null
+ },
+ {
+  "label": "K08",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "Furosemide Injection is indicated in adults and pediatric patients for the treatment of edema associated with heart failure, cirrhosis of the liver, and renal disease, including the nephrotic syndrome",
+  "remark": "edema associated with cirrhosis of the liver"
+ },
+ {
+  "label": "K08",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "Furosemide Injection is indicated in adults and pediatric patients for the treatment of edema associated with heart failure, cirrhosis of the liver, and renal disease, including the nephrotic syndrome",
+  "remark": "edema associated with renal disease, including nephrotic syndrome; the label does not state chronic kidney disease"
+ },
+ {
+  "label": "K08",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "Furosemide Injection is indicated as adjunctive therapy in acute pulmonary edema",
+  "remark": "acute pulmonary edema"
+ },
+ {
+  "label": "K09",
+  "conditions": [
+   "OTHER",
+   "T2DM"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Mifepristone is a cortisol receptor blocker indicated to control hyperglycemia secondary to hypercortisolism in adult patients with endogenous Cushing's syndrome who have type 2 diabetes mellitus or glucose intolerance and have failed surgery or are not candidates for surgery",
+  "remark": "endogenous Cushing's syndrome; the statement applies to patients with type 2 diabetes mellitus"
+ },
+ {
+  "label": "K09",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "glycemic control",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Mifepristone is a cortisol receptor blocker indicated to control hyperglycemia secondary to hypercortisolism in adult patients with endogenous Cushing's syndrome who have type 2 diabetes mellitus or glucose intolerance and have failed surgery or are not candidates for surgery",
+  "remark": "endogenous Cushing's syndrome; glucose intolerance"
+ },
+ {
+  "label": "K10",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BYSTOLIC is indicated for the treatment of hypertension, to lower blood pressure",
+  "remark": "hypertension"
+ },
+ {
+  "label": "K11",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "indicated for treatment of peri-operative hypertension",
+  "remark": "peri-operative hypertension"
+ },
+ {
+  "label": "K11",
+  "conditions": [
+   "HeartFailure",
+   "CVD"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "for control of heart failure in the setting of acute myocardial infarction",
+  "remark": null
+ },
+ {
+  "label": "K11",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "for treatment of angina pectoris in patients who have not responded to sublingual nitroglycerin and ß-blockers",
+  "remark": null
+ },
+ {
+  "label": "K11",
+  "conditions": [
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "for induction of intraoperative hypotension",
+  "remark": "induction of intraoperative hypotension"
+ },
+ {
+  "label": "K12",
+  "conditions": [
+   "Obesity",
+   "OTHER"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition",
+  "remark": "at least one weight-related comorbid condition (not named in the label)"
+ },
+ {
+  "label": "K12",
+  "conditions": [
+   "Overweight",
+   "OTHER"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition",
+  "remark": "at least one weight-related comorbid condition (not named in the label)"
+ },
+ {
+  "label": "K13",
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": null,
+  "product": null,
+  "quote": "adults and pediatric patients aged 12 years and older with obesity",
+  "remark": null
+ },
+ {
+  "label": "K13",
+  "conditions": [
+   "Overweight",
+   "OTHER"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "adults with overweight in the presence of at least one weight-related comorbid condition",
+  "remark": "at least one weight-related comorbid condition (not named in the label)"
+ },
+ {
+  "label": "K14",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Auryxia is indicated for the control of serum phosphorus levels in adult patients with chronic kidney disease on dialysis.",
+  "remark": "hyperphosphatemia"
+ },
+ {
+  "label": "K14",
+  "conditions": [
+   "CKD",
+   "OTHER"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "product": null,
+  "quote": "Auryxia is indicated for the treatment of iron deficiency anemia in adult patients with chronic kidney disease not on dialysis.",
+  "remark": "iron deficiency anemia"
+ },
+ {
+  "label": "K15",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BRILINTA is indicated to reduce the risk of cardiovascular (CV) death, myocardial infarction (MI), and stroke in patients with acute coronary syndrome (ACS) or a history of MI",
+  "remark": "acute coronary syndrome"
+ },
+ {
+  "label": "K15",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BRILINTA is indicated to reduce the risk of cardiovascular (CV) death, myocardial infarction (MI), and stroke in patients with acute coronary syndrome (ACS) or a history of MI",
+  "remark": "history of myocardial infarction"
+ },
+ {
+  "label": "K15",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BRILINTA also reduces the risk of stent thrombosis in patients who have been stented for treatment of ACS",
+  "remark": null
+ },
+ {
+  "label": "K15",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BRILINTA is indicated to reduce the risk of a first MI or stroke in patients with coronary artery disease (CAD) at high risk for such events",
+  "remark": "Efficacy was established in a population with type 2 diabetes mellitus, but use is not limited to this setting."
+ },
+ {
+  "label": "K15",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BRILINTA is indicated to reduce the risk of stroke in patients with acute ischemic stroke (NIH Stroke Scale score ≤5) or high-risk transient ischemic attack (TIA)",
+  "remark": "acute ischemic stroke with NIH Stroke Scale score ≤5"
+ },
+ {
+  "label": "K15",
+  "conditions": [
+   "CVD"
+  ],
+  "aim": "risk reduction",
+  "min_age": null,
+  "component": null,
+  "product": null,
+  "quote": "BRILINTA is indicated to reduce the risk of stroke in patients with acute ischemic stroke (NIH Stroke Scale score ≤5) or high-risk transient ischemic attack (TIA)",
+  "remark": "high-risk transient ischemic attack"
+ }
+]

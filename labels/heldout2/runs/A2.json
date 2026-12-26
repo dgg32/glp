@@ -1,0 +1,112 @@
+[
+ {
+  "label": "K04",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE CONTRAVE is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "K04",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE CONTRAVE is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "K06",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE JESDUVROQ is indicated for the treatment of anemia due to chronic kidney disease (CKD) in adults who have been receiving dialysis for at least four months."
+ },
+ {
+  "label": "K07",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE PARSABIV is indicated for the treatment of secondary hyperparathyroidism (HPT) in adult patients with chronic kidney disease (CKD) on hemodialysis."
+ },
+ {
+  "label": "K08",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": "treatment",
+  "min_age": null,
+  "component": null,
+  "quote": "The treatment of edema associated with heart failure, cirrhosis of the liver, and renal disease ( 1.1 )"
+ },
+ {
+  "label": "K12",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE FOUNDAYO TM is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "K12",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "1 INDICATIONS AND USAGE FOUNDAYO TM is indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "K13",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": "weight reduction",
+  "min_age": 12,
+  "component": null,
+  "quote": "adults and pediatric patients aged 12 years and older with obesity."
+ },
+ {
+  "label": "K13",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": "weight reduction",
+  "min_age": 18,
+  "component": null,
+  "quote": "adults with overweight in the presence of at least one weight-related comorbid condition."
+ },
+ {
+  "label": "K14",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": "treatment",
+  "min_age": 18,
+  "component": null,
+  "quote": "( 1 ) Auryxia is an iron replacement product indicated for the treatment of iron deficiency anemia in adult patients with chronic kidney disease not on dialysis."
+ }
+]

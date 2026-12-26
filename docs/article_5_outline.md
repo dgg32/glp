@@ -164,8 +164,31 @@ before they enter the graph. A hand-checked reference set then shows what still 
     model as one of the readers.
   - The annotation guidelines were the weak point, more than the models. Rules 12 to 21 and prompt extract-v2 close the gaps.
   - What holds under every version of the reference: the gate stopped none of Opus's wrong statements.
-- **Final round** (`labels/heldout2/README.md`): 15 new labels, annotated alone, one run of every reader, no correction
-  afterwards. The article reports it as the main result and the pilot round as the way there. (TBD)
+- **Final round, 2026-12-26** (`labels/heldout2/README.md`): 15 new labels, 25 rows, annotation committed at 5bf15e9 before any
+  run, one run of every reader, no correction afterwards. **This is the main result**; the pilot round is the way there.
+  F1 on whole statements:
+
+  | Reader | Alone | After the gate |
+  |---|---|---|
+  | A2 (patterns) | 0.46 | 0.46 |
+  | Claude Opus 5.6, prompt v1 | 0.71, 0.69, 0.71 | 0.72, 0.72, 0.72 |
+  | Claude Haiku 5.5, prompt v1 | 0.63, 0.72, 0.72 | 0.64, 0.73, 0.73 |
+  | **Claude Opus 5.6, prompt v2** | 0.94, 0.94, 0.94 | 0.96, 0.96, 0.96 |
+  | **Claude Haiku 5.5, prompt v2** | 0.96, 0.96, 0.96 | 0.98, 0.96, 0.98 |
+
+  - Same models, same labels: the clarified rules in the prompt add about 0.24. The small model is as good as the large one
+    (the gap is one statement).
+  - With prompt v2 the readers differ from the reference in three labels: K09 and K15 (both models) and K14 (Opus). All
+    three are open to argument, and in K15 the reference looks wrong.
+  - Gate, three runs together (wrong statements, stopped, right ones stopped): Opus v1 19, 4, 0; Opus v2 3, 3, 0;
+    Haiku v1 24, 3, 0; Haiku v2 3, 3, 1. Nearly all the stops are **one statement** in K09, made in every run: glycemic control
+    without type 1 or type 2 diabetes (rule S9). The label says "type 2 diabetes mellitus or glucose intolerance", so the
+    statement may be right and the rule too narrow. This is no proof that the gate finds errors of meaning.
+  - **Limits of the score**: (1) the names behind `OTHER` are not scored, and 12 of the 25 rows contain it; a comparison by
+    eye of one v2 run per model found the same diseases outside the three labels. (2) Statements that differ only in the
+    quote count once, so two indications missing in the reference (K15) do not show. (3) Annotator and prompt v2 follow the same rules, which
+    Claude helped to write: the score measures agreement with these rules, not medical truth. (4) The annotator asked Claude five general
+    questions after the draw (see the README). (5) 15 labels, one annotator: one statement moves F1 by about 0.02 to 0.04.
 - Check of extract-v2 on the known first set, one run each, before it was frozen: F1 1.00 for both models (Haiku 0.97 after
   the gate, which stopped four right statements for inexact quotes).
 - Expected lesson, to be tested: SHACL finds facts with the wrong form. A plausible but wrong fact, such as an outcome
@@ -201,5 +224,5 @@ before they enter the graph. A hand-checked reference set then shows what still 
 2. Done 2026-12-23: ontology, vocabulary, SHACL rules with broken examples (`scripts/build_label_graph.py`).
 3. Done 2026-12-23: reader A and the scorer (`scripts/score_labels.py`, results in `labels/scores.json`).
 4. Done 2026-12-25: second test set annotated and run, now the pilot round (`labels/heldout/README.md`).
-5. Open: final round, `labels/heldout2/`: annotation alone, commit, one run of every reader.
-6. Measure, then write.
+5. Done 2026-12-26: final round (`labels/heldout2/`), annotated, committed, every reader run once.
+6. Next: section 6 (what the graph can now answer), then write.

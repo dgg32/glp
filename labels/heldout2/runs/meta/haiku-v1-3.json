@@ -1,0 +1,129 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt": "extract-v1.md",
+ "prompt_sha256": "b06d10a70f9a6c69f5848238317096f01d8ccf2fb6dbc4e44a464e8e97e28907",
+ "at": "2026-12-25T15:02:07+00:00",
+ "cost_usd": 0.0155,
+ "labels": {
+  "K01": {
+   "cost_usd": 0.0006646099999999999,
+   "seconds": 2.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K02": {
+   "cost_usd": 0.00148243,
+   "seconds": 9.2,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K03": {
+   "cost_usd": 0.0011972,
+   "seconds": 7.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K04": {
+   "cost_usd": 0.00111727,
+   "seconds": 6.6,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K05": {
+   "cost_usd": 0.00126392,
+   "seconds": 7.3,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K06": {
+   "cost_usd": 0.00074535,
+   "seconds": 4.1,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K07": {
+   "cost_usd": 0.0005928999999999999,
+   "seconds": 2.9,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K08": {
+   "cost_usd": 0.0013236,
+   "seconds": 8.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K09": {
+   "cost_usd": 0.0014866,
+   "seconds": 9.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K10": {
+   "cost_usd": 0.0006821800000000001,
+   "seconds": 2.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K11": {
+   "cost_usd": 0.00082588,
+   "seconds": 4.4,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K12": {
+   "cost_usd": 0.00088304,
+   "seconds": 4.7,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K13": {
+   "cost_usd": 0.00075915,
+   "seconds": 4.0,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K14": {
+   "cost_usd": 0.00076337,
+   "seconds": 3.8,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  },
+  "K15": {
+   "cost_usd": 0.00174216,
+   "seconds": 10.5,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "attempts": 1
+  }
+ }
+}

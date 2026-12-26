@@ -1,0 +1,189 @@
+[
+ {
+  "label": "K04",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K04",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K05",
+  "product": null,
+  "conditions": [
+   "T1DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K05",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K06",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K07",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K08",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K09",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K10",
+  "product": null,
+  "conditions": [
+   "DiabeticNephropathy"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K10",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K11",
+  "product": null,
+  "conditions": [
+   "HeartFailure"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K12",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K12",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K13",
+  "product": null,
+  "conditions": [
+   "Obesity"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K13",
+  "product": null,
+  "conditions": [
+   "Overweight"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K14",
+  "product": null,
+  "conditions": [
+   "CKD"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ },
+ {
+  "label": "K15",
+  "product": null,
+  "conditions": [
+   "T2DM"
+  ],
+  "aim": null,
+  "min_age": null,
+  "component": null,
+  "quote": null
+ }
+]

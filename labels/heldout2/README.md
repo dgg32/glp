@@ -33,3 +33,19 @@ If no rule covers a case, decide, and write the doubt into the remark.
 
 `.venv/bin/python scripts/label_sets.py heldout2` checks the sheet: short names, ages, exact quotes, labels without a row, and
 the SHACL rules that the readers have to pass as well. It prints row numbers, never label text.
+
+## What happened (2026-12-25 and 26)
+
+- Commit 5bf15e9: the annotation (25 rows), before any run. Before that, Claude checked its form only (row numbers, an inexact
+  and an empty quote). The annotator fixed both and added one row.
+- **Not quite as planned in step 3**: after the draw, and before handing in the sheet, the annotator asked Claude five general
+  questions: CVRisk or CVD, the rows of H10 (answered with H13 as well), `OTHER` twice in a row, whether a myocardial infarction
+  is CVD, and two names of CKD. The answers used the frozen rules, invented examples and earlier labels, no text of this set.
+  CVD and CKD do occur in it.
+- Every reader ran once (`runs/`; the language models three times per prompt). Scores: `scores.json`.
+- The reference stays as it is. Doubts found afterwards, by Claude, which is the same model as one of the readers:
+  - **K15**: the reference has the indications for acute coronary syndrome or an earlier infarction and for stent thrombosis. The
+    models also give those for coronary artery disease and for acute stroke. The scorer does not show this, because all
+    have the same condition, aim and age. "CVD + OTHER (stent thrombosis)" conflicts with rule 18: it is what is prevented.
+  - **K09**: "type 2 diabetes mellitus or glucose intolerance" is one row in the reference; by rule 3 it may be two.
+  - **K14**: hyperphosphatemia is named only in a section heading. Whether that counts, no rule says.
