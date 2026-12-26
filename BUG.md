@@ -1860,3 +1860,311 @@ PY
 | `snowflake_extension.md` | the hand-off — L3, L4, L5 |
 | `CLAUDE.md` | the project summary — L3 |
 | `docs/governance.md` | the governance claims — L2 |
+
+---
+
+# Round 5 — fact check of `docs/article_5.md` (2026-12-26)
+
+Fact check of the fifth article (FDA label text → a governed knowledge graph), against the files in
+`labels/`, `data/rdf-labels/`, `data/raw/openfda-label-pinned/`, `data/clean/*texts*.json`,
+`scripts/score_labels.py`, `scripts/build_label_graph.py`, git history and external sources.
+Scope: `docs/article_5.md` only, with `docs/article_5_outline.md` and the test-set READMEs read as the
+source record.
+
+**5 findings: 1 medium, 4 low.** Nothing was fixed in this round.
+
+**Fix status (2026-12-26, later the same day).** All five fixed in `docs/article_5.md`; no reference, score, run, rule or
+prompt changed. M1: recomputed and confirmed; the article gives the gate's numbers for both pilot references, and
+`docs/article_5_outline.md` is corrected too. "Most of" the 36 passed statements is now "all". L1: scores of both references, the
+second marked as not blind. L2: Haiku's gated 0.96 added. L3: "adult" for 18 added. L4: "a manifest records". Older rounds:
+round 3's L3 and L8 stay open on purpose (an internal report key; two harmless duplicate triples in a hashed file).
+
+**Rule for whoever fixes these.** Every finding here is a fault of the *prose*, not of the data. Per
+the project rules for article 5, **never** change `labels/heldout/reference_v1.xlsx`,
+`labels/heldout/reference.xlsx`, `labels/heldout2/reference.xlsx`, any `scores*.json`, any file in
+`runs/`, `labels/GUIDELINES.md`, `labels/shapes.ttl`, reader A2 or a prompt in order to make the code
+agree with the article. Fix `docs/article_5.md`.
+
+The headline: the article is much better supported than most drafts. Table 1 (all 15 F1 values),
+the gate totals of the final round (49 wrong, 13 stopped, 1 right stopped, 12 of the 13 being the
+same statement), the API costs, Table 2 and Table 3, Code 1 and Code 2, and the git ordering all
+reproduce exactly. The one real error is a sentence about the **pilot** gate that is true only for
+one of the pilot's reference versions, placed in a paragraph that quotes the scores of the other.
+
+## Summary
+
+| # | Finding | Severity | Where |
+|---|---|---|---|
+| M1 | "The pilot round had shown … the gate stopped none of the wrong statements from Opus" is false for the v1 reference behind line 111's scores | medium | `article_5.md:139` (and `:111`) |
+| L1 | Only pilot v1's scores are reported; `labels/heldout/README.md` says the article reports both versions | low | `article_5.md:111` |
+| L2 | "both models reached 0.97 to 0.98" leaves out Haiku's gated 0.96 | low | `article_5.md:105` |
+| L3 | "it must contain the minimum age" omits rule Q4's exception for the word "adult" at 18 | low | `article_5.md:77` |
+| L4 | "It records the version, the date and a hash of the text": the hash is in the manifest, not on the RDF label node | low | `article_5.md:27` |
+
+---
+
+## Medium
+
+### M1 — Line 139's pilot gate claim is false for the v1 reference behind line 111's scores
+
+`docs/article_5.md:111`:
+
+> A script then drew 15 labels of other drugs, for high blood pressure or anemia, for example. The
+> scores collapsed. The patterns fell to 0.35, Opus to between 0.54 and 0.58, and Haiku to between
+> 0.51 and 0.56.
+
+`docs/article_5.md:139`:
+
+> The other 36 statements passed. Most of them had the wrong set of conditions but a perfect form.
+> The pilot round had shown the same pattern: the gate stopped none of the wrong statements from Opus.
+
+**The numbers on line 111 belong to reference v1.** `labels/heldout/scores_v1.json` (computed against
+`labels/heldout/reference_v1.xlsx`, 25 rows) gives exactly these full-statement F1 values: pattern A2
+0.353 (→ 0.35); Opus alone 0.583, 0.542, 0.542 (→ 0.54 to 0.58); Haiku alone 0.549, 0.510, 0.560 (→ 0.51
+to 0.56). Line 111 is correct.
+
+**The sentence on line 139 is not true of v1.** Against `reference_v1.xlsx` the gate stopped **one
+wrong statement and one correct statement from Opus in every run** — three wrong stops and three
+right stops across the three runs:
+
+| Opus run | F1 alone | F1 after the gate | wrong stopped by gate | right stopped by gate | rule |
+|---|---:|---:|---:|---:|---|
+| `opus-1` | 0.583 | **0.565** | **1** | 1 | Q4 |
+| `opus-2` | 0.542 | **0.522** | **1** | 1 | Q4 |
+| `opus-3` | 0.542 | **0.522** | **1** | 1 | Q4 |
+
+- Verified in `labels/heldout/scores_v1.json` (`errors.wrong_stopped_by_gate` = 1, 1, 1;
+  `correct_stopped_by_gate` = 1, 1, 1), and **recomputed from scratch** with `score_labels.evaluate`
+  on `reference_v1.xlsx` + `runs/opus-*.json` — identical.
+- So in v1 the gate made Opus's score **worse** in every run (0.58 → 0.56, 0.54 → 0.52, 0.54 → 0.52) —
+  the opposite of "showed the same pattern".
+
+**Where the sentence is true.** Only for the pilot's **v2** reference
+(`labels/heldout/scores.json`, 26 rows: Opus wrong stopped = 0, right stopped = 2 per run) and for
+the later judged reference (`review_scores.json`, `review.xlsx`). `docs/article_5_outline.md:166`
+says "What holds under every version of the reference: the gate stopped none of Opus's wrong
+statements" — that is false for v1, and line 139 repeats the overgeneralisation.
+
+**Fix (prose only).** Attach the gate claim to the version it belongs to and give the version
+numbers, e.g.:
+
+> The other 36 statements passed. Most of them had the wrong set of conditions but a perfect form.
+> In the pilot round the gate caught mostly errors of form: against its first reference it stopped
+> one wrong and one right statement from Opus in each run, and Opus's score fell with the gate; only
+> against its second reference did it leave all of Opus's wrong statements through.
+
+Together with L1 below, giving both pilot score sets once also removes any ambiguity.
+
+---
+
+## Low
+
+### L1 — Line 111 reports only v1's pilot scores; the pilot README says both are reported
+
+`labels/heldout/README.md` ("What happened (2026-12-25)", last line) states explicitly:
+
+> `reference.xlsx` (26 rows) and `scores.json` are this second version. **It is not blind**: Claude
+> had reported the empty column and that the models mostly differed by a further condition. The
+> article reports both versions.
+
+`article_5.md:111` gives v1's scores only and never labels them as v1. v2's scores
+(`labels/heldout/scores.json`, full-statement F1, alone):
+
+- pattern A2: **0.23** (0.229)
+- Opus alone: **0.65, 0.69, 0.69** (0.653, 0.694, 0.694)
+- Haiku alone: stored values 0.615, 0.577, 0.627 (range **0.58 to 0.63**; note Python's round(0.615, 2)
+  is 0.61, which is why `docs/article_5_outline.md:129` lists them as 0.61, 0.58, 0.63)
+
+The drop is still a collapse (Opus from ~0.98 to 0.65–0.69, patterns from 1.00 to 0.23), so the
+narrative survives — it just needs both versions named, as the README promises.
+
+**Fix.** Quote v1 and v2 side by side in one sentence, each labelled with its reference version
+(and, if L1 is fixed by showing both, note that v2 is not blind — which `article_5.md:115` already
+explains qualitatively). **Do not** edit `reference*.xlsx` or `scores*.json`.
+
+### L2 — Line 105's range "0.97 to 0.98" omits one reader's score
+
+`docs/article_5.md:105`:
+
+> Against this reference, every reader looked excellent. The patterns reached an F1 score of 1.00,
+> and both models reached 0.97 to 0.98.
+
+`labels/scores.json` (full-statement F1, `raw` and `gated`):
+
+| Reader | alone (raw) | after the gate |
+|---|---|---|
+| Pattern matching (A2) | 1.00 | 1.00 |
+| Opus 5.6 | 0.976, 0.976, 0.976 → **0.98** ×3 | 0.976, 0.976, 0.976 → **0.98** ×3 |
+| Haiku 5.5 | 0.976, 0.970, 0.976 → **0.98, 0.97, 0.98** | **0.970, 0.958, 0.976** → **0.97, 0.96, 0.98** |
+
+§3 defines **three** kinds of readers ("Pattern matching", "The LLM alone", "The LLM with the gate").
+Haiku **after the gate** reaches **0.958 (0.96)** in one run, not 0.97: the gate stopped a correct
+statement for an inexact quote. ("0.97 to 0.98" is exact for the models *alone* and for Opus after the
+gate; `0.976` rounds to `0.98`.) `docs/article_5_outline.md:110` also gave Haiku's gated figures with
+the parenthetical "(0.97, 0.96, 0.98 with the gate)".
+
+**Fix.** "…and both models reached 0.97 to 0.98 on their own (Haiku 0.97 to 0.98 after the gate in two
+runs and 0.96 in the third)" — or simply "both models reached 0.96 to 0.98".
+
+### L3 — Line 77 omits Q4's "adult" exception for age 18
+
+`docs/article_5.md:77`:
+
+> Furthermore, it must not come from the limitations of use, and it must contain the minimum age.
+
+Rule Q4 (`labels/shapes.ttl:148-155`):
+
+```sparql
+sh:message "Q4: The minimum age must be in the quote: the number itself, or the word adult for 18."@en
+...
+FILTER(!REGEX(?quote, CONCAT("(^|[^0-9.])", STR(?value), " years"), "i") &&
+       !(?value = 18 && REGEX(?quote, "adult", "i")))
+```
+
+For age 18 the quote need not contain the number — "adult" satisfies Q4 (as Figure 2's own Janumet
+example shows: its reference row has minimum age 18 and its quote says "in adults with type 2
+diabetes mellitus", with no "18 years"). Not a misstatement of the whole rule, but a literal reader
+would expect "18 years" in every age-18 quote.
+
+**Fix.** "and its quote must state the minimum age (the number, or 'adult' for 18)".
+
+### L4 — Line 27's hash is in the manifest, not on the RDF label node
+
+`docs/article_5.md:27`:
+
+> The new pipeline therefore pins one manufacturer label per brand. It records the version, the
+> date and a hash of the text.
+
+- **In the manifest, true.** `labels/manifest.json` records `version`, `effective_time` and `sha256`
+  for each pinned label, and `scripts/fetch_labels.py` stops if a fetched text's SHA-256 differs from
+  the manifest.
+- **In the label graph (RDF), not on the label node.** `data/rdf-labels/labels.ttl` types a label node
+  `lbl:DrugLabel` (or equivalent) with `lbl:labelVersion`, `lbl:effectiveDate`, `dcterms:identifier`
+  (**the set_id**, e.g. `0ad21db3-…`), `rdfs:seeAlso` and `lbl:indicationsText` — **no SHA-256 property**.
+
+So the sentence is true if "It" is the pipeline's manifest and misleading if read as what the graph
+stores. The article's surrounding sentences talk about the *graph*.
+
+**Fix.** "The manifest records the version, the date and a hash of the text" (or add a hash property
+to `build_label_graph.py` in a separate change — but that would change a hashed file, so the prose
+edit is the cheaper fix).
+
+---
+
+## Also checked, and fine
+
+- **§1 label selection (`article_5.md:23-27`).**
+  - In the cached openFDA responses from October (`data/raw/openfda-label/rxcui_*.json`), Jardiance has
+    **9** label records with **5** distinct indication texts; **4** mention chronic kidney disease.
+    `scripts/resolve_products.py:149` keeps a vote only if `n > len(labels) / 2`, so 4 of 9 (4 ≤ 4.5)
+    would indeed be dropped.
+  - The pipeline's Wegovy record is manufacturer **A-S Medication Solutions** (repackager), effective
+    date **20240423** (April 2024). Novo Nordisk's pinned label (`setid_ee06186f-…`) covers MASH
+    (steatohepatitis text present) and has **no `openfda` block**, which is why the rxcui search misses
+    it (`labels/sources.csv` note).
+  - 29 pinned labels → **32** distinct product names ✓. **15 of 29** reference labels have at least one
+    required condition outside {T1DM, T2DM, Obesity} ✓ (computed from `labels/reference.xlsx`, both
+    by statement and overall).
+- **§2 model (`:37-61`).** 10 condition concepts, each with `en`/`ja`/`zh` prefLabels, **8** with
+  `skos:exactMatch` to MeSH ✓. Code 1 (`ref:L10-1`, `ref:L10-3`) matches `data/rdf-labels/reference.ttl`
+  triple for triple (conditions HeartFailure and T2DM+CVD, `risk-reduction`, age 18, exact quotes,
+  label `faf3dd6a-9cd0-39c2-0d2e-232cb3f67565`), and `data:product/jardiance` has 4 reference
+  statements in all ✓. Scorer's `full` key is `(label, product, conditions, aim, min_age, component)`
+  (`scripts/score_labels.py:43-52`) — "product, conditions, aim, age and ingredient all match" ✓.
+- **§3 readers (`:63-71`).** Models are `claude-opus-5-6` and `claude-haiku-5-5` ✓; three runs per LLM ✓;
+  gated scoring filters out broken statements without repairing them ✓.
+- **§4 gate (`:73-99`).** **21** SHACL rules: S1–S11, Q1–Q5, D1–D4, K1 ✓. S9 checks both halves quoted in
+  the article (weight reduction ↔ obesity/overweight; glycemic control ↔ T1DM/T2DM) ✓. Code 2 is
+  verbatim from `labels/shapes.ttl` Q2 (minus `sh:prefixes`) ✓. Offline tests pass:
+  `pytest tests/test_label_graph.py tests/test_label_queries.py tests/test_label_corpus.py
+  tests/test_label_sets.py` → **18 passed**. Figure 2's Janumet statement (`labels/runs/haiku-1.json`,
+  L07, index 16): conditions `['T2DM']`, aim `glycemic control`, age 18 — identical to the reference
+  row; only the missing `®` differs in the quote, broken by Q2 only ✓.
+- **§5.3 order and Table 1 (`:119-131`).** Git history confirms:
+  - `b9b9dab` (2026-12-25 16:52:32): guidelines 12–21 and `extract-v2` frozen before the draw.
+  - `50ae397` (16:52:50): final labels drawn.
+  - `5bf15e9` (2026-12-26 00:00:20): 25-row reference committed before any reader run.
+  - `a0d94dc` (10:54:10): reader results committed.
+  `reference.xlsx`, `labels/GUIDELINES.md`, `labels/prompts/extract-v2.md` and `labels/shapes.ttl` have
+  **zero** commits after `b9b9dab` / `5bf15e9` respectively ✓. No active ingredient of `heldout2`
+  overlaps `first` or `heldout` ✓.
+  - All 15 F1 values in Table 1 match `labels/heldout2/scores.json` after rounding to 2 decimals ✓.
+  - Lift: Opus raw mean 0.703 → 0.939 (+0.236), Haiku 0.689 → 0.960 (+0.271) — "about a quarter of a
+    point" ✓. Only the prompt differs between v1 and v2 (`shapes.ttl` unchanged since 2026-12-23), and
+    line 115 says the ten rules went into the guidelines and prompt ✓.
+  - Costs from `labels/heldout2/runs/meta/*.json`: Haiku 1.36–1.82 cents per run (< 2 cents) ✓; Opus
+    19.98–35.86 cents (≈ 20–36) ✓.
+- **§5.4 final-round gate and K15/K09 (`:133-141`).** Across the 12 LLM runs: wrong statements **49**
+  (24 + 3 + 19 + 3), wrong stopped **13** (4 + 3 + 3 + 3), right stopped **1** ✓; 49 − 13 = **36** wrong
+  statements pass, and all 36 differ in their condition set from the nearest reference row ✓. **12 of
+  the 13** wrong stops are the same K09 statement (`conditions` OTHER, aim `glycemic control`, rule S9)
+  once in each of the 12 runs ✓. K09 is mifepristone (`63c068cd-…`); its label text in
+  `data/clean/fda_heldout2_texts.json` contains "type 2 diabetes mellitus or glucose intolerance"
+  verbatim ✓. K15 is Brilinta: reference has stent thrombosis as a condition, models also find coronary
+  artery disease and acute stroke; the scorer deduplicates by key (quote not in `FIELDS`) and compares
+  `OTHER` literally, so the gap does not show ✓.
+- **§6 queries and dates (`:145-175`).**
+  - Table 2 matches `heart-kidney-evidence.rq` (`labels/query-results.md`): 8 products out of 23 with
+    heart failure or kidney disease (5 with heart failure, 8 with kidney disease; Invokamet and
+    Invokana are the only two naming heart failure without requiring it) ✓. Jardiance/Synjardy/
+    Glyxambi contrast ✓.
+  - Table 3 verified independently from the RDF: Cardiovascular Disease Physician 24,447 (83.13%),
+    Nephrology 8,622 (70.26%), Internal Medicine 395,818 (15.23%), Family Medicine 158,348 (14.64%),
+    Endocrinology 146,373 (14.41%), all prescribers 1,050,891 (18.22%) — all round to the article's
+    percentages ✓. `noDiabetesNeededPct` uses `lbl:indicatedFor` for HF/CKD/DN, which in the reference
+    belongs only to Jardiance and Farxiga ✓.
+  - Dates: Jardiance heart failure approved 2022-02-24 (Lilly/FDA), Jardiance CKD 2023-09-22 (AJMC),
+    Farxiga heart failure 2020-05-05 (HFSA), Farxiga CKD 2021-04-30 (AstraZeneca) — all before 2024 ✓.
+    Ozempic's kidney indication approved 2025-01-28 (kidney.org) ✓. The Lilly URL is the genuine press
+    release (its 403 response is bot-blocking, like Medium's 403s on already-published URLs).
+- **§7 limits (`:179-182`).** 15 labels and 25 statements ✓. **12** of the 25 reference rows contain
+  `OTHER` ✓; the scorer compares `OTHER` as a literal value ✓. The by-eye check of one v2 run per
+  model is recorded in `docs/article_5_outline.md:187-189` ✓. Claude reviewed the first 29 labels'
+  annotation after it was written (`labels/GUIDELINES.md:111`) ✓.
+
+## Reproducing M1 and L2 (offline, read-only)
+
+```bash
+cd /Users/dgg32/Documents/glp
+
+.venv/bin/python - <<'PY'
+import json, sys, openpyxl
+from pathlib import Path
+sys.path.insert(0, "scripts")
+import score_labels as S, label_sets
+
+d = label_sets.load("heldout")
+header, *raw = openpyxl.load_workbook("labels/heldout/reference_v1.xlsx", read_only=True,
+                                      data_only=True)["Reference"].iter_rows(max_col=9, values_only=True)
+B = label_sets.B
+rows = [dict(zip(header, r)) for r in raw if any(v is not None for v in r)]
+truth = [dict(label=r["label"], product=r["product"], aim=r["aim"], min_age=r["min_age"],
+              component=r["component"], quote=r["quote"],
+              conditions=[r["condition"], *B.split(r["also_required"], ";")]) for r in rows]
+for rname in ("opus-1", "opus-2", "opus-3"):
+    stmts = json.loads(Path(f"labels/heldout/runs/{rname}.json").read_text())
+    e = S.evaluate(stmts, truth, d.product_names(), d)
+    print("M1 v1", rname, "wrong stopped:", e["errors"]["wrong_stopped_by_gate"],
+          "right stopped:", e["errors"]["correct_stopped_by_gate"])
+
+s = json.load(open("labels/scores.json"))
+print("L2 first-set F1:", {k: (s[k]["raw"]["full"]["f1"], s[k]["gated"]["full"]["f1"]) for k in sorted(s) if k == "A2" or k.startswith(("opus", "haiku"))})
+PY
+```
+
+## File index of everything cited
+
+| File | What it is |
+|---|---|
+| `docs/article_5.md` | the article — M1, L1, L2, L3, L4 |
+| `docs/article_5_outline.md` | the outline (source of line 139's claim, line 166) |
+| `labels/heldout/README.md` | pilot README ("The article reports both versions") — L1 |
+| `labels/heldout/reference_v1.xlsx`, `scores_v1.json` | pilot v1 reference and scores — M1 |
+| `labels/heldout/reference.xlsx`, `scores.json` | pilot v2 reference and scores — L1 |
+| `labels/scores.json` | first-set scores (Haiku gated 0.958) — L2 |
+| `labels/heldout2/README.md`, `scores.json` | final-round notes and scores |
+| `labels/shapes.ttl` | 21 SHACL rules (Q4, S9) — L3 |
+| `labels/manifest.json`, `scripts/fetch_labels.py` | pinned label manifest with `sha256` — L4 |
+| `scripts/label_sets.py` | `LabelSet.reference()` / `.texts` loader |
+| `scripts/score_labels.py` | scorer (`FIELDS`, `evaluate`) |
+| `data/clean/fda_heldout2_texts.json` | frozen label texts of the final round (K09) |

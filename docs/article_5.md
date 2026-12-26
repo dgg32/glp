@@ -24,7 +24,7 @@ The US Food and Drug Administration (FDA) publishes drug labels through openFDA.
 
 In October 2026, openFDA held nine labels for Jardiance with five different texts. Only four of the nine mention chronic kidney disease. The earlier pipeline took a majority vote among the labels, and such a vote would have dropped a valid indication. Wegovy was worse. The pipeline had picked up a repackager's label from April 2024. Novo Nordisk's current label also covers MASH, a serious form of fatty liver disease, but it lacks the drug codes that the pipeline searched for.
 
-The new pipeline therefore pins one manufacturer label per brand. It records the version, the date and a hash of the text. The 29 pinned labels cover 32 branded products. Without this step, a model could extract every fact correctly and the graph would still be wrong.
+The new pipeline therefore pins one manufacturer label per brand. A manifest records the version, the date and a hash of each text. The 29 pinned labels cover 32 branded products. Without this step, a model could extract every fact correctly and the graph would still be wrong.
 
 ## 2. An indication is more than a disease name
 
@@ -74,7 +74,7 @@ Two models took part: the large Claude Opus 5.6 and the small Claude Haiku 5.5. 
 
 The gate consists of 21 SHACL rules. Some of them check the structure: every statement needs a product, a condition, an aim, a quote and a source. Others check whether the parts fit together. Weight reduction, for example, requires obesity or overweight as a condition.
 
-The most useful rules concern the quote. It must occur word for word in the label (Code 2). Furthermore, it must not come from the limitations of use, and it must contain the minimum age. An invented quote therefore cannot enter the graph, and no second model is needed to find it.
+The most useful rules concern the quote. It must occur word for word in the label (Code 2). Furthermore, it must not come from the limitations of use, and it must state the minimum age: the number itself, or the word "adult" for 18. An invented quote therefore cannot enter the graph, and no second model is needed to find it.
 
 ```turtle
 sh:sparql [
@@ -102,7 +102,7 @@ Figure 2 also shows how strict this rule is. The statement about Janumet is corr
 
 ### 5.1 A test that was too easy
 
-All 29 labels were first annotated by hand, which gave 73 statements. Against this reference, every reader looked excellent. The patterns reached an F1 score of 1.00, and both models reached 0.97 to 0.98. A statement counts as correct only if its product, conditions, aim, age and ingredient all match.
+All 29 labels were first annotated by hand, which gave 73 statements. Against this reference, every reader looked excellent. The patterns reached an F1 score of 1.00, and both models reached 0.97 to 0.98 on their own. The gate lowered one Haiku run to 0.96, because it stopped a correct statement with an inexact quote. A statement counts as correct only if its product, conditions, aim, age and ingredient all match.
 
 These scores proved little, however. The patterns had been written with the same 29 texts in view, and diabetes labels resemble one another. The readers needed labels that nobody had seen before.
 
@@ -112,7 +112,7 @@ A script then drew 15 labels of other drugs, for high blood pressure or anemia, 
 
 The models were only part of the problem. The annotation contained errors as well, because the rules left gaps. They did not say clearly how to enter anemia due to chronic kidney disease, or whether a stage of a disease counts as a condition of its own. Consequently, the annotator and the models filled these gaps differently.
 
-Correcting the reference after the runs would have favored the models, since their output had revealed the errors. The 15 labels therefore became a pilot round, and their scores do not count as a result. Instead, ten new rules closed the gaps. They went into the annotation guidelines and, with the same content, into a second version of the prompt.
+The annotator then corrected the reference. Against this second version, Opus reached 0.65 to 0.69 and Haiku 0.58 to 0.63, while the patterns fell further to 0.23. However, a correction after the runs is no longer blind, because the comparison with the models had revealed the errors. The 15 labels therefore became a pilot round, and neither set of scores counts as a result. Instead, ten new rules closed the gaps. They went into the annotation guidelines and, with the same content, into a second version of the prompt.
 
 ### 5.3 The final round
 
@@ -136,7 +136,7 @@ With the clarified rules, the models still disagreed with the reference on three
 
 Over all twelve LLM runs of the final round, 49 statements differed from the reference. The gate stopped 13 of them, along with one correct statement. That sounds useful, but 12 of the 13 were the same statement, repeated in every run. It comes from a label for high blood sugar caused by Cushing's syndrome. The label accepts patients with "type 2 diabetes mellitus or glucose intolerance". One rule of the gate, however, allows blood sugar control only for type 1 or type 2 diabetes. It therefore rejected the statement about glucose intolerance, which may well be right. A rule written for one group of drugs can be too narrow for the next.
 
-The other 36 statements passed. Most of them had the wrong set of conditions but a perfect form. The pilot round had shown the same pattern: the gate stopped none of the wrong statements from Opus.
+The other 36 statements passed. All of them had a set of conditions that differed from the reference, but their form was perfect. The pilot round had given a similar picture. Against the first reference, the gate stopped one wrong statement from Opus in each run, but also one correct statement. Against the corrected reference, it stopped no wrong statement and two correct ones. Either way, the gate lowered the score of Opus.
 
 SHACL still earns its place. It guarantees that every statement has a source and that every quote is genuine, so a reviewer can check a statement by reading one sentence. However, it cannot tell whether the sentence was understood.
 

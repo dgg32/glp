@@ -163,7 +163,9 @@ before they enter the graph. A hand-checked reference set then shows what still 
   - So the scores after the verdicts must not be used as results. Claude's reading is no reference either: it is the same
     model as one of the readers.
   - The annotation guidelines were the weak point, more than the models. Rules 12 to 21 and prompt extract-v2 close the gaps.
-  - What holds under every version of the reference: the gate stopped none of Opus's wrong statements.
+  - Corrected 2026-12-26 (BUG.md round 5, M1): it was wrong to say that the gate stopped none of Opus's wrong statements under every
+    version. Per run it stopped 1 wrong and 1 right one against v1, 0 and 2 against v2, and no wrong one against the judged
+    reference. What holds under every version: the gate lowered the F1 of Opus.
 - **Final round, 2026-12-26** (`labels/heldout2/README.md`): 15 new labels, 25 rows, annotation committed at 5bf15e9 before any
   run, one run of every reader, no correction afterwards. **This is the main result**; the pilot round is the way there.
   F1 on whole statements:
